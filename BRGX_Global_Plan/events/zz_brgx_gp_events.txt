@@ -31,7 +31,7 @@ country_event = {
 		add_to_variable = { var = BRGX_gp_supplies value = -20 }
 		clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
 		BRGX_gp_add_war_support = { TAG = SAF VALUE = 0.03 }
-		BRGX_gp_add_variable = { TAG = USA VAR = USA_optics VALUE = -2 }
+		BRGX_gp_us_optics_down = { VALUE = 2 }
 	}
 	option = {
 		name = BRGX_gp.101.b

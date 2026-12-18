@@ -6,9 +6,7 @@ BRGX_gp_overview = {
 	priority = 120
 	allowed = { tag = BRG }
 	visible = {
-		tag = BRG
-		has_country_flag = BRG_start_tree
-		NOT = { has_country_flag = BRG_collapsed }
+		BRGX_gp_root_ok = yes
 	}
 	visible_when_empty = yes
 }
@@ -18,9 +16,7 @@ BRGX_gp_elefant = {
 	priority = 110
 	allowed = { tag = BRG }
 	visible = {
-		tag = BRG
-		has_country_flag = BRG_start_tree
-		NOT = { has_country_flag = BRG_collapsed }
+		BRGX_gp_root_ok = yes
 	}
 	visible_when_empty = yes
 }
@@ -30,9 +26,7 @@ BRGX_gp_kondor = {
 	priority = 100
 	allowed = { tag = BRG }
 	visible = {
-		tag = BRG
-		has_country_flag = BRG_start_tree
-		NOT = { has_country_flag = BRG_collapsed }
+		BRGX_gp_root_ok = yes
 	}
 	visible_when_empty = yes
 }
@@ -42,9 +36,7 @@ BRGX_gp_bar = {
 	priority = 90
 	allowed = { tag = BRG }
 	visible = {
-		tag = BRG
-		has_country_flag = BRG_start_tree
-		NOT = { has_country_flag = BRG_collapsed }
+		BRGX_gp_root_ok = yes
 	}
 	visible_when_empty = yes
 }
@@ -54,9 +46,7 @@ BRGX_gp_wolf = {
 	priority = 80
 	allowed = { tag = BRG }
 	visible = {
-		tag = BRG
-		has_country_flag = BRG_start_tree
-		NOT = { has_country_flag = BRG_collapsed }
+		BRGX_gp_root_ok = yes
 	}
 	visible_when_empty = yes
 }

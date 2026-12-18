@@ -12,7 +12,6 @@ BRGX_gp_elefant = {
 			check_variable = { BRGX_gp_supplies > 49 }
 		}
 		custom_cost_text = BRGX_gp_cost_activate
-		ai_hint_pp_cost = 100
 		available = {
 			BRGX_gp_can_start_plan = yes
 			BRGX_gp_elefant_ready = yes
@@ -47,7 +46,6 @@ BRGX_gp_elefant = {
 			check_variable = { BRGX_gp_supplies > 19 }
 		}
 		custom_cost_text = BRGX_gp_cost_phase1
-		ai_hint_pp_cost = 40
 		available = {
 			BRGX_gp_root_ok = yes
 			has_country_flag = BRGX_gp_active_elefant
@@ -76,7 +74,6 @@ BRGX_gp_elefant = {
 			check_variable = { BRGX_gp_supplies > 19 }
 		}
 		custom_cost_text = BRGX_gp_cost_phase1
-		ai_hint_pp_cost = 40
 		available = {
 			BRGX_gp_root_ok = yes
 			has_country_flag = BRGX_gp_active_elefant
@@ -105,7 +102,6 @@ BRGX_gp_elefant = {
 			check_variable = { BRGX_gp_supplies > 29 }
 		}
 		custom_cost_text = BRGX_gp_cost_phase2
-		ai_hint_pp_cost = 60
 		available = {
 			BRGX_gp_root_ok = yes
 			has_country_flag = BRGX_gp_active_elefant
@@ -123,7 +119,7 @@ BRGX_gp_elefant = {
 			clamp_variable = { var = BRGX_gp_elefant_ops min = 0 max = 100 }
 			set_country_flag = BRGX_gp_elefant_p2_done
 			BRGX_gp_add_war_support = { TAG = SAF VALUE = 0.03 }
-			BRGX_gp_add_variable = { TAG = USA VAR = USA_optics VALUE = -2 }
+			BRGX_gp_us_optics_down = { VALUE = 2 }
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -137,7 +133,6 @@ BRGX_gp_elefant = {
 			check_variable = { BRGX_gp_supplies > 39 }
 		}
 		custom_cost_text = BRGX_gp_cost_final
-		ai_hint_pp_cost = 80
 		available = {
 			BRGX_gp_root_ok = yes
 			has_country_flag = BRGX_gp_active_elefant

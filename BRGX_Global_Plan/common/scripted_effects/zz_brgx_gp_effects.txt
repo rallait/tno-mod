@@ -57,6 +57,18 @@ BRGX_gp_add_variable = {
 	}
 }
 
+# USA_optics is a USA country variable (0-100 proxy-war "optics"), see TNO_forpol_USA.txt.
+# TNO itself reduces it with: USA = { subtract_from_variable = { USA_optics = 5 } }
+BRGX_gp_us_optics_down = {
+	if = {
+		limit = { country_exists = USA }
+		USA = {
+			subtract_from_variable = { USA_optics = $VALUE$ }
+			clamp_variable = { var = USA_optics min = 0 max = 100 }
+		}
+	}
+}
+
 BRGX_gp_reduce_active_ops = {
 	if = {
 		limit = { has_country_flag = BRGX_gp_active_elefant }
@@ -207,7 +219,7 @@ BRGX_gp_declare_on = {
 		limit = { country_exists = $TAG$ }
 		if = {
 			limit = { NOT = { has_war_with = $TAG$ } }
-			declare_war_on = { target = $TAG$ type = annex }
+			declare_war_on = { target = $TAG$ type = annex_everything }
 		}
 	}
 }

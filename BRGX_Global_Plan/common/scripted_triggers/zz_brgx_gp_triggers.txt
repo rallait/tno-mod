@@ -1,10 +1,23 @@
 # BRGX Global Plan - standalone TNO submod
 # New files only. Do not overwrite TNO common/events/gfx files.
+# Verified against TNO 1.10.0c (core):
+#   BRG_start_tree          -> debug-only tree opening flag (history line commented out, cleared by scripted effect)
+#   BRG_start_tree_complete -> real flag set by BRG_unlock.1
+#   BRG_collapsed           -> real country flag used by TNO Burgundy categories
+#   readiness flags         -> all are GLOBAL flags in TNO, never country flags
+
+BRGX_gp_tree_started = {
+	OR = {
+		has_country_flag = BRG_start_tree
+		has_country_flag = BRG_start_tree_complete
+		has_completed_focus = BRG_unter_der_schwarzen_sonne
+	}
+}
 
 BRGX_gp_root_ok = {
 	tag = BRG
 	NOT = { has_country_flag = BRG_collapsed }
-	has_country_flag = BRG_start_tree
+	BRGX_gp_tree_started = yes
 	has_country_flag = BRGX_gp_initialized
 }
 
@@ -24,42 +37,26 @@ BRGX_gp_can_start_plan = {
 }
 
 BRGX_gp_elefant_ready = {
-	OR = {
-		has_country_flag = south_african_war_happening
-		has_global_flag = south_african_war_happening
-		any_country = { has_country_flag = south_african_war_happening }
-	}
+	has_global_flag = south_african_war_happening
 }
 
 BRGX_gp_kondor_ready = {
 	OR = {
-		has_country_flag = IBW_happening
 		has_global_flag = IBW_happening
-		any_country = { has_country_flag = IBW_happening }
-		has_country_flag = IBW_CONFLICT
 		has_global_flag = IBW_CONFLICT
-		any_country = { has_country_flag = IBW_CONFLICT }
 	}
 }
 
 BRGX_gp_bar_ready = {
 	OR = {
-		has_country_flag = RUS_West_Russian_unification
 		has_global_flag = RUS_West_Russian_unification
-		any_country = { has_country_flag = RUS_West_Russian_unification }
-		has_country_flag = RUS_Russia_unification
 		has_global_flag = RUS_Russia_unification
-		any_country = { has_country_flag = RUS_Russia_unification }
 	}
 }
 
 BRGX_gp_wolf_ready = {
 	OR = {
-		has_country_flag = oil_crisis_foreshocks
 		has_global_flag = oil_crisis_foreshocks
-		any_country = { has_country_flag = oil_crisis_foreshocks }
-		has_country_flag = oil_crisis_full_swing
 		has_global_flag = oil_crisis_full_swing
-		any_country = { has_country_flag = oil_crisis_full_swing }
 	}
 }

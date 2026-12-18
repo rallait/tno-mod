@@ -12,7 +12,6 @@ BRGX_gp_bar = {
 			check_variable = { BRGX_gp_supplies > 49 }
 		}
 		custom_cost_text = BRGX_gp_cost_activate
-		ai_hint_pp_cost = 100
 		available = {
 			BRGX_gp_can_start_plan = yes
 			BRGX_gp_bar_ready = yes
@@ -47,7 +46,6 @@ BRGX_gp_bar = {
 			check_variable = { BRGX_gp_supplies > 19 }
 		}
 		custom_cost_text = BRGX_gp_cost_phase1
-		ai_hint_pp_cost = 40
 		available = {
 			BRGX_gp_root_ok = yes
 			has_country_flag = BRGX_gp_active_bar
@@ -77,7 +75,6 @@ BRGX_gp_bar = {
 			check_variable = { BRGX_gp_supplies > 19 }
 		}
 		custom_cost_text = BRGX_gp_cost_phase1
-		ai_hint_pp_cost = 40
 		available = {
 			BRGX_gp_root_ok = yes
 			has_country_flag = BRGX_gp_active_bar
@@ -107,7 +104,6 @@ BRGX_gp_bar = {
 			check_variable = { BRGX_gp_supplies > 29 }
 		}
 		custom_cost_text = BRGX_gp_cost_phase2
-		ai_hint_pp_cost = 60
 		available = {
 			BRGX_gp_root_ok = yes
 			has_country_flag = BRGX_gp_active_bar
@@ -140,7 +136,6 @@ BRGX_gp_bar = {
 			check_variable = { BRGX_gp_supplies > 39 }
 		}
 		custom_cost_text = BRGX_gp_cost_final
-		ai_hint_pp_cost = 80
 		available = {
 			BRGX_gp_root_ok = yes
 			has_country_flag = BRGX_gp_active_bar
