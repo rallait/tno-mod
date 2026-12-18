@@ -1,0 +1,71 @@
+### BRGX - German Civil War Intervention ###
+### National spirits and foreign volunteer idea ###
+
+ideas = {
+	country = {
+
+		BRGX_germany_intervention_triumph = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			picture = BRG_government
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.05
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		BRGX_germany_intervention_salvage = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			picture = BRG_the_shadow_economy
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.03
+				political_power_gain = -0.03
+			}
+		}
+
+		BRGX_germany_intervention_humiliation = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			picture = BRG_bunker
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.06
+				war_support_factor = -0.03
+				political_power_gain = -0.05
+			}
+		}
+
+		# Added to the German faction that Burgundy backs.
+		BRGX_gcw_burgundian_volunteers = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = BRG_army
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.02
+				planning_speed = 0.03
+				conscription_factor = 0.01
+			}
+		}
+	}
+}

@@ -1,0 +1,465 @@
+### BRGX - German Civil War Intervention ###
+### Events ###
+
+add_namespace = BRGX_gcw
+
+##################################################
+### Stage events - Heydrich ###
+##################################################
+
+country_event = {
+	id = BRGX_gcw.10
+	title = BRGX_gcw.10.t
+	desc = BRGX_gcw.10.d
+	picture = GFX_report_event_BRG_event2
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.10.a
+	}
+}
+
+country_event = {
+	id = BRGX_gcw.11
+	title = BRGX_gcw.11.t
+	desc = BRGX_gcw.11.d
+	picture = GFX_report_event_BRG_army_2
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.11.a
+	}
+}
+
+country_event = {
+	id = BRGX_gcw.12
+	title = BRGX_gcw.12.t
+	desc = BRGX_gcw.12.d
+	picture = GFX_report_event_BRG_event5
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.12.a
+	}
+}
+
+##################################################
+### Stage events - Bormann ###
+##################################################
+
+country_event = {
+	id = BRGX_gcw.13
+	title = BRGX_gcw.13.t
+	desc = BRGX_gcw.13.d
+	picture = GFX_report_event_BRG_event2
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.13.a
+	}
+}
+
+country_event = {
+	id = BRGX_gcw.14
+	title = BRGX_gcw.14.t
+	desc = BRGX_gcw.14.d
+	picture = GFX_report_event_BRG_army_3
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.14.a
+	}
+}
+
+country_event = {
+	id = BRGX_gcw.15
+	title = BRGX_gcw.15.t
+	desc = BRGX_gcw.15.d
+	picture = GFX_report_event_BRG_event11
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.15.a
+	}
+}
+
+##################################################
+### Stage events - Göring ###
+##################################################
+
+country_event = {
+	id = BRGX_gcw.16
+	title = BRGX_gcw.16.t
+	desc = BRGX_gcw.16.d
+	picture = GFX_report_event_BRG_event2
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.16.a
+	}
+}
+
+country_event = {
+	id = BRGX_gcw.17
+	title = BRGX_gcw.17.t
+	desc = BRGX_gcw.17.d
+	picture = GFX_report_event_BRG_army_1
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.17.a
+	}
+}
+
+country_event = {
+	id = BRGX_gcw.18
+	title = BRGX_gcw.18.t
+	desc = BRGX_gcw.18.d
+	picture = GFX_report_event_BRG_event6
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.18.a
+	}
+}
+
+##################################################
+### Stage events - Speer ###
+##################################################
+
+country_event = {
+	id = BRGX_gcw.19
+	title = BRGX_gcw.19.t
+	desc = BRGX_gcw.19.d
+	picture = GFX_report_event_BRG_event2
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.19.a
+	}
+}
+
+country_event = {
+	id = BRGX_gcw.20
+	title = BRGX_gcw.20.t
+	desc = BRGX_gcw.20.d
+	picture = GFX_report_event_BRG_army_4
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.20.a
+	}
+}
+
+country_event = {
+	id = BRGX_gcw.21
+	title = BRGX_gcw.21.t
+	desc = BRGX_gcw.21.d
+	picture = GFX_report_event_BRG_industry_1
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.21.a
+	}
+}
+
+##################################################
+### Outcome - backed faction won ###
+##################################################
+
+country_event = {
+	id = BRGX_gcw.30
+	title = {
+		text = BRGX_gcw.30.t_hgr
+		trigger = { has_country_flag = BRGX_gcw_backed_hgr }
+	}
+	title = {
+		text = BRGX_gcw.30.t_bgr
+		trigger = { has_country_flag = BRGX_gcw_backed_bgr }
+	}
+	title = {
+		text = BRGX_gcw.30.t_ggr
+		trigger = { has_country_flag = BRGX_gcw_backed_ggr }
+	}
+	title = {
+		text = BRGX_gcw.30.t_sgr
+		trigger = { has_country_flag = BRGX_gcw_backed_sgr }
+	}
+	desc = {
+		text = BRGX_gcw.30.d_hgr
+		trigger = { has_country_flag = BRGX_gcw_backed_hgr }
+	}
+	desc = {
+		text = BRGX_gcw.30.d_bgr
+		trigger = { has_country_flag = BRGX_gcw_backed_bgr }
+	}
+	desc = {
+		text = BRGX_gcw.30.d_ggr
+		trigger = { has_country_flag = BRGX_gcw_backed_ggr }
+	}
+	desc = {
+		text = BRGX_gcw.30.d_sgr
+		trigger = { has_country_flag = BRGX_gcw_backed_sgr }
+	}
+	picture = GFX_report_event_BRG_army_2
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.30.a
+		BRGX_gcw_outcome_win = yes
+	}
+}
+
+##################################################
+### Outcome - backed faction lost, but held out ###
+##################################################
+
+country_event = {
+	id = BRGX_gcw.31
+	title = {
+		text = BRGX_gcw.31.t_hgr
+		trigger = { has_country_flag = BRGX_gcw_backed_hgr }
+	}
+	title = {
+		text = BRGX_gcw.31.t_bgr
+		trigger = { has_country_flag = BRGX_gcw_backed_bgr }
+	}
+	title = {
+		text = BRGX_gcw.31.t_ggr
+		trigger = { has_country_flag = BRGX_gcw_backed_ggr }
+	}
+	title = {
+		text = BRGX_gcw.31.t_sgr
+		trigger = { has_country_flag = BRGX_gcw_backed_sgr }
+	}
+	desc = {
+		text = BRGX_gcw.31.d_hgr
+		trigger = { has_country_flag = BRGX_gcw_backed_hgr }
+	}
+	desc = {
+		text = BRGX_gcw.31.d_bgr
+		trigger = { has_country_flag = BRGX_gcw_backed_bgr }
+	}
+	desc = {
+		text = BRGX_gcw.31.d_ggr
+		trigger = { has_country_flag = BRGX_gcw_backed_ggr }
+	}
+	desc = {
+		text = BRGX_gcw.31.d_sgr
+		trigger = { has_country_flag = BRGX_gcw_backed_sgr }
+	}
+	picture = GFX_report_event_BRG_army_3
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.31.a
+		BRGX_gcw_outcome_salvage = yes
+	}
+}
+
+##################################################
+### Outcome - backed faction collapsed ###
+##################################################
+
+country_event = {
+	id = BRGX_gcw.32
+	title = {
+		text = BRGX_gcw.32.t_hgr
+		trigger = { has_country_flag = BRGX_gcw_backed_hgr }
+	}
+	title = {
+		text = BRGX_gcw.32.t_bgr
+		trigger = { has_country_flag = BRGX_gcw_backed_bgr }
+	}
+	title = {
+		text = BRGX_gcw.32.t_ggr
+		trigger = { has_country_flag = BRGX_gcw_backed_ggr }
+	}
+	title = {
+		text = BRGX_gcw.32.t_sgr
+		trigger = { has_country_flag = BRGX_gcw_backed_sgr }
+	}
+	desc = {
+		text = BRGX_gcw.32.d_hgr
+		trigger = { has_country_flag = BRGX_gcw_backed_hgr }
+	}
+	desc = {
+		text = BRGX_gcw.32.d_bgr
+		trigger = { has_country_flag = BRGX_gcw_backed_bgr }
+	}
+	desc = {
+		text = BRGX_gcw.32.d_ggr
+		trigger = { has_country_flag = BRGX_gcw_backed_ggr }
+	}
+	desc = {
+		text = BRGX_gcw.32.d_sgr
+		trigger = { has_country_flag = BRGX_gcw_backed_sgr }
+	}
+	picture = GFX_report_event_BRG_brutalism_1
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.32.a
+		BRGX_gcw_outcome_humiliation = yes
+	}
+}
+
+##################################################
+### Outcome - backed faction won, but without our decisive stage ###
+##################################################
+
+country_event = {
+	id = BRGX_gcw.33
+	title = BRGX_gcw.33.t
+	desc = {
+		text = BRGX_gcw.33.d_hgr
+		trigger = { has_country_flag = BRGX_gcw_backed_hgr }
+	}
+	desc = {
+		text = BRGX_gcw.33.d_bgr
+		trigger = { has_country_flag = BRGX_gcw_backed_bgr }
+	}
+	desc = {
+		text = BRGX_gcw.33.d_ggr
+		trigger = { has_country_flag = BRGX_gcw_backed_ggr }
+	}
+	desc = {
+		text = BRGX_gcw.33.d_sgr
+		trigger = { has_country_flag = BRGX_gcw_backed_sgr }
+	}
+	picture = GFX_report_event_BRG_event3
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.33.a
+		BRGX_gcw_outcome_partial = yes
+	}
+}
+
+##################################################
+### Hidden watcher - polls the civil war every 30 days ###
+##################################################
+
+country_event = {
+	id = BRGX_gcw.90
+	title = BRGX_gcw.90.t
+	desc = BRGX_gcw.90.d
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = BRGX_gcw_resolved }
+			}
+			add_to_variable = { BRGX_gcw_polls = 1 }
+			if = {
+				limit = { BRGX_gcw_war_over = yes }
+				BRGX_gcw_resolve_outcome = yes
+			}
+			else = {
+				if = {
+					limit = {
+						check_variable = { BRGX_gcw_polls > 5 }
+						NOT = { has_country_flag = BRGX_gcw_side_holding }
+					}
+					if = {
+						limit = {
+							has_country_flag = BRGX_gcw_backed_hgr
+							country_exists = HGR
+							HGR = { surrender_progress < 0.5 }
+						}
+						set_country_flag = BRGX_gcw_side_holding
+					}
+					if = {
+						limit = {
+							has_country_flag = BRGX_gcw_backed_bgr
+							country_exists = BGR
+							BGR = { surrender_progress < 0.5 }
+						}
+						set_country_flag = BRGX_gcw_side_holding
+					}
+					if = {
+						limit = {
+							has_country_flag = BRGX_gcw_backed_ggr
+							country_exists = GGR
+							GGR = { surrender_progress < 0.5 }
+						}
+						set_country_flag = BRGX_gcw_side_holding
+					}
+					if = {
+						limit = {
+							has_country_flag = BRGX_gcw_backed_sgr
+							country_exists = SGR
+							SGR = { surrender_progress < 0.5 }
+						}
+						set_country_flag = BRGX_gcw_side_holding
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								has_country_flag = BRGX_gcw_backed_hgr
+								NOT = { country_exists = HGR }
+							}
+							AND = {
+								has_country_flag = BRGX_gcw_backed_bgr
+								NOT = { country_exists = BGR }
+							}
+							AND = {
+								has_country_flag = BRGX_gcw_backed_ggr
+								NOT = { country_exists = GGR }
+							}
+							AND = {
+								has_country_flag = BRGX_gcw_backed_sgr
+								NOT = { country_exists = SGR }
+							}
+						}
+					}
+					BRGX_gcw_resolve_outcome = yes
+				}
+				else = {
+					country_event = { id = BRGX_gcw.90 days = 30 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = BRGX_gcw.90.a
+	}
+}

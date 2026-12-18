@@ -11,7 +11,8 @@ from collections import defaultdict
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "extract"
 MODULES = ["tno_ordensstaat_ext", "BRGX_Global_Plan", "brg_ordnung",
-           "brg_ordnung_legacy_hide", "BRGX_Epilogue", "BRGX_Cheat"]
+           "brg_ordnung_legacy_hide", "BRGX_Epilogue", "BRGX_GER_Intervention",
+           "BRGX_Cheat"]
 
 TOKEN_RE = re.compile(r'[{}]|"[^"]*"|[^\s{}=]+|=')
 KEYWORD_SKIP = {"yes", "no"}
@@ -190,7 +191,12 @@ def extract_ids(data):
         # --- opinion modifiers
         if "/common/opinion_modifiers/" in "/" + rel.replace(os.sep, "/"):
             for n in nodes:
-                ids["opinion"].append((n.name, rel, n.line, mod))
+                # 顶层 opinion_modifiers = { ... } 只是容器，展开后才是真正的 id
+                if n.name == "opinion_modifiers":
+                    for om in n.children:
+                        ids["opinion"].append((om.name, rel, om.line, mod))
+                else:
+                    ids["opinion"].append((n.name, rel, n.line, mod))
     return ids, ns
 
 

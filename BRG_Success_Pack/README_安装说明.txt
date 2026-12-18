@@ -16,13 +16,14 @@
 典型完整路径（Windows）：
     C:\Users\<你的用户名>\Documents\Paradox Interactive\Hearts of Iron IV\mod\
 
-解压后 mod 文件夹里应当是 6 个文件夹 + 6 个 .mod 文件，平铺排列：
+解压后 mod 文件夹里应当是 7 个文件夹 + 7 个 .mod 文件，平铺排列：
 
     mod\tno_ordensstaat_ext\          + tno_ordensstaat_ext.mod
     mod\BRGX_Global_Plan\             + BRGX_Global_Plan.mod
     mod\brg_ordnung\                  + brg_ordnung.mod
     mod\brg_ordnung_legacy_hide\      + brg_ordnung_legacy_hide.mod
     mod\BRGX_Epilogue\                + BRGX_Epilogue.mod
+    mod\BRGX_GER_Intervention\        + BRGX_GER_Intervention.mod
     mod\BRGX_Cheat\                   + BRGX_Cheat.mod
 
 注意：不要再套一层 BRG_Success_Pack 文件夹。.mod 与同名文件夹必须同级。
@@ -37,13 +38,17 @@
   4. BRGX_Global_Plan           —— 四个区域计划（象/秃鹰/熊/狼）
   5. brg_ordnung                —— 秩序委员会（三条隐藏数值 + 危机链）
   6. BRGX_Epilogue              —— 黑日会议与三个结局
-  7. BRGX_Cheat                 —— 开挂菜单（调试用，可放最后）
-  8. brg_ordnung_legacy_hide    —— 旧国内 GUI 隐藏补丁（可选，必须最后）
+  7. BRGX_GER_Intervention      —— 德国内战干涉（只在德国内战期间出现）
+  8. BRGX_Cheat                 —— 开挂菜单（调试用，可放最后）
+  9. brg_ordnung_legacy_hide    —— 旧国内 GUI 隐藏补丁（可选，必须最后）
 
 说明：
-- 第 8 项 brg_ordnung_legacy_hide 会覆盖 TNO 的两个界面文件，只把旧国内窗口
+- 第 9 项 brg_ordnung_legacy_hide 会覆盖 TNO 的两个界面文件，只把旧国内窗口
   改成不可见，不删除任何 TNO 内容。它依赖第 5 项，所以必须排在它后面。
 - 前三项（TNO、汉化、以及本包内的国策层）顺序颠倒会导致国策/事件读不到。
+- 第 7 项 BRGX_GER_Intervention 必须排在 BRGX_Epilogue 之后：它会在德国干涉成功
+  时写 BRGX_recognition_germany，结局层靠这个旗标统计「承认来源」，顺序反了会导致
+  当月的承认计数漏一次（下个月会补上，但会看到会议界面数字跳变）。
 - .mod 里写的 dependencies 只是启动器的提示信息，游戏不会自动帮你排序，
   顺序必须手动在启动器里拖。
 
@@ -96,18 +101,37 @@
      或取消，可反复测试。
    - 平时游戏建议在启动器里关掉 BRGX_Cheat。
 
+5) 德国内战干涉（BRGX_GER_Intervention）
+   - **只在德国内战期间出现**：决议面板的「德国干涉」分类要求全局旗标
+     german_civil_war 存在、且 german_civil_war_end 还没出现。内战结束、或勃艮第
+     已经崩溃/起义（BRG_collapsed / BRG_Revolted）时，整个分类自动消失。
+   - 四条支援线，对应内战四方：HGR 海德里希 / BGR 鲍曼 / GGR 戈林 / SGR 施佩尔。
+     每条线 3 级，费用递增：
+       第 1 级 资金与装备    75 政治点 + 2000 步兵装备
+       第 2 级 志愿人员      100 政治点（给对方 1.5 万人力与 240 天志愿军精神）
+       第 3 级 决定性支援    150 政治点 + 3000 步兵装备
+   - 第 1 级一按就锁定立场（side_locked），之后不能换边，另外三条线的入口关闭。
+   - 内战结束后 30 天内自动结算，按「你支持的一方是否获胜 + 是否走到第 3 级」给出
+     四种结果：全胜（本國获得胜利精神，并写入 BRGX_recognition_germany，可被黑日
+     会议的「承认来源」计入）、部分成功、惨胜收场、屈辱收场。
+   - 海德里希（HGR）线额外有一条互斥：如果你已经走过 TNO 官方的党卫队援助渠道
+     （已完成国策「武装号召」，或已持有官方顾问等级 1/2/3 的旗标），HGR 线的第 1 级
+     不会出现，避免和 TNO 原版的海德里希剧情重复给同一个人送钱。
+
 
 四、已知风险与限制
 ----------------------------------------------------------------
 1) 本包只做过静态校验，没有在游戏内跑过。
    本环境没有 HOI4 客户端，无法用 -debug 模式实测。下列项目必须由你在游戏内确认
    （用启动器加 -debug，然后看 文档\...\Hearts of Iron IV\logs\error.log）：
-     - 「全球计划」「秩序委员会」「结局」「BRGX 作弊」四个决议分类是否出现；
+     - 「全球计划」「秩序委员会」「结局」「BRGX 作弊」「德国干涉」五个决议分类是否出现；
      - 「大团长的意志」等 34 个新国策是否出现在勃艮第国策树左侧；
      - 秩序委员会的隐藏数值是否每月变化、档位精神是否会自动切换；
      - 危机时钟归零是否真的走到 BRGX_oc.500，而不是报错停住；
      - 黑日会议决议在满足条件后是否变为可点；完成三区后等过 180 天，按钮是否仍在；
-     - 二次危机归零进入永久紧急状态后，C 结局「生存与承认」是否变为可签。
+     - 二次危机归零进入永久紧急状态后，C 结局「生存与承认」是否变为可签；
+     - 德国内战爆发时「德国干涉」分类是否出现，选边后其余三条线是否立刻消失，
+       内战结束后是否在 30 天内正常结算出结果事件。
 
 2) TNO 更新后需要重新合并「国策树头部」。
    tno_ordensstaat_ext\common\national_focus\tno_burgundy.txt 的前 17 行是照抄
@@ -143,8 +167,25 @@
    除 brg_ordnung_legacy_hide 覆盖的两个界面文件外，全部为新增文件。
    打包时另做了几处不涉及逻辑的格式修正：
      - BRGX_Cheat 的两个 loc 文件、tno_burgundy.txt 的换行由 CRLF 统一为 LF；
-     - BRGX_Global_Plan / BRGX_Epilogue / BRGX_Cheat 的 descriptor.mod 补上
-       path 行，使其与 .mod 完全一致。
+     - BRGX_Global_Plan / BRGX_Epilogue / BRGX_Cheat / BRGX_GER_Intervention
+       的 descriptor.mod 补上 path 行，使其与 .mod 完全一致。
+
+7) 海德里希官方渠道的互斥只做了「能做的那一半」。
+   TNO 原版另有一套党卫队官方援助分类（BRG_gcw_aid_heydrich_category）。本包没有
+   TNO 源码，无法确认该分类下的决议到底会写哪些旗标，所以**没有去猜旗标名**，
+   只用了两个可以确定的判据来做互斥：
+     - 已完成国策「武装号召」（BRG_the_call_to_arms）；
+     - 已持有官方顾问等级 1 / 2 / 3 的旗标（BRG_GCW_advisor_level_1/2/3_flag）。
+   HGR 线第 1 级的可见条件里，这三条 + 国策一条只要命中任意一条就不会出现。
+   如果游戏里发现「已经走了官方渠道，但勃艮第的 HGR 支援还能点」，说明 TNO 的
+   官方分类用的是别的旗标名——这种情况请把 error.log 和当时的决议截图发回，
+   不要自己改脚本。反过来，如果你希望两条渠道可以并存，也可以不管这一条。
+   其余三条线（BGR / GGR / SGR）不涉及官方渠道，没有额外限制。
+
+8) 德国干涉分支完全依赖 TNO 的内战全局旗标（german_civil_war / _end 与四个
+   _heydrichvic / _bormannvic / _goeringvic / _speervic）。本模块只读不写这些旗标，
+   不会影响 TNO 的内战进程。若 TNO 把某一方的胜利旗标改了名，结果会退化成
+   「部分成功」或「屈辱收场」，不会卡死。
 
 
 五、反馈问题时请附上

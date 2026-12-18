@@ -7,7 +7,8 @@ import sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "extract"
 MODULES = ["tno_ordensstaat_ext", "BRGX_Global_Plan", "brg_ordnung",
-           "brg_ordnung_legacy_hide", "BRGX_Epilogue", "BRGX_Cheat"]
+           "brg_ordnung_legacy_hide", "BRGX_Epilogue", "BRGX_GER_Intervention",
+           "BRGX_Cheat"]
 
 TEXTS = {}
 for mod in MODULES:
@@ -256,6 +257,56 @@ check("8 修复3 委员会权威", "兜底分支内仍保留档位旗标写入",
       "set_country_flag = BRGX_axis_council_secured" in ep_eff, "")
 check("8 修复3 委员会权威", "委员会侧仍是唯一写 BRGX_axis_council 变量的地方",
       not re.search(r"(?m)^\s*set_variable\s*=\s*\{\s*BRGX_axis_council\s*=", ep_eff), "")
+
+# ---------------------------------------------------------------- 9 德国内战干涉
+GER = "BRGX_GER_Intervention"
+ger_dec = TEXTS[GER + "/common/decisions/BRGX_germany_intervention_decisions.txt"]
+ger_eff = TEXTS[GER + "/common/scripted_effects/BRGX_germany_intervention_effects.txt"]
+ger_trg = TEXTS[GER + "/common/scripted_triggers/BRGX_germany_intervention_triggers.txt"]
+ger_cat = TEXTS[GER + "/common/decisions/categories/BRGX_germany_intervention_categories.txt"]
+
+ger_dec_ids = re.findall(r"(?m)^\t(BRGX_gcw_[a-z0-9_]+)\s*=\s*\{", ger_dec)
+check("9 德国干涉", "12 条决议全部存在", len(ger_dec_ids) == 12, "实际 %d：%s" % (len(ger_dec_ids), ger_dec_ids[:3]))
+check("9 德国干涉", "分类 id 与决议文件块名一致",
+      "BRGX_germany_intervention_category = {" in ger_cat
+      and "BRGX_germany_intervention_category = {" in ger_dec, "")
+check("9 德国干涉", "分类只在德国内战期间可见",
+      "has_global_flag = german_civil_war" in ger_cat
+      and "has_global_flag = german_civil_war_end" in ger_cat, "")
+
+ger_events = re.findall(r"id\s*=\s*(BRGX_gcw\.[0-9]+)", TEXTS[GER + "/events/BRGX_germany_intervention.txt"])
+check("9 德国干涉", "17 个事件全部存在", len(set(ger_events)) == 17,
+      "实际 %d：%s" % (len(set(ger_events)), sorted(set(ger_events))[:6]))
+check("9 德国干涉", "事件全部 is_triggered_only", TEXTS[GER + "/events/BRGX_germany_intervention.txt"].count("is_triggered_only = yes") == 17, "")
+
+# german_civil_war* 只读
+writes = where(r"(set|clr)_global_flag\s*=\s*german_civil_war")
+check("9 德国干涉", "german_civil_war* 只读（0 处 set/clr_global_flag）", not writes,
+      "%d 处" % len(writes))
+reads = where(r"has_global_flag\s*=\s*german_civil_war")
+check("9 德国干涉", "german_civil_war* 有读取点（含 _end / 4 个 vic）", len(reads) >= 6, "%d 处" % len(reads))
+
+# 识别来源枚举兼容
+set_rec = set(re.findall(r"set_country_flag\s*=\s*(BRGX_recognition_[a-z_]+)", "\n".join(TEXTS.values())))
+enum_rec = set(re.findall(r"has_country_flag\s*=\s*(BRGX_recognition_[a-z_]+)", ep_eff))
+check("9 德国干涉", "BRGX_recognition_germany 由本模块设置", "BRGX_recognition_germany" in set_rec, "")
+check("9 德国干涉", "所有被设置的 BRGX_recognition_* 都在结局层枚举里",
+      set_rec <= enum_rec, "设置 %d 个，未枚举：%s" % (len(set_rec), sorted(set_rec - enum_rec)))
+
+# 海德里希官方渠道互斥
+check("9 德国干涉", "HGR 线排除 TNO 国策 BRG_the_call_to_arms",
+      "NOT = { has_completed_focus = BRG_the_call_to_arms }" in ger_dec, "")
+for lv in (1, 2, 3):
+    f = "BRG_GCW_advisor_level_%d_flag" % lv
+    check("9 德国干涉", "HGR 线排除 %s" % f, ("NOT = { has_country_flag = %s }" % f) in ger_dec, "")
+check("9 德国干涉", "未虚构 BRG_gcw_aid_heydrich_category 相关 flag（只读改造前状态）",
+      "BRG_gcw_aid_heydrich" not in "\n".join(TEXTS.values()), "")
+
+# 只新增文件，不改 TNO
+ger_files = [k for k in TEXTS if k.startswith(GER)]
+check("9 德国干涉", "只新增自有文件（9 个 .txt/.yml），无 replace_path",
+      len(ger_files) == 9 and not any("replace_path" in TEXTS[k] for k in ger_files),
+      "实际 %d 个文件" % len(ger_files))
 
 # ---------------------------------------------------------------- 输出
 print("| 组 | 检查项 | 结果 | 证据 |")

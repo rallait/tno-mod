@@ -78,3 +78,18 @@
 | 8 修复3 委员会权威 | 权威分支内不写 BRGX_axis_council_* 档位旗标 | PASS | 权威分支长度 294 字符 |
 | 8 修复3 委员会权威 | 兜底分支内仍保留档位旗标写入 | PASS |  |
 | 8 修复3 委员会权威 | 委员会侧仍是唯一写 BRGX_axis_council 变量的地方 | PASS |  |
+| 9 德国干涉 | 12 条决议全部存在 | PASS | 实际 12：['BRGX_gcw_back_hgr_1', 'BRGX_gcw_back_hgr_2', 'BRGX_gcw_back_hgr_3'] |
+| 9 德国干涉 | 分类 id 与决议文件块名一致 | PASS |  |
+| 9 德国干涉 | 分类只在德国内战期间可见 | PASS |  |
+| 9 德国干涉 | 17 个事件全部存在 | PASS | 实际 17：['BRGX_gcw.10', 'BRGX_gcw.11', 'BRGX_gcw.12', 'BRGX_gcw.13', 'BRGX_gcw.14', 'BRGX_gcw.15'] |
+| 9 德国干涉 | 事件全部 is_triggered_only | PASS |  |
+| 9 德国干涉 | german_civil_war* 只读（0 处 set/clr_global_flag） | PASS | 0 处 |
+| 9 德国干涉 | german_civil_war* 有读取点（含 _end / 4 个 vic） | PASS | 15 处 |
+| 9 德国干涉 | BRGX_recognition_germany 由本模块设置 | PASS |  |
+| 9 德国干涉 | 所有被设置的 BRGX_recognition_* 都在结局层枚举里 | PASS | 设置 1 个，未枚举：[] |
+| 9 德国干涉 | HGR 线排除 TNO 国策 BRG_the_call_to_arms | PASS |  |
+| 9 德国干涉 | HGR 线排除 BRG_GCW_advisor_level_1_flag | PASS |  |
+| 9 德国干涉 | HGR 线排除 BRG_GCW_advisor_level_2_flag | PASS |  |
+| 9 德国干涉 | HGR 线排除 BRG_GCW_advisor_level_3_flag | PASS |  |
+| 9 德国干涉 | 未虚构 BRG_gcw_aid_heydrich_category 相关 flag（只读改造前状态） | PASS |  |
+| 9 德国干涉 | 只新增自有文件（9 个 .txt/.yml），无 replace_path | PASS | 实际 9 个文件 |
