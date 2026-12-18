@@ -1,4 +1,4 @@
-l_english:
+﻿l_english:
 
  # ===== Focus tree =====
  ordensstaat_ext_will_of_the_grandmaster:0 "The Grandmaster's Will"
@@ -149,10 +149,6 @@ l_english:
  ordensstaat_ext_nuclear_desc:0 "Enrichment, testing, and deterrence."
 
  # ===== Decisions =====
- ordensstaat_ext_enable_tree:0 "Activate the Extended Focus Tree"
- ordensstaat_ext_enable_tree_desc:0 "Switch Burgundy to the extended focus tree. The original TNO tree is not modified and can be restored at any time."
- ordensstaat_ext_restore_tree:0 "Return to the Original Focus Tree"
- ordensstaat_ext_restore_tree_desc:0 "Return Burgundy to the original TNO focus tree."
  ordensstaat_ext_ss_inspection:0 "SS Inspection"
  ordensstaat_ext_ss_inspection_desc:0 "A 30-day inspection of the ministries. Stability +2% when it ends."
  ordensstaat_ext_bureaucratic_purge:0 "Bureaucratic Purge"
@@ -212,7 +208,3 @@ l_english:
  ordensstaat_ext.7.title:0 "The Operation Closes"
  ordensstaat_ext.7.desc:0 "The files are sealed. Temporary measures are wound down, and the Ordensstaat returns to its normal rhythm."
  ordensstaat_ext.7.a:0 "Close the file."
-
- ordensstaat_ext.10.title:0 "The Extended Programme"
- ordensstaat_ext.10.desc:0 "The extended focus tree is now active. The original TNO tree has not been modified; a decision in the Internal Order category can restore it at any time."
- ordensstaat_ext.10.a:0 "Understood."

@@ -1,45 +1,5 @@
 ordensstaat_ext_internal = {
-	# 兼容入口：启用/返回扩展国策树
-	ordensstaat_ext_enable_tree = {
-		icon = generic_political_actions
-		visible = {
-			original_tag = BRG
-			NOT = { has_country_flag = ordensstaat_ext_tree_active }
-		}
-		complete_effect = {
-			load_focus_tree = {
-				tree = ordensstaat_ext_focus
-				keep_completed = yes
-			}
-			set_country_flag = ordensstaat_ext_tree_active
-			add_ideas = ordensstaat_ext_idea_rigid_administration
-			country_event = { id = ordensstaat_ext.10 days = 1 }
-		}
-		ai_will_do = { factor = 0 }
-	}
-
-	ordensstaat_ext_restore_tree = {
-		icon = generic_political_actions
-		visible = {
-			original_tag = BRG
-			has_country_flag = ordensstaat_ext_tree_active
-		}
-		complete_effect = {
-			load_focus_tree = {
-				tree = tno_burgundy_main
-				keep_completed = yes
-			}
-			clr_country_flag = ordensstaat_ext_tree_active
-			if = {
-				limit = { has_idea = ordensstaat_ext_idea_rigid_administration }
-				remove_ideas = ordensstaat_ext_idea_rigid_administration
-			}
-		}
-		ai_will_do = { factor = 0 }
-	}
-
 	ordensstaat_ext_ss_inspection = {
-		icon = generic_political_actions
 		cost = 25
 		days_remove = 30
 		visible = { original_tag = BRG }
@@ -55,7 +15,6 @@ ordensstaat_ext_internal = {
 	}
 
 	ordensstaat_ext_bureaucratic_purge = {
-		icon = generic_political_actions
 		cost = 50
 		days_remove = 90
 		visible = { original_tag = BRG }
@@ -78,7 +37,6 @@ ordensstaat_ext_internal = {
 	}
 
 	ordensstaat_ext_grandmaster_speech = {
-		icon = generic_political_actions
 		cost = 25
 		days_remove = 60
 		visible = { original_tag = BRG }
@@ -99,7 +57,6 @@ ordensstaat_ext_internal = {
 
 ordensstaat_ext_war_economy = {
 	ordensstaat_ext_labor_quota = {
-		icon = generic_construction
 		cost = 50
 		days_remove = 60
 		visible = { original_tag = BRG }
@@ -118,7 +75,6 @@ ordensstaat_ext_war_economy = {
 	}
 
 	ordensstaat_ext_lorraine_resources = {
-		icon = generic_construction
 		cost = 25
 		days_remove = 90
 		visible = { original_tag = BRG }
@@ -138,7 +94,6 @@ ordensstaat_ext_war_economy = {
 	}
 
 	ordensstaat_ext_tight_rationing = {
-		icon = generic_construction
 		days_remove = 90
 		visible = { original_tag = BRG }
 		available = {
@@ -160,7 +115,6 @@ ordensstaat_ext_war_economy = {
 
 ordensstaat_ext_black_international = {
 	ordensstaat_ext_infiltrate_neighbor = {
-		icon = generic_intelligence
 		cost = 50
 		days_remove = 120
 		visible = {
@@ -192,7 +146,6 @@ ordensstaat_ext_black_international = {
 	}
 
 	ordensstaat_ext_fund_branches = {
-		icon = generic_intelligence
 		cost = 25
 		days_remove = 90
 		visible = {
@@ -221,7 +174,6 @@ ordensstaat_ext_black_international = {
 	}
 
 	ordensstaat_ext_coup = {
-		icon = generic_intelligence
 		cost = 100
 		visible = {
 			original_tag = BRG
@@ -262,7 +214,6 @@ ordensstaat_ext_black_international = {
 	}
 
 	ordensstaat_ext_withdraw_branches = {
-		icon = generic_intelligence
 		visible = {
 			original_tag = BRG
 			has_country_flag = ordensstaat_ext_black_international_unlocked
@@ -289,7 +240,6 @@ ordensstaat_ext_black_international = {
 
 ordensstaat_ext_nuclear = {
 	ordensstaat_ext_accelerate_enrichment = {
-		icon = generic_scientific
 		cost = 75
 		days_remove = 180
 		visible = {
@@ -305,7 +255,7 @@ ordensstaat_ext_nuclear = {
 				name = ordensstaat_ext_enrichment_bonus
 				bonus = 0.3
 				uses = 1
-				category = nuclear
+				category = nuclear_tech
 			}
 			set_country_flag = ordensstaat_ext_cd_accelerate_enrichment
 			country_event = { id = ordensstaat_ext.920 days = 365 }
@@ -314,7 +264,6 @@ ordensstaat_ext_nuclear = {
 	}
 
 	ordensstaat_ext_nuclear_test = {
-		icon = generic_scientific
 		cost = 150
 		visible = {
 			original_tag = BRG
@@ -334,7 +283,6 @@ ordensstaat_ext_nuclear = {
 	}
 
 	ordensstaat_ext_deterrence_declaration = {
-		icon = generic_scientific
 		cost = 50
 		days_remove = 90
 		visible = {

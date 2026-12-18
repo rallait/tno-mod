@@ -149,10 +149,6 @@
  ordensstaat_ext_nuclear_desc:0 "浓缩、试验与威慑。"
 
  # ===== 决议 =====
- ordensstaat_ext_enable_tree:0 "启用扩展国策树"
- ordensstaat_ext_enable_tree_desc:0 "将勃艮第切换至扩展国策树。TNO 原国策树不会被修改，随时可以恢复。"
- ordensstaat_ext_restore_tree:0 "返回原国策树"
- ordensstaat_ext_restore_tree_desc:0 "将勃艮第切回 TNO 原国策树。"
  ordensstaat_ext_ss_inspection:0 "党卫军巡查"
  ordensstaat_ext_ss_inspection_desc:0 "为期 30 天的部门巡查。结束时稳定度 +2%。"
  ordensstaat_ext_bureaucratic_purge:0 "官僚整肃"
@@ -212,7 +208,3 @@
  ordensstaat_ext.7.title:0 "收束"
  ordensstaat_ext.7.desc:0 "档案封存，临时措施逐步取消，骑士团国恢复日常节奏。"
  ordensstaat_ext.7.a:0 "结案。"
-
- ordensstaat_ext.10.title:0 "扩展方案"
- ordensstaat_ext.10.desc:0 "扩展国策树已经启用。TNO 原国策树未被修改，可在“内部秩序”决议中随时恢复。"
- ordensstaat_ext.10.a:0 "明白。"

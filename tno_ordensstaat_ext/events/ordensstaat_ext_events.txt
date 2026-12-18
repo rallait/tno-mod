@@ -195,18 +195,6 @@ country_event = {
 	}
 }
 
-# 扩展国策树启用说明
-country_event = {
-	id = ordensstaat_ext.10
-	title = ordensstaat_ext.10.title
-	desc = ordensstaat_ext.10.desc
-	is_triggered_only = yes
-
-	option = {
-		name = ordensstaat_ext.10.a
-	}
-}
-
 # ===== 冷却清理（隐藏） =====
 
 country_event = {
