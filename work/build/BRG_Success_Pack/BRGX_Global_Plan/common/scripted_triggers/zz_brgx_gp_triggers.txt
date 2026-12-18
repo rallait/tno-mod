@@ -1,0 +1,82 @@
+# BRGX Global Plan - standalone TNO submod
+# New files only. Do not overwrite TNO common/events/gfx files.
+# Verified against TNO 1.10.0c (core):
+#   BRG_start_tree          -> debug-only tree opening flag (history line commented out, cleared by scripted effect)
+#   BRG_start_tree_complete -> real flag set by BRG_unlock.1
+#   BRG_collapsed           -> real country flag used by TNO Burgundy categories
+#   readiness flags         -> all are GLOBAL flags in TNO, never country flags
+
+BRGX_gp_tree_started = {
+	OR = {
+		has_country_flag = BRG_start_tree
+		has_country_flag = BRG_start_tree_complete
+		has_completed_focus = BRG_unter_der_schwarzen_sonne
+	}
+}
+
+BRGX_gp_root_ok = {
+	tag = BRG
+	NOT = { has_country_flag = BRG_collapsed }
+	BRGX_gp_tree_started = yes
+	has_country_flag = BRGX_gp_initialized
+}
+
+BRGX_gp_any_plan_active = {
+	OR = {
+		has_country_flag = BRGX_gp_active_elefant
+		has_country_flag = BRGX_gp_active_kondor
+		has_country_flag = BRGX_gp_active_bar
+		has_country_flag = BRGX_gp_active_wolf
+	}
+}
+
+BRGX_gp_can_start_plan = {
+	BRGX_gp_root_ok = yes
+	NOT = { BRGX_gp_any_plan_active = yes }
+	NOT = { has_country_flag = BRGX_gp_cd_global }
+}
+
+BRGX_gp_any_stall = {
+	OR = {
+		has_country_flag = BRGX_gp_stall_elefant
+		has_country_flag = BRGX_gp_stall_kondor
+		has_country_flag = BRGX_gp_stall_baer
+		has_country_flag = BRGX_gp_stall_wolf
+	}
+}
+
+BRGX_gp_all_regions_done = {
+	has_country_flag = BRGX_plan_elefant_done
+	has_country_flag = BRGX_plan_kondor_done
+	has_country_flag = BRGX_plan_baer_done
+	has_country_flag = BRGX_plan_wolf_done
+}
+
+BRGX_gp_three_regions_done = {
+	check_variable = { BRGX_gp_completed_count > 2 }
+}
+
+BRGX_gp_elefant_ready = {
+	has_global_flag = south_african_war_happening
+}
+
+BRGX_gp_kondor_ready = {
+	OR = {
+		has_global_flag = IBW_happening
+		has_global_flag = IBW_CONFLICT
+	}
+}
+
+BRGX_gp_bar_ready = {
+	OR = {
+		has_global_flag = RUS_West_Russian_unification
+		has_global_flag = RUS_Russia_unification
+	}
+}
+
+BRGX_gp_wolf_ready = {
+	OR = {
+		has_global_flag = oil_crisis_foreshocks
+		has_global_flag = oil_crisis_full_swing
+	}
+}

@@ -1,0 +1,17 @@
+# BRGX Global Plan - standalone TNO submod
+# New files only. Do not overwrite TNO common/events/gfx files.
+
+on_actions = {
+	on_startup = {
+		effect = {
+			BRG = {
+				BRGX_gp_init = yes
+			}
+		}
+	}
+	on_monthly = {
+		effect = {
+			BRGX_gp_monthly_tick = yes
+		}
+	}
+}

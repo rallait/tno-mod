@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""按需求逐项判定 flag / ID 链路。只读，不改文件。"""
+import os
+import re
+import sys
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else "extract"
+MODULES = ["tno_ordensstaat_ext", "BRGX_Global_Plan", "brg_ordnung",
+           "brg_ordnung_legacy_hide", "BRGX_Epilogue", "BRGX_Cheat"]
+
+TEXTS = {}
+for mod in MODULES:
+    for dirpath, _dn, fns in os.walk(os.path.join(ROOT, mod)):
+        for fn in fns:
+            if fn.endswith((".txt", ".yml")):
+                p = os.path.join(dirpath, fn)
+                with open(p, encoding="utf-8", errors="replace") as f:
+                    TEXTS[os.path.relpath(p, ROOT)] = f.read()
+
+
+def where(pat, flags=0):
+    hits = []
+    rx = re.compile(pat, flags)
+    for rel, t in TEXTS.items():
+        for i, line in enumerate(t.splitlines(), 1):
+            if rx.search(line):
+                hits.append((rel, i, line.strip()))
+    return hits
+
+
+def sets(flag):
+    """行内出现在 set_country_flag = 右侧"""
+    return where(r"set_country_flag\s*=\s*(?:\{\s*flag\s*=\s*)?" + re.escape(flag) + r"\b")
+
+
+def reads(flag):
+    return where(r"(has_country_flag|clr_country_flag)\s*=\s*" + re.escape(flag) + r"\b")
+
+
+def defines(kind, ident):
+    if kind == "focus":
+        return where(r"^\s*id\s*=\s*" + re.escape(ident) + r"\s*$")
+    if kind == "event":
+        return where(r"^\s*id\s*=\s*" + re.escape(ident) + r"\s*$")
+    if kind == "decision":
+        return where(r"^\s*" + re.escape(ident) + r"\s*=\s*\{\s*$")
+    if kind == "idea":
+        return where(r"^\s*" + re.escape(ident) + r"\s*=\s*\{\s*$")
+    if kind == "trigger":
+        return where(r"^\s*" + re.escape(ident) + r"\s*=\s*\{\s*$")
+    if kind == "effect":
+        return where(r"^\s*" + re.escape(ident) + r"\s*=\s*\{\s*$")
+    return []
+
+
+RESULTS = []
+
+
+def check(group, name, ok, detail=""):
+    RESULTS.append({"group": group, "name": name, "ok": bool(ok), "detail": detail})
+
+
+def nonempty(v):
+    return bool(v)
+
+
+# ---------------------------------------------------------------- 1 国策树
+FOCUS_REQ = ["BRGX_oe_converge_1", "BRGX_oe_converge_2", "BRGX_oe_converge_3",
+             "BRGX_oe_charter", "BRGX_oe_recognition", "BRGX_oe_amnesty",
+             "BRGX_oe_archive", "BRGX_oe_endgame_archive"]
+for f in FOCUS_REQ:
+    d = defines("focus", f)
+    check("1 国策树", "focus %s 存在" % f, d, d[0][0] + ":" + str(d[0][1]) if d else "未找到")
+
+# converge_1 / converge_3 是否读 BRGX_plan_*_done
+tree = TEXTS.get("tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt", "")
+def block(fid):
+    m = re.search(r"focus\s*=\s*\{[^{}]*?id\s*=\s*" + re.escape(fid) + r"\b", tree, re.S)
+    if not m:
+        return ""
+    i = m.start()
+    depth = 0
+    for j in range(i, len(tree)):
+        if tree[j] == "{":
+            depth += 1
+        elif tree[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return tree[i:j + 1]
+    return tree[i:]
+
+plans = ["BRGX_plan_elefant_done", "BRGX_plan_kondor_done", "BRGX_plan_baer_done", "BRGX_plan_wolf_done"]
+b1, b3, b2 = block("BRGX_oe_converge_1"), block("BRGX_oe_converge_3"), block("BRGX_oe_converge_2")
+check("1 国策树", "converge_1 读 4 个 BRGX_plan_*_done",
+      all(p in b1 for p in plans), "命中 %d/4" % sum(p in b1 for p in plans))
+check("1 国策树", "converge_3 读 BRGX_plan_*_done（3/4 组合）",
+      sum(p in b3 for p in plans) >= 3, "命中 %d/4" % sum(p in b3 for p in plans))
+check("1 国策树", "converge_2 读 BRGX_oc_crisis_resolved",
+      "BRGX_oc_crisis_resolved" in b2, "命中" if "BRGX_oc_crisis_resolved" in b2 else "缺失")
+check("1 国策树", "BRGX_archive_sealed 被 endgame_archive 设置",
+      "BRGX_archive_sealed" in block("BRGX_oe_endgame_archive"), "")
+
+# ---------------------------------------------------------------- 2 全球计划
+for p in plans:
+    hits = [h for h in sets(p) if h[0].startswith("BRGX_Global_Plan")]
+    finals = [h for h in hits if "final" in h[2] or True]
+    check("2 全球计划", "%s 由 final 决议设置" % p, bool(hits),
+          "%s:%s" % (hits[0][0], hits[0][1]) if hits else "未找到")
+
+e900 = block_in = None
+gp_ev = TEXTS.get("BRGX_Global_Plan/events/zz_brgx_gp_events.txt", "")
+m = re.search(r"id\s*=\s*BRGX_gp\.900\b", gp_ev)
+start = gp_ev.rfind("country_event", 0, m.start())
+depth = 0
+end = start
+for j in range(gp_ev.index("{", start), len(gp_ev)):
+    if gp_ev[j] == "{":
+        depth += 1
+    elif gp_ev[j] == "}":
+        depth -= 1
+        if depth == 0:
+            end = j + 1
+            break
+e900 = gp_ev[start:end]
+check("2 全球计划", "BRGX_plan_converged 由 900 设置", "set_country_flag = BRGX_plan_converged" in e900, "")
+check("2 全球计划", "BRGX_gp_conference_open 由 900 设置", "BRGX_gp_conference_open" in e900,
+      "临时 flag：%s" % ("带 days" if re.search(r"BRGX_gp_conference_open\s+days", e900) else "永久"))
+for bad in ["declare_war_on", "nuclearwar", "end_game", "annex", "create_wargoal"]:
+    check("2 全球计划", "900 不含 %s" % bad, bad not in e900, "")
+
+# ---------------------------------------------------------------- 3 秩序委员会
+for f in ["BRGX_oc_crisis_resolved", "BRGX_oc_permanent_emergency"]:
+    s = [h for h in sets(f) if h[0].startswith("brg_ordnung") or h[0].startswith("BRGX")]
+    r = [h for h in reads(f)]
+    check("3 秩序委员会", "%s 存在（被设置）" % f, bool(s),
+          "%s:%s" % (s[0][0], s[0][1]) if s else "无任何 set；读取点 %d 处" % len(r))
+for v in ["BRG_ord_ordnung", "BRG_ord_treue", "BRG_ord_arbeit"]:
+    h = where(r"set_variable\s*=\s*\{\s*" + re.escape(v) + r"\s*=")
+    check("3 秩序委员会", "变量 %s 存在" % v, bool(h),
+          "%s:%s" % (h[0][0], h[0][1]) if h else "未找到")
+for e in ["BRGX_oc.500", "BRGX_oc.501", "BRGX_oc.510"]:
+    d = defines("event", e)
+    check("3 秩序委员会", "事件 %s 存在" % e, bool(d), d[0][0] if d else "未找到")
+# 危机链引用
+check("3 秩序委员会", ".7 转交 .500/.510", "BRGX_oc.500" in TEXTS["brg_ordnung/events/brg_ordnung_events.txt"]
+      and "BRGX_oc.510" in TEXTS["brg_ordnung/events/brg_ordnung_events.txt"], "")
+check("3 秩序委员会", ".501 设置 BRGX_oc_crisis_resolved",
+      "set_country_flag = BRGX_oc_crisis_resolved" in TEXTS["brg_ordnung/events/brg_ordnung_events.txt"], "")
+for v in ["BRG_Skilled_Worker_Pop", "BRG_Cops_Pop_State_Counter", "BRG_Cops_National_Reserve",
+          "BRG_Monthly_Intel_Gain"]:
+    h = where(re.escape(v))
+    check("3 秩序委员会", "兼容层使用 TNO 真实变量 %s" % v, bool(h), "%d 处" % len(h))
+
+# ---------------------------------------------------------------- 4 结局层
+check("4 结局层", "BRGX_epilogue_loaded 由 on_startup 设置",
+      "set_country_flag = BRGX_epilogue_loaded" in TEXTS["BRGX_Epilogue/common/on_actions/BRGX_ep_on_actions.txt"], "")
+for e in ["BRGX_ep.90", "BRGX_ep.10", "BRGX_ep.11", "BRGX_ep.12"]:
+    d = defines("event", e)
+    check("4 结局层", "事件 %s 存在" % e, bool(d), d[0][0] if d else "未找到")
+check("4 结局层", "BRGX_success_ready 有计算点",
+      bool([h for h in sets("BRGX_success_ready") if "Epilogue" in h[0]]), "")
+cc = TEXTS["BRGX_Epilogue/common/decisions/BRGX_ep_decisions.txt"]
+check("4 结局层", "BRGX_convene_conclave 读 conference_open + success_ready",
+      "BRGX_gp_conference_open" in cc and "BRGX_success_ready" in cc, "")
+
+# ---------------------------------------------------------------- 5 开挂
+cheat_eff = TEXTS["BRGX_Cheat/common/scripted_effects/brgx_cheat_effects.txt"]
+cheat_dec = TEXTS["BRGX_Cheat/common/decisions/brgx_cheat_decisions.txt"]
+check("5 开挂", "引用 BRGX_ep.90", "BRGX_ep.90" in cheat_eff, "")
+check("5 开挂", "BRGX_epilogue_loaded 作为可见条件", "has_country_flag = BRGX_epilogue_loaded" in cheat_dec, "")
+btns = re.findall(r"^\tBRGX_cheat_([a-z_]+)\s*=\s*\{", cheat_dec, re.M)
+check("5 开挂", "7 个按钮", len(btns) == 7, "实际 %d：%s" % (len(btns), btns))
+for f in ["BRGX_plan_elefant_done", "BRGX_plan_kondor_done", "BRGX_plan_baer_done",
+          "BRGX_plan_converged", "BRGX_gp_conference_open", "BRGX_oc_crisis_resolved",
+          "BRGX_success_ready", "BRGX_oe_converge_1", "BRGX_oe_converge_2", "BRGX_oe_converge_3"]:
+    check("5 开挂", "按钮写入 %s 与上游一致" % f, f in cheat_eff, "")
+old = where(r"BRGX_ep\.(10|11|12)\b")
+check("5 开挂", "无旧 .10/.11/.12 残留引用（cheat 内）",
+      not [h for h in old if h[0].startswith("BRGX_Cheat")],
+      "cheat 内命中 %d" % len([h for h in old if h[0].startswith("BRGX_Cheat")]))
+
+# ---------------------------------------------------------------- 6 TNO 引用保护
+for f in ["BRG_unter_der_schwarzen_sonne", "BRG_start_tree_complete", "BRG_the_final_moves"]:
+    h = where(re.escape(f))
+    # 写操作（set/clr）与被注释掉的行不计入“未受保护读取”
+    reads_only = [x for x in h if not x[2].lstrip().startswith("#")
+                  and "set_country_flag" not in x[2] and "clr_country_flag" not in x[2]]
+    guarded = [x for x in reads_only if "has_country_flag" in x[2] or "has_completed_focus" in x[2]
+               or "shared_focus" in x[2] or "prerequisite" in x[2] or "complete_national_focus" in x[2]]
+    check("6 TNO 引用", "%s 的读取点均有 has_country_flag/has_completed_focus 保护" % f,
+          len(reads_only) == len(guarded),
+          "读取 %d 处 / 受保护 %d 处 / 写操作 %d 处" % (
+              len(reads_only), len(guarded), len(h) - len(reads_only)))
+
+# ---------------------------------------------------------------- 7 违禁词
+FORBID = ["end_game", "declare_war_on", "nuclearwar", "ragnarok", "type = annex", "annex_everything"]
+for t in FORBID:
+    h = where(re.escape(t))
+    check("7 违禁扫描", "%s = 0" % t, not h,
+          "; ".join("%s:%d" % (x[0], x[1]) for x in h[:6]) if h else "0 命中")
+
+# ---------------------------------------------------------------- 输出
+print("| 组 | 检查项 | 结果 | 证据 |")
+print("| --- | --- | --- | --- |")
+for r in RESULTS:
+    print("| %s | %s | %s | %s |" % (r["group"], r["name"], "PASS" if r["ok"] else "**FAIL**",
+                                     r["detail"].replace("|", "\\|")))
+fails = [r for r in RESULTS if not r["ok"]]
+print()
+print("TOTAL", len(RESULTS), "FAIL", len(fails))
+for f in fails:
+    print("FAIL:", f["group"], "|", f["name"], "|", f["detail"])

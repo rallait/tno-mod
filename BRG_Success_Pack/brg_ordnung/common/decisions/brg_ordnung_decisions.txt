@@ -1,0 +1,272 @@
+##########################################################
+# BRG Ordnung Committee - decisions
+# 分类 BRG_ordnung，全部 id 以 BRG_ord_ 开头
+##########################################################
+
+BRG_ordnung = {
+
+	##################################################
+	# 三条月度指令（每月只能选一条，选后锁到下次月初）
+	##################################################
+
+	BRG_ord_decision_monitor = {
+		allowed = { tag = BRG }
+		visible = {
+			has_country_flag = BRG_ord_active
+			NOT = { BRG_ord_orders_blocked = yes }
+		}
+		available = {
+			BRG_ord_lock_available = yes
+		}
+
+		cost = 25
+
+		complete_effect = { BRG_ord_do_monitor = yes }
+
+		ai_will_do = { factor = 0 }
+	}
+
+	BRG_ord_decision_forced_labor = {
+		allowed = { tag = BRG }
+		visible = {
+			has_country_flag = BRG_ord_active
+			NOT = { BRG_ord_orders_blocked = yes }
+		}
+		available = {
+			BRG_ord_lock_available = yes
+		}
+
+		cost = 15
+		custom_cost_trigger = {
+			political_power > 14.99
+			has_manpower > 499
+		}
+		custom_cost_text = BRG_ord_cost_mp_500
+
+		complete_effect = { BRG_ord_do_forced_labor = yes }
+
+		ai_will_do = { factor = 0 }
+	}
+
+	BRG_ord_decision_purge = {
+		allowed = { tag = BRG }
+		visible = {
+			has_country_flag = BRG_ord_active
+			NOT = { BRG_ord_orders_blocked = yes }
+		}
+		available = {
+			BRG_ord_lock_available = yes
+			check_variable = { BRG_ord_purge_lock < 1 }
+			NOT = { has_country_flag = BRG_ord_legion_risen }
+		}
+
+		cost = 40
+
+		complete_effect = { BRG_ord_do_purge = yes }
+
+		ai_will_do = { factor = 0 }
+	}
+
+	##################################################
+	# 紧急镇压（秩序 <30）
+	##################################################
+
+	BRG_ord_decision_crackdown = {
+		allowed = { tag = BRG }
+		visible = {
+			has_country_flag = BRG_ord_active
+			check_variable = { BRG_ord_ordnung < 30 }
+		}
+		available = {
+			BRG_ord_lock_available = yes
+		}
+
+		cost = 100
+		custom_cost_trigger = {
+			political_power > 99.99
+			has_manpower > 11999
+		}
+		custom_cost_text = BRG_ord_cost_mp_12000
+		days_re_enable = 180
+
+		complete_effect = { BRG_ord_do_crackdown = yes }
+
+		ai_will_do = { factor = 0 }
+	}
+
+	##################################################
+	# 与军团交易（忠诚 <35，一次性）
+	##################################################
+
+	BRG_ord_decision_legion_deal = {
+		allowed = { tag = BRG }
+		visible = {
+			has_country_flag = BRG_ord_active
+			check_variable = { BRG_ord_treue < 35 }
+		}
+		available = {
+			NOT = { has_country_flag = BRG_ord_legion_deal_done }
+		}
+
+		cost = 75
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = BRG_ord_legion_deal_done
+			BRG_ord_do_legion_deal = yes
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	##################################################
+	# 大清洗（危机时钟中，仅一次）
+	##################################################
+
+	BRG_ord_decision_great_purge = {
+		allowed = { tag = BRG }
+		visible = {
+			has_country_flag = BRG_ord_active
+			BRG_ord_has_clock = yes
+		}
+		available = {
+			NOT = { has_country_flag = BRG_ord_great_purge_done }
+		}
+
+		cost = 200
+		custom_cost_trigger = {
+			political_power > 199.99
+			has_manpower > 29999
+		}
+		custom_cost_text = BRG_ord_cost_mp_30000
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = BRG_ord_great_purge_done
+			add_stability = -0.03
+			BRG_ord_do_great_purge = yes
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	##################################################
+	# 工业 / 基建 / 城市工程
+	##################################################
+
+	BRG_ord_decision_industry_push = {
+		allowed = { tag = BRG }
+		visible = {
+			has_country_flag = BRG_ord_active
+			NOT = { BRG_ord_orders_blocked = yes }
+		}
+		available = {
+			BRG_ord_lock_available = yes
+			check_variable = { BRG_ord_worker_total > 4999 }
+		}
+
+		cost = 50
+		days_re_enable = 120
+
+		complete_effect = { BRG_ord_do_industry_push = yes }
+
+		ai_will_do = { factor = 0 }
+	}
+
+	BRG_ord_decision_infra_push = {
+		allowed = { tag = BRG }
+		visible = {
+			has_country_flag = BRG_ord_active
+			NOT = { BRG_ord_orders_blocked = yes }
+		}
+		available = {
+			BRG_ord_lock_available = yes
+			check_variable = { BRG_ord_worker_total > 4999 }
+		}
+
+		cost = 50
+		days_re_enable = 120
+
+		complete_effect = { BRG_ord_do_infra_push = yes }
+
+		ai_will_do = { factor = 0 }
+	}
+
+	BRG_ord_decision_city_project = {
+		allowed = { tag = BRG }
+		visible = {
+			has_country_flag = BRG_ord_active
+			NOT = { BRG_ord_orders_blocked = yes }
+		}
+		available = {
+			BRG_ord_lock_available = yes
+			check_variable = { BRG_ord_worker_total > 12499 }
+		}
+
+		cost = 100
+		days_re_enable = 180
+
+		complete_effect = { BRG_ord_do_city_project = yes }
+
+		ai_will_do = { factor = 0 }
+	}
+
+	##################################################
+	# 三条危机恢复决议（紧急状态 / 永久紧急状态期间开放）
+	# 任意两条完成 → BRGX_oc.501 解除危机
+	##################################################
+
+	BRG_ord_decision_recovery_levy = {
+		allowed = { tag = BRG }
+		visible = {
+			has_country_flag = BRG_ord_active
+			BRG_ord_in_emergency = yes
+		}
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 90
+
+		complete_effect = { BRG_ord_do_recovery_levy = yes }
+
+		ai_will_do = { factor = 200 }
+	}
+
+	BRG_ord_decision_recovery_amnesty = {
+		allowed = { tag = BRG }
+		visible = {
+			has_country_flag = BRG_ord_active
+			BRG_ord_in_emergency = yes
+		}
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 90
+
+		complete_effect = { BRG_ord_do_recovery_amnesty = yes }
+
+		ai_will_do = { factor = 200 }
+	}
+
+	BRG_ord_decision_recovery_ss = {
+		allowed = { tag = BRG }
+		visible = {
+			has_country_flag = BRG_ord_active
+			BRG_ord_in_emergency = yes
+		}
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 90
+
+		complete_effect = { BRG_ord_do_recovery_ss = yes }
+
+		ai_will_do = { factor = 200 }
+	}
+}

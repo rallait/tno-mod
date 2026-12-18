@@ -1,0 +1,23 @@
+ordensstaat_ext_internal = {
+	icon = GFX_decision_category_generic_political_actions
+	priority = 100
+	visible = { original_tag = BRG }
+}
+
+ordensstaat_ext_war_economy = {
+	icon = GFX_decision_category_generic_industry
+	priority = 90
+	visible = { original_tag = BRG }
+}
+
+ordensstaat_ext_black_international = {
+	icon = GFX_decision_category_generic_foreign_policy
+	priority = 80
+	visible = { original_tag = BRG }
+}
+
+ordensstaat_ext_nuclear = {
+	icon = GFX_decision_category_generic_nuclear
+	priority = 70
+	visible = { original_tag = BRG }
+}

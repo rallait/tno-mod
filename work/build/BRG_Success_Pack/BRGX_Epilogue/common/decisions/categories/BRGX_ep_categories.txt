@@ -1,0 +1,20 @@
+BRGX_epilogue = {
+	icon = GFX_decision_category_BRG_generic
+
+	allowed = { original_tag = BRG }
+
+	visible = {
+		OR = {
+			has_country_flag = BRGX_success_ready
+			has_country_flag = BRGX_gp_conference_open
+			has_country_flag = BRGX_epilogue_archive_open
+			has_country_flag = BRGX_axis_focus_failed
+			has_country_flag = BRGX_axis_plan_failed
+			has_country_flag = BRGX_axis_council_failed
+		}
+	}
+
+	priority = {
+		base = 1000
+	}
+}

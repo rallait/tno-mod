@@ -1,0 +1,21 @@
+##########################################################
+# BRG Ordnung Committee - decision category
+# 全部为新增 ID，不覆盖 TNO 的 TNO_burgundy_categories.txt
+##########################################################
+
+BRG_ordnung = {
+	picture = GFX_decision_image_BRG_domestic_situation
+	icon = GFX_decision_category_BRG_generic
+
+	allowed = {
+		tag = BRG
+	}
+
+	visible = {
+		has_country_flag = BRG_ord_active
+	}
+
+	priority = {
+		base = 1020
+	}
+}

@@ -1,0 +1,75 @@
+| 组 | 检查项 | 结果 | 证据 |
+| --- | --- | --- | --- |
+| 1 国策树 | focus BRGX_oe_converge_1 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:459 |
+| 1 国策树 | focus BRGX_oe_converge_2 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:481 |
+| 1 国策树 | focus BRGX_oe_converge_3 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:502 |
+| 1 国策树 | focus BRGX_oe_charter 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:565 |
+| 1 国策树 | focus BRGX_oe_recognition 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:580 |
+| 1 国策树 | focus BRGX_oe_amnesty 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:595 |
+| 1 国策树 | focus BRGX_oe_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:610 |
+| 1 国策树 | focus BRGX_oe_endgame_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:625 |
+| 1 国策树 | converge_1 读 4 个 BRGX_plan_*_done | PASS | 命中 4/4 |
+| 1 国策树 | converge_3 读 BRGX_plan_*_done（3/4 组合） | PASS | 命中 4/4 |
+| 1 国策树 | converge_2 读 BRGX_oc_crisis_resolved | PASS | 命中 |
+| 1 国策树 | BRGX_archive_sealed 被 endgame_archive 设置 | PASS |  |
+| 2 全球计划 | BRGX_plan_elefant_done 由 final 决议设置 | PASS | BRGX_Global_Plan/common/decisions/zz_brgx_gp_elefant.txt:174 |
+| 2 全球计划 | BRGX_plan_kondor_done 由 final 决议设置 | PASS | BRGX_Global_Plan/common/decisions/zz_brgx_gp_kondor.txt:178 |
+| 2 全球计划 | BRGX_plan_baer_done 由 final 决议设置 | PASS | BRGX_Global_Plan/common/decisions/zz_brgx_gp_bar.txt:177 |
+| 2 全球计划 | BRGX_plan_wolf_done 由 final 决议设置 | PASS | BRGX_Global_Plan/common/decisions/zz_brgx_gp_wolf.txt:179 |
+| 2 全球计划 | BRGX_plan_converged 由 900 设置 | PASS |  |
+| 2 全球计划 | BRGX_gp_conference_open 由 900 设置 | PASS | 临时 flag：带 days |
+| 2 全球计划 | 900 不含 declare_war_on | PASS |  |
+| 2 全球计划 | 900 不含 nuclearwar | PASS |  |
+| 2 全球计划 | 900 不含 end_game | PASS |  |
+| 2 全球计划 | 900 不含 annex | PASS |  |
+| 2 全球计划 | 900 不含 create_wargoal | PASS |  |
+| 3 秩序委员会 | BRGX_oc_crisis_resolved 存在（被设置） | PASS | brg_ordnung/events/brg_ordnung_events.txt:374 |
+| 3 秩序委员会 | BRGX_oc_permanent_emergency 存在（被设置） | **FAIL** | 无任何 set；读取点 2 处 |
+| 3 秩序委员会 | 变量 BRG_ord_ordnung 存在 | PASS | brg_ordnung/common/scripted_effects/brg_ordnung_effects.txt:13 |
+| 3 秩序委员会 | 变量 BRG_ord_treue 存在 | PASS | brg_ordnung/common/scripted_effects/brg_ordnung_effects.txt:14 |
+| 3 秩序委员会 | 变量 BRG_ord_arbeit 存在 | PASS | brg_ordnung/common/scripted_effects/brg_ordnung_effects.txt:15 |
+| 3 秩序委员会 | 事件 BRGX_oc.500 存在 | PASS | brg_ordnung/events/brg_ordnung_events.txt |
+| 3 秩序委员会 | 事件 BRGX_oc.501 存在 | PASS | brg_ordnung/events/brg_ordnung_events.txt |
+| 3 秩序委员会 | 事件 BRGX_oc.510 存在 | PASS | brg_ordnung/events/brg_ordnung_events.txt |
+| 3 秩序委员会 | .7 转交 .500/.510 | PASS |  |
+| 3 秩序委员会 | .501 设置 BRGX_oc_crisis_resolved | PASS |  |
+| 3 秩序委员会 | 兼容层使用 TNO 真实变量 BRG_Skilled_Worker_Pop | PASS | 31 处 |
+| 3 秩序委员会 | 兼容层使用 TNO 真实变量 BRG_Cops_Pop_State_Counter | PASS | 8 处 |
+| 3 秩序委员会 | 兼容层使用 TNO 真实变量 BRG_Cops_National_Reserve | PASS | 13 处 |
+| 3 秩序委员会 | 兼容层使用 TNO 真实变量 BRG_Monthly_Intel_Gain | PASS | 3 处 |
+| 4 结局层 | BRGX_epilogue_loaded 由 on_startup 设置 | PASS |  |
+| 4 结局层 | 事件 BRGX_ep.90 存在 | PASS | BRGX_Epilogue/events/BRGX_ep_events.txt |
+| 4 结局层 | 事件 BRGX_ep.10 存在 | PASS | BRGX_Epilogue/events/BRGX_ep_events.txt |
+| 4 结局层 | 事件 BRGX_ep.11 存在 | PASS | BRGX_Epilogue/events/BRGX_ep_events.txt |
+| 4 结局层 | 事件 BRGX_ep.12 存在 | PASS | BRGX_Epilogue/events/BRGX_ep_events.txt |
+| 4 结局层 | BRGX_success_ready 有计算点 | PASS |  |
+| 4 结局层 | BRGX_convene_conclave 读 conference_open + success_ready | PASS |  |
+| 5 开挂 | 引用 BRGX_ep.90 | PASS |  |
+| 5 开挂 | BRGX_epilogue_loaded 作为可见条件 | PASS |  |
+| 5 开挂 | 7 个按钮 | PASS | 实际 7：['jump_tree', 'unlock_plans', 'complete_plans', 'unlock_success', 'epilogue', 'supply', 'all'] |
+| 5 开挂 | 按钮写入 BRGX_plan_elefant_done 与上游一致 | PASS |  |
+| 5 开挂 | 按钮写入 BRGX_plan_kondor_done 与上游一致 | PASS |  |
+| 5 开挂 | 按钮写入 BRGX_plan_baer_done 与上游一致 | PASS |  |
+| 5 开挂 | 按钮写入 BRGX_plan_converged 与上游一致 | PASS |  |
+| 5 开挂 | 按钮写入 BRGX_gp_conference_open 与上游一致 | PASS |  |
+| 5 开挂 | 按钮写入 BRGX_oc_crisis_resolved 与上游一致 | PASS |  |
+| 5 开挂 | 按钮写入 BRGX_success_ready 与上游一致 | PASS |  |
+| 5 开挂 | 按钮写入 BRGX_oe_converge_1 与上游一致 | PASS |  |
+| 5 开挂 | 按钮写入 BRGX_oe_converge_2 与上游一致 | PASS |  |
+| 5 开挂 | 按钮写入 BRGX_oe_converge_3 与上游一致 | PASS |  |
+| 5 开挂 | 无旧 .10/.11/.12 残留引用（cheat 内） | PASS | cheat 内命中 0 |
+| 6 TNO 引用 | BRG_unter_der_schwarzen_sonne 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 6 处 / 受保护 6 处 / 写操作 1 处 |
+| 6 TNO 引用 | BRG_start_tree_complete 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 4 处 / 受保护 4 处 / 写操作 3 处 |
+| 6 TNO 引用 | BRG_the_final_moves 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 0 处 / 受保护 0 处 / 写操作 0 处 |
+| 7 违禁扫描 | end_game = 0 | PASS | 0 命中 |
+| 7 违禁扫描 | declare_war_on = 0 | PASS | 0 命中 |
+| 7 违禁扫描 | nuclearwar = 0 | PASS | 0 命中 |
+| 7 违禁扫描 | ragnarok = 0 | **FAIL** | BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:446; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:447; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:448; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:450; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:451; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:454 |
+| 7 违禁扫描 | type = annex = 0 | **FAIL** | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48 |
+| 7 违禁扫描 | annex_everything = 0 | **FAIL** | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48 |
+
+TOTAL 67 FAIL 4
+FAIL: 3 秩序委员会 | BRGX_oc_permanent_emergency 存在（被设置） | 无任何 set；读取点 2 处
+FAIL: 7 违禁扫描 | ragnarok = 0 | BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:446; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:447; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:448; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:450; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:451; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:454
+FAIL: 7 违禁扫描 | type = annex = 0 | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48
+FAIL: 7 违禁扫描 | annex_everything = 0 | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48

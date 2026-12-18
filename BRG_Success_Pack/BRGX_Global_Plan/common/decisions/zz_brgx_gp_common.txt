@@ -1,0 +1,48 @@
+# BRGX Global Plan - standalone TNO submod
+# New files only. Do not overwrite TNO common/events/gfx files.
+
+BRGX_gp_overview = {
+	BRGX_gp_emergency_supply = {
+		icon = generic_political_actions
+		cost = 50
+		available = {
+			BRGX_gp_root_ok = yes
+			check_variable = { BRGX_gp_supplies < 300 }
+		}
+		visible = { tag = BRG }
+		complete_effect = {
+			add_to_variable = { var = BRGX_gp_supplies value = 40 }
+			clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# Discounted finish for a stalled region. Once per game.
+	BRGX_gp_proxy_finish = {
+		icon = generic_political_actions
+		fire_only_once = yes
+		custom_cost_trigger = {
+			has_country_flag = BRGX_gp_initialized
+			has_political_power > 199
+			has_equipment = { infantry_equipment > 999 }
+			has_equipment = { support_equipment > 99 }
+		}
+		custom_cost_text = BRGX_gp_cost_proxy
+		available = {
+			BRGX_gp_root_ok = yes
+			BRGX_gp_any_stall = yes
+			NOT = { has_country_flag = BRGX_gp_proxy_used }
+		}
+		visible = {
+			tag = BRG
+			BRGX_gp_any_stall = yes
+		}
+		complete_effect = {
+			add_political_power = -200
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = -100 }
+			BRGX_gp_proxy_finish_region = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

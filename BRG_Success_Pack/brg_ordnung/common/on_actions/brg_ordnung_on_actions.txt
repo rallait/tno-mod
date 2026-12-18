@@ -1,0 +1,25 @@
+##########################################################
+# BRG Ordnung Committee - on_actions
+# on_action 同名块会与 TNO 的合并（TNO 自身也在多个文件里重复写 on_monthly）
+##########################################################
+
+on_actions = {
+
+	on_startup = {
+		effect = {
+			if = {
+				limit = { tag = BRG }
+				country_event = { id = BRG_ordnung.1 days = 1 }
+			}
+		}
+	}
+
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { tag = BRG }
+				BRG_ord_monthly = yes
+			}
+		}
+	}
+}

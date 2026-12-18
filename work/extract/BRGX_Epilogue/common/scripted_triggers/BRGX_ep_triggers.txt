@@ -1,0 +1,87 @@
+# BRGX Epilogue - scripted triggers
+# 所有跨子模组读取都只依赖 has_country_flag / 本模组自己算出的旗标，
+# 缺失其他子模组时一律返回 false（按 FAILED 处理），不会产生空引用。
+
+BRGX_ep_is_brg = {
+	OR = {
+		tag = BRG
+		original_tag = BRG
+	}
+}
+
+# ---------- 终局分支可用性 ----------
+
+BRGX_ep_branch_a_available = {
+	has_country_flag = BRGX_ep_plan_regions_4
+	has_country_flag = BRGX_ep_focus_segments_3
+	has_country_flag = BRGX_ep_loyalty_high
+	has_country_flag = BRGX_oc_crisis_resolved
+}
+
+BRGX_ep_branch_b_available = {
+	has_country_flag = BRGX_ep_plan_regions_3
+	has_country_flag = BRGX_ep_focus_segments_2
+	has_country_flag = BRGX_ep_ordnung_band_b
+	has_country_flag = BRGX_ep_loyalty_band_b
+	has_country_flag = BRGX_ep_recognition_2
+}
+
+BRGX_ep_branch_c_available = {
+	has_country_flag = BRGX_ep_focus_segments_1
+	has_country_flag = BRGX_ep_plan_regions_2
+	BRGX_ep_council_resolved_or_emergency = yes
+	has_country_flag = BRGX_ep_recognition_1
+}
+
+BRGX_ep_any_branch_available = {
+	OR = {
+		BRGX_ep_branch_a_available = yes
+		BRGX_ep_branch_b_available = yes
+		BRGX_ep_branch_c_available = yes
+	}
+}
+
+BRGX_ep_council_resolved_or_emergency = {
+	OR = {
+		has_country_flag = BRGX_oc_crisis_resolved
+		has_country_flag = BRGX_oc_permanent_emergency
+	}
+}
+
+# ---------- 防死锁 / 最低限度收敛 ----------
+
+BRGX_ep_axis_any_failed = {
+	OR = {
+		has_country_flag = BRGX_axis_focus_failed
+		has_country_flag = BRGX_axis_plan_failed
+		has_country_flag = BRGX_axis_council_failed
+	}
+}
+
+# 某轴 FAILED 且该轴还没用过收敛
+BRGX_ep_convergeable_axis = {
+	OR = {
+		AND = {
+			has_country_flag = BRGX_axis_focus_failed
+			NOT = { has_country_flag = BRGX_ep_converge_focus_used }
+		}
+		AND = {
+			has_country_flag = BRGX_axis_plan_failed
+			NOT = { has_country_flag = BRGX_ep_converge_plan_used }
+		}
+		AND = {
+			has_country_flag = BRGX_axis_council_failed
+			NOT = { has_country_flag = BRGX_ep_converge_council_used }
+		}
+	}
+}
+
+# ---------- 结局后状态 ----------
+
+BRGX_ep_ending_chosen = {
+	OR = {
+		has_country_flag = BRGX_ending_black_sun
+		has_country_flag = BRGX_ending_condominium
+		has_country_flag = BRGX_ending_tolerated
+	}
+}
