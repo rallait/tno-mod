@@ -17,7 +17,7 @@ focus_tree = {
 	shared_focus = BRG_education_waiting_for_text
 
 	# ==========================================================
-	# 子模组扩展：大团长之下（24 个国策）
+	# 子模组扩展：大团长之下（34 个国策）
 	# 独立区域，位于原树左侧，不遮挡任何 TNO 原有国策
 	# ==========================================================
 
@@ -32,7 +32,6 @@ focus_tree = {
 			add_political_power = 25
 			add_stability = 0.02
 			set_country_flag = ordensstaat_ext_will_completed
-			set_variable = { BRGX_regional_plans = 0 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -118,7 +117,6 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_black_sun_propaganda }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_expanded_cabinet
-			add_to_variable = { BRGX_regional_plans = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -214,7 +212,6 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_general_mobilization }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_civil_defense
-			add_to_variable = { BRGX_regional_plans = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -294,7 +291,6 @@ focus_tree = {
 			add_ideas = ordensstaat_ext_idea_war_econ_transition
 			add_stability = 0.03
 			set_country_flag = BRGX_oe_war_econ_transition
-			add_to_variable = { BRGX_regional_plans = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -378,7 +374,6 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_nordic_contacts }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_black_international_conference
-			add_to_variable = { BRGX_regional_plans = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -447,19 +442,20 @@ focus_tree = {
 	}
 
 	# ===== F 收束与封存（成功结局组） =====
-	# converge_1：永不锁定，完成任一区域计划后可见
+	# converge_1：永不锁定，任一全球计划完成后可见
 	focus = {
 		id = BRGX_oe_converge_1
 		icon = GFX_focus_generic_unite_the_people
 		x = -25
 		y = 1
 		cost = 2.0
-		prerequisite = { focus = ordensstaat_ext_cabinet_reshuffle }
-		prerequisite = { focus = ordensstaat_ext_civil_defense }
-		prerequisite = { focus = BRGX_oe_war_econ_transition }
-		prerequisite = { focus = ordensstaat_ext_black_international_conference }
 		visible = {
-			check_variable = { BRGX_regional_plans > 0 }
+			OR = {
+				has_country_flag = BRGX_plan_elefant_done
+				has_country_flag = BRGX_plan_kondor_done
+				has_country_flag = BRGX_plan_baer_done
+				has_country_flag = BRGX_plan_wolf_done
+			}
 		}
 		completion_reward = {
 			add_political_power = 50
@@ -498,10 +494,52 @@ focus_tree = {
 		cost = 2.5
 		prerequisite = { focus = BRGX_oe_converge_2 }
 		visible = {
-			check_variable = { BRGX_regional_plans > 2 }
+			OR = {
+				AND = {
+					has_country_flag = BRGX_plan_elefant_done
+					has_country_flag = BRGX_plan_kondor_done
+					has_country_flag = BRGX_plan_baer_done
+				}
+				AND = {
+					has_country_flag = BRGX_plan_elefant_done
+					has_country_flag = BRGX_plan_kondor_done
+					has_country_flag = BRGX_plan_wolf_done
+				}
+				AND = {
+					has_country_flag = BRGX_plan_elefant_done
+					has_country_flag = BRGX_plan_baer_done
+					has_country_flag = BRGX_plan_wolf_done
+				}
+				AND = {
+					has_country_flag = BRGX_plan_kondor_done
+					has_country_flag = BRGX_plan_baer_done
+					has_country_flag = BRGX_plan_wolf_done
+				}
+			}
 		}
 		available = {
-			check_variable = { BRGX_regional_plans > 2 }
+			OR = {
+				AND = {
+					has_country_flag = BRGX_plan_elefant_done
+					has_country_flag = BRGX_plan_kondor_done
+					has_country_flag = BRGX_plan_baer_done
+				}
+				AND = {
+					has_country_flag = BRGX_plan_elefant_done
+					has_country_flag = BRGX_plan_kondor_done
+					has_country_flag = BRGX_plan_wolf_done
+				}
+				AND = {
+					has_country_flag = BRGX_plan_elefant_done
+					has_country_flag = BRGX_plan_baer_done
+					has_country_flag = BRGX_plan_wolf_done
+				}
+				AND = {
+					has_country_flag = BRGX_plan_kondor_done
+					has_country_flag = BRGX_plan_baer_done
+					has_country_flag = BRGX_plan_wolf_done
+				}
+			}
 		}
 		completion_reward = {
 			add_political_power = 75

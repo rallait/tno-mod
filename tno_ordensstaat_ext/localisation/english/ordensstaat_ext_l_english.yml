@@ -62,11 +62,11 @@
  BRGX_oe_war_econ_transition_desc:0 "Quotas are wound down and factories are converted back to civilian output. Consumer goods demand falls and construction recovers."
 
  BRGX_oe_converge_1:0 "Convergence: First Stage"
- BRGX_oe_converge_1_desc:0 "After the first regional plan is completed, the offices begin to converge on a single programme. Nothing is locked out; every route remains open."
+ BRGX_oe_converge_1_desc:0 "Once any Global Plan is completed, the offices begin to converge on a single programme. Nothing is locked out; every route remains open."
  BRGX_oe_converge_2:0 "Convergence: Second Stage"
  BRGX_oe_converge_2_desc:0 "With the internal crisis resolved, the programme is coordinated across every region. This focus is visible only once the crisis has been settled."
  BRGX_oe_converge_3:0 "Convergence: Third Stage"
- BRGX_oe_converge_3_desc:0 "Three regional plans are in place and the programme settles into a single rhythm. This focus is visible only when at least three plans are completed."
+ BRGX_oe_converge_3_desc:0 "With any three of the four Global Plans completed, the programme settles into a single rhythm. This focus is visible only when at least three plans are done."
 
  BRGX_oe_charter:0 "Charter of the Order"
  BRGX_oe_charter_desc:0 "A charter fixes the competences of every office in writing. Stability and political power gain rise. Mutually exclusive with External Recognition."

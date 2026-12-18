@@ -62,11 +62,11 @@
  BRGX_oe_war_econ_transition_desc:0 "配额逐步取消，工厂转回民用生产。消费品需求下降，建造速度回升。"
 
  BRGX_oe_converge_1:0 "收束：第一阶段"
- BRGX_oe_converge_1_desc:0 "完成第一项区域计划后，各部门开始向同一套方案收束。此国策永不锁定，所有路线保持开放。"
+ BRGX_oe_converge_1_desc:0 "任一全球计划完成后，各部门开始向同一套方案收束。此国策永不锁定，所有路线保持开放。"
  BRGX_oe_converge_2:0 "收束：第二阶段"
  BRGX_oe_converge_2_desc:0 "内部危机解决后，方案在各区域之间统一协调。仅在危机处理完毕后才可见。"
  BRGX_oe_converge_3:0 "收束：第三阶段"
- BRGX_oe_converge_3_desc:0 "三项区域计划落地，方案进入统一节奏。仅在至少完成三项计划后可见。"
+ BRGX_oe_converge_3_desc:0 "四项全球计划中任意三项完成后，方案进入统一节奏。仅在至少三项计划完成时可见。"
 
  BRGX_oe_charter:0 "骑士团宪章"
  BRGX_oe_charter_desc:0 "以成文宪章确定各部门权限。稳定度与政治点数获取提高。与“对外承认”互斥。"
