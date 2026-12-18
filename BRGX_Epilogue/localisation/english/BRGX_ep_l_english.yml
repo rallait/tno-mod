@@ -121,6 +121,13 @@
  BRGX_ep.50.desc_c:0 "§YA Tolerated State§!\n\nBurgundy chose survival. Mobilisation was repealed, the arsenal was reduced to a deterrent on paper, and the world agreed to endure the state as long as it stayed home.\n\nFinal succession score: §Y[?BRGX_success_score|0]§! / 100\nPlan regions: §Y[?BRGX_axis_plan_count|0]§! of 4\nConvergence segments: §Y[?BRGX_axis_focus_segments|0]§! of 3\nCouncil benchmarks: §Y[?BRGX_axis_council_met|0]§! of 3\nRecognition sources: §Y[?BRGX_recognition_sources|0]§!"
  BRGX_ep.50.a:0 "Close the archive."
 
+ BRGX_ep.90.t:0 "Debug: Force a Burgundian Ending"
+ BRGX_ep.90.desc:0 "Developer entry point. It bypasses the conclave, the three axes and the succession score, clears the pending conclave and the ending lock, and lets the chosen branch be applied directly.\n\nThis event is not reachable through normal play."
+ BRGX_ep.90.a:0 "A. The Black Sun Order"
+ BRGX_ep.90.b:0 "B. The European Condominium"
+ BRGX_ep.90.c:0 "C. Survival and Recognition"
+ BRGX_ep.90.d:0 "Cancel"
+
  BRGX_ep.100.t:0 "Burgundy Declares a New Order"
  BRGX_ep.100.desc:0 "The Black Sun Conclave has ended with a single signature. Burgundy will not annex its neighbours; it will arbitrate them. Permanent mobilisation has been decreed, and the continent is invited to bring its disputes to the Order's table."
  BRGX_ep.100.a:0 "The Order has spoken."

@@ -121,6 +121,13 @@
  BRGX_ep.50.desc_c:0 "§Y被容忍的国家§!\n\n勃艮第选择了生存。动员被废止，武库被降格为纸面威慑，世界同意容忍这个国家——只要它待在家里。\n\n最终继承评分：§Y[?BRGX_success_score|0]§! / 100\n计划区：§Y[?BRGX_axis_plan_count|0]§! / 4\n汇流段：§Y[?BRGX_axis_focus_segments|0]§! / 3\n委员会指标：§Y[?BRGX_axis_council_met|0]§! / 3\n承认来源：§Y[?BRGX_recognition_sources|0]§!"
  BRGX_ep.50.a:0 "关闭档案。"
 
+ BRGX_ep.90.t:0 "调试：强制进入勃艮第结局"
+ BRGX_ep.90.desc:0 "开发者入口。跳过会议、三轴判定与继承评分，清除会议挂起状态与结局锁，直接应用所选分支。\n\n正常游戏中无法触发此事件。"
+ BRGX_ep.90.a:0 "A. 黑日新秩序"
+ BRGX_ep.90.b:0 "B. 欧洲共治"
+ BRGX_ep.90.c:0 "C. 生存与承认"
+ BRGX_ep.90.d:0 "取消"
+
  BRGX_ep.100.t:0 "勃艮第宣布新秩序"
  BRGX_ep.100.desc:0 "黑日会议以一个签名收场。勃艮第不会吞并邻国，它将仲裁邻国。永久动员已经颁布，大陆被邀请把争端带到骑士团的桌前。"
  BRGX_ep.100.a:0 "骑士团已经发话。"

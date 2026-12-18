@@ -151,11 +151,19 @@ country_event = {
 	desc = BRGX_ep.10.desc
 	picture = GFX_news_event_BRG_schwarzen_sonne
 
-	fire_only_once = yes
 	is_triggered_only = yes
 
 	immediate = {
-		BRGX_ep_ending_black_sun = yes
+		if = {
+			limit = { BRGX_ep_is_brg = yes }
+			if = {
+				limit = { NOT = { has_country_flag = BRGX_ep_ending_locked } }
+				BRGX_ep_ending_black_sun = yes
+			}
+			else = {
+				clr_country_flag = BRGX_ep_conclave_pending
+			}
+		}
 	}
 
 	option = {
@@ -170,11 +178,19 @@ country_event = {
 	desc = BRGX_ep.11.desc
 	picture = GFX_news_event_generic_crowd
 
-	fire_only_once = yes
 	is_triggered_only = yes
 
 	immediate = {
-		BRGX_ep_ending_condominium = yes
+		if = {
+			limit = { BRGX_ep_is_brg = yes }
+			if = {
+				limit = { NOT = { has_country_flag = BRGX_ep_ending_locked } }
+				BRGX_ep_ending_condominium = yes
+			}
+			else = {
+				clr_country_flag = BRGX_ep_conclave_pending
+			}
+		}
 	}
 
 	option = {
@@ -189,15 +205,64 @@ country_event = {
 	desc = BRGX_ep.12.desc
 	picture = GFX_news_event_generic_industry
 
-	fire_only_once = yes
 	is_triggered_only = yes
 
 	immediate = {
-		BRGX_ep_ending_tolerated = yes
+		if = {
+			limit = { BRGX_ep_is_brg = yes }
+			if = {
+				limit = { NOT = { has_country_flag = BRGX_ep_ending_locked } }
+				BRGX_ep_ending_tolerated = yes
+			}
+			else = {
+				clr_country_flag = BRGX_ep_conclave_pending
+			}
+		}
 	}
 
 	option = {
 		name = BRGX_ep.12.a
+	}
+}
+
+# ============================================================
+# 调试入口：外部（开挂菜单 / 控制台）直接进入结局
+# 触发后不会消耗决议，也不检查三轴分数
+# ============================================================
+
+country_event = {
+	id = BRGX_ep.90
+	title = BRGX_ep.90.t
+	desc = BRGX_ep.90.desc
+	picture = GFX_news_event_BRG_schwarzen_sonne
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { BRGX_ep_is_brg = yes }
+			# 补上 ep.1 平时会算好的状态，让档案页有数字可读
+			BRGX_ep_recalculate = yes
+		}
+		clr_country_flag = BRGX_ep_conclave_pending
+		clr_country_flag = BRGX_ep_ending_locked
+		set_country_flag = BRGX_epilogue_debug_used
+	}
+
+	option = {
+		name = BRGX_ep.90.a
+		country_event = { id = BRGX_ep.10 }
+	}
+	option = {
+		name = BRGX_ep.90.b
+		country_event = { id = BRGX_ep.11 }
+	}
+	option = {
+		name = BRGX_ep.90.c
+		country_event = { id = BRGX_ep.12 }
+	}
+	option = {
+		name = BRGX_ep.90.d
 	}
 }
 

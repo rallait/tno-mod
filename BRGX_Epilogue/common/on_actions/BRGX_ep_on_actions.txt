@@ -1,4 +1,16 @@
 on_actions = {
+	# 开挂菜单等外部工具用它判断本子模组是否已加载
+	on_startup = {
+		effect = {
+			if = {
+				limit = { exists = BRG }
+				BRG = {
+					set_country_flag = BRGX_epilogue_loaded
+				}
+			}
+		}
+	}
+
 	on_monthly = {
 		effect = {
 			BRGX_ep_monthly_pulse = yes
