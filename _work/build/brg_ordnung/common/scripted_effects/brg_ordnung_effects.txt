@@ -1,0 +1,725 @@
+##########################################################
+# BRG Ordnung Committee - scripted effects
+# 三条隐藏数值：秩序 BRG_ord_ordnung / 忠诚 BRG_ord_treue / 劳动力 BRG_ord_arbeit
+# 数值 0-100，不在界面上显示，只用国家精神档位表达
+##########################################################
+
+##########################################################
+# 初始化
+##########################################################
+
+BRG_ord_init = {
+	# 三条数值
+	set_variable = { BRG_ord_ordnung = 55 }
+	set_variable = { BRG_ord_treue = 65 }
+	set_variable = { BRG_ord_arbeit = 60 }
+
+	# 派生 / 记账变量
+	set_variable = { BRG_ord_arbeit_cap = 70 }
+	set_variable = { BRG_ord_purge_count = 0 }
+	set_variable = { BRG_ord_lock = 0 }
+	set_variable = { BRG_ord_unrest = 0 }
+	set_variable = { BRG_ord_crisis_clock = 0 }
+	set_variable = { BRG_ord_crisis_zero = 0 }
+	set_variable = { BRG_ord_purge_lock = 0 }
+	set_variable = { BRG_ord_recovery_count = 0 }
+	set_variable = { BRG_ord_worker_total = 0 }
+	set_variable = { BRG_ord_tier_o = 3 }
+	set_variable = { BRG_ord_tier_t = 2 }
+	set_variable = { BRG_ord_tier_a = 2 }
+	set_variable = { BRGX_axis_council = 0 }
+
+	# 状态 flag
+	set_country_flag = BRG_ord_active
+	clr_country_flag = BRG_ord_crisis_clock_active
+	clr_country_flag = BRG_ord_emergency
+	clr_country_flag = BRG_ord_emergency_once
+	clr_country_flag = BRG_ord_permanent_emergency
+	clr_country_flag = BRG_ord_legion_risen
+	clr_country_flag = BRG_ord_clock_started_this_month
+	clr_country_flag = BRG_ord_old_system_complete
+	clr_country_flag = BRGX_oc_crisis_resolved
+	clr_country_flag = BRGX_oc_ending_c_double_cost
+	clr_country_flag = BRGX_axis_council_SECURED
+	clr_country_flag = BRGX_axis_council_STRAINED
+	clr_country_flag = BRGX_axis_council_FAILED
+
+	# 旧国内 GUI 关闭（TNO 自带开关，TNO_bottom / Domestic GUI 都会检查它）
+	set_country_flag = BRG_domestic_GUI_disabled
+
+	# 初始三档精神
+	add_ideas = BRG_ord_idea_order_3
+	add_ideas = BRG_ord_idea_treue_2
+	add_ideas = BRG_ord_idea_arbeit_2
+
+	BRG_ord_sync_legacy = yes
+	BRG_ord_calc_axis = yes
+}
+
+##########################################################
+# 旧存档迁移：把旧系统的工人/警察数值折算成三条新数值
+##########################################################
+
+BRG_ord_migrate_legacy = {
+	# 未迁移过才执行，避免覆盖新系统已有进度
+	if = {
+		limit = { NOT = { has_country_flag = BRG_ord_migrated } }
+
+		set_variable = { BRG_ord_ordnung = 55 }
+		set_variable = { BRG_ord_treue = 65 }
+
+		# 旧系统工人总量（各州 BRG_Skilled_Worker_Pop 之和）折算成劳动力
+		set_temp_variable = { brg_ord_legacy_workers = 0 }
+		every_owned_state = {
+			if = {
+				limit = { has_variable = BRG_Skilled_Worker_Pop }
+				add_to_temp_variable = { brg_ord_legacy_workers = THIS.BRG_Skilled_Worker_Pop }
+			}
+		}
+		divide_temp_variable = { brg_ord_legacy_workers = 5000 }
+		round_temp_variable = brg_ord_legacy_workers
+		set_variable = { BRG_ord_arbeit = brg_ord_legacy_workers }
+		if = {
+			limit = { check_variable = { BRG_ord_arbeit < 1 } }
+			set_variable = { BRG_ord_arbeit = 60 }
+		}
+
+		set_variable = { BRG_ord_arbeit_cap = 70 }
+		set_variable = { BRG_ord_purge_count = 0 }
+		set_variable = { BRG_ord_lock = 0 }
+		set_variable = { BRG_ord_unrest = 0 }
+		set_variable = { BRG_ord_crisis_clock = 0 }
+		set_variable = { BRG_ord_crisis_zero = 0 }
+		set_variable = { BRG_ord_purge_lock = 0 }
+		set_variable = { BRG_ord_recovery_count = 0 }
+		set_variable = { BRGX_axis_council = 0 }
+
+		set_country_flag = BRG_ord_migrated
+	}
+	else = {
+		set_country_flag = BRG_ord_migrated
+	}
+}
+
+##########################################################
+# 档位刷新（仅在变动时换精神 + 弹 .2）
+##########################################################
+
+BRG_ord_clamp_stats = {
+	clamp_variable = { var = BRG_ord_ordnung min = 0 max = 100 }
+	clamp_variable = { var = BRG_ord_treue min = 0 max = 100 }
+	clamp_variable = { var = BRG_ord_arbeit min = 0 max = 100 }
+}
+
+BRG_ord_apply_order_idea = {
+	if = { limit = { has_idea = BRG_ord_idea_order_0 } remove_ideas = BRG_ord_idea_order_0 }
+	if = { limit = { has_idea = BRG_ord_idea_order_1 } remove_ideas = BRG_ord_idea_order_1 }
+	if = { limit = { has_idea = BRG_ord_idea_order_2 } remove_ideas = BRG_ord_idea_order_2 }
+	if = { limit = { has_idea = BRG_ord_idea_order_3 } remove_ideas = BRG_ord_idea_order_3 }
+	if = { limit = { has_idea = BRG_ord_idea_order_4 } remove_ideas = BRG_ord_idea_order_4 }
+
+	if = { limit = { check_variable = { BRG_ord_tier_o = 4 } } add_ideas = BRG_ord_idea_order_4 }
+	else_if = { limit = { check_variable = { BRG_ord_tier_o = 3 } } add_ideas = BRG_ord_idea_order_3 }
+	else_if = { limit = { check_variable = { BRG_ord_tier_o = 2 } } add_ideas = BRG_ord_idea_order_2 }
+	else_if = { limit = { check_variable = { BRG_ord_tier_o = 1 } } add_ideas = BRG_ord_idea_order_1 }
+	else = { add_ideas = BRG_ord_idea_order_0 }
+}
+
+BRG_ord_apply_treue_idea = {
+	if = { limit = { has_idea = BRG_ord_idea_treue_0 } remove_ideas = BRG_ord_idea_treue_0 }
+	if = { limit = { has_idea = BRG_ord_idea_treue_1 } remove_ideas = BRG_ord_idea_treue_1 }
+	if = { limit = { has_idea = BRG_ord_idea_treue_2 } remove_ideas = BRG_ord_idea_treue_2 }
+
+	if = { limit = { check_variable = { BRG_ord_tier_t = 2 } } add_ideas = BRG_ord_idea_treue_2 }
+	else_if = { limit = { check_variable = { BRG_ord_tier_t = 1 } } add_ideas = BRG_ord_idea_treue_1 }
+	else = { add_ideas = BRG_ord_idea_treue_0 }
+}
+
+BRG_ord_apply_arbeit_idea = {
+	if = { limit = { has_idea = BRG_ord_idea_arbeit_0 } remove_ideas = BRG_ord_idea_arbeit_0 }
+	if = { limit = { has_idea = BRG_ord_idea_arbeit_1 } remove_ideas = BRG_ord_idea_arbeit_1 }
+	if = { limit = { has_idea = BRG_ord_idea_arbeit_2 } remove_ideas = BRG_ord_idea_arbeit_2 }
+
+	if = { limit = { check_variable = { BRG_ord_tier_a = 2 } } add_ideas = BRG_ord_idea_arbeit_2 }
+	else_if = { limit = { check_variable = { BRG_ord_tier_a = 1 } } add_ideas = BRG_ord_idea_arbeit_1 }
+	else = { add_ideas = BRG_ord_idea_arbeit_0 }
+}
+
+BRG_ord_refresh_tiers = {
+	# 秩序
+	set_temp_variable = { brg_ord_new_o = 0 }
+	if = { limit = { check_variable = { BRG_ord_ordnung > 79 } } set_temp_variable = { brg_ord_new_o = 4 } }
+	else_if = { limit = { check_variable = { BRG_ord_ordnung > 54 } } set_temp_variable = { brg_ord_new_o = 3 } }
+	else_if = { limit = { check_variable = { BRG_ord_ordnung > 34 } } set_temp_variable = { brg_ord_new_o = 2 } }
+	else_if = { limit = { check_variable = { BRG_ord_ordnung > 19 } } set_temp_variable = { brg_ord_new_o = 1 } }
+
+	# 忠诚
+	set_temp_variable = { brg_ord_new_t = 0 }
+	if = { limit = { check_variable = { BRG_ord_treue > 49 } } set_temp_variable = { brg_ord_new_t = 2 } }
+	else_if = { limit = { check_variable = { BRG_ord_treue > 24 } } set_temp_variable = { brg_ord_new_t = 1 } }
+
+	# 劳动力
+	set_temp_variable = { brg_ord_new_a = 0 }
+	if = { limit = { check_variable = { BRG_ord_arbeit > 59 } } set_temp_variable = { brg_ord_new_a = 2 } }
+	else_if = { limit = { check_variable = { BRG_ord_arbeit > 24 } } set_temp_variable = { brg_ord_new_a = 1 } }
+
+	# 变动检测
+	set_temp_variable = { brg_ord_changed = 0 }
+
+	if = {
+		limit = { NOT = { check_variable = { brg_ord_new_o = BRG_ord_tier_o } } }
+		set_temp_variable = { brg_ord_changed = 1 }
+		set_variable = { BRG_ord_tier_o = brg_ord_new_o }
+		BRG_ord_apply_order_idea = yes
+	}
+
+	if = {
+		limit = { NOT = { check_variable = { brg_ord_new_t = BRG_ord_tier_t } } }
+		set_temp_variable = { brg_ord_changed = 1 }
+		set_variable = { BRG_ord_tier_t = brg_ord_new_t }
+		BRG_ord_apply_treue_idea = yes
+	}
+
+	if = {
+		limit = { NOT = { check_variable = { brg_ord_new_a = BRG_ord_tier_a } } }
+		set_temp_variable = { brg_ord_changed = 1 }
+		set_variable = { BRG_ord_tier_a = brg_ord_new_a }
+		BRG_ord_apply_arbeit_idea = yes
+	}
+
+	if = {
+		limit = {
+			check_variable = { brg_ord_changed > 0 }
+			has_country_flag = BRG_ord_active
+			NOT = { has_country_flag = BRG_ord_silent }
+		}
+		country_event = { id = BRG_ordnung.2 }
+	}
+}
+
+##########################################################
+# 危机判定
+##########################################################
+
+BRG_ord_crisis_check = {
+	# 秩序 <30：怠工浪潮
+	if = {
+		limit = {
+			check_variable = { BRG_ord_ordnung < 30 }
+			NOT = { has_idea = BRG_ord_idea_slowdown }
+		}
+		country_event = { id = BRG_ordnung.3 }
+	}
+
+	# 忠诚 <25：军团坐大，清洗失效 6 个月
+	if = {
+		limit = {
+			check_variable = { BRG_ord_treue < 25 }
+			NOT = { has_country_flag = BRG_ord_legion_risen }
+		}
+		country_event = { id = BRG_ordnung.4 }
+	}
+	if = {
+		limit = {
+			check_variable = { BRG_ord_treue > 29 }
+			has_country_flag = BRG_ord_legion_risen
+		}
+		clr_country_flag = BRG_ord_legion_risen
+	}
+
+	# 秩序 <15 连续两个月
+	if = {
+		limit = { check_variable = { BRG_ord_ordnung < 15 } }
+		add_to_variable = { BRG_ord_crisis_zero = 1 }
+	}
+	else = {
+		set_variable = { BRG_ord_crisis_zero = 0 }
+	}
+
+	if = {
+		limit = {
+			check_variable = { BRG_ord_crisis_zero > 1 }
+			NOT = { has_country_flag = BRG_ord_crisis_clock_active }
+			NOT = { has_country_flag = BRG_ord_permanent_emergency }
+			NOT = { has_country_flag = BRGX_oc_crisis_resolved }
+		}
+		country_event = { id = BRG_ordnung.6 }
+	}
+
+	# 时钟推进（本月刚启动的不扣）
+	if = {
+		limit = {
+			has_country_flag = BRG_ord_crisis_clock_active
+			NOT = { has_country_flag = BRG_ord_clock_started_this_month }
+		}
+		subtract_from_variable = { BRG_ord_crisis_clock = 30 }
+		if = {
+			limit = { check_variable = { BRG_ord_crisis_clock < 1 } }
+			country_event = { id = BRG_ordnung.7 }
+		}
+	}
+
+	# 正反馈
+	if = {
+		limit = {
+			check_variable = { BRG_ord_arbeit > 69 }
+			check_variable = { BRG_ord_ordnung > 54 }
+			NOT = { has_idea = BRG_ord_idea_positive_feedback }
+			NOT = { has_country_flag = BRG_ord_permanent_emergency }
+		}
+		country_event = { id = BRG_ordnung.8 }
+	}
+
+	# 旧系统完成
+	if = {
+		limit = {
+			check_variable = { BRG_ord_purge_count > 3 }
+			NOT = { has_country_flag = BRG_ord_old_system_complete }
+		}
+		country_event = { id = BRG_ordnung.9 }
+	}
+}
+
+##########################################################
+# 每月主循环
+##########################################################
+
+BRG_ord_monthly = {
+	# 未初始化（含旧存档首次加载）→ 走初始化/迁移
+	if = {
+		limit = { NOT = { has_country_flag = BRG_ord_active } }
+		country_event = { id = BRG_ordnung.1 }
+	}
+
+	# 1) 数值结算
+	subtract_from_variable = { BRG_ord_ordnung = 3 }
+	subtract_from_variable = { BRG_ord_treue = 2 }
+	subtract_from_variable = { BRG_ord_arbeit = 4 }
+
+	# 工厂数小幅回补劳动力（每 30 工厂 +1，最多 +4）
+	set_temp_variable = { brg_ord_factory_back = num_of_factories }
+	divide_temp_variable = { brg_ord_factory_back = 30 }
+	round_temp_variable = brg_ord_factory_back
+	if = { limit = { check_variable = { brg_ord_factory_back > 4 } } set_temp_variable = { brg_ord_factory_back = 4 } }
+	if = { limit = { check_variable = { brg_ord_factory_back < 0 } } set_temp_variable = { brg_ord_factory_back = 0 } }
+	add_to_variable = { BRG_ord_arbeit = brg_ord_factory_back }
+
+	# 怠工浪潮期间秩序额外 -2
+	if = { limit = { has_idea = BRG_ord_idea_slowdown } subtract_from_variable = { BRG_ord_ordnung = 2 } }
+	# 劳动力 >75 秩序额外 -2
+	if = { limit = { check_variable = { BRG_ord_arbeit > 75 } } subtract_from_variable = { BRG_ord_ordnung = 2 } }
+	# 永久紧急状态持续腐蚀忠诚
+	if = { limit = { has_country_flag = BRG_ord_permanent_emergency } subtract_from_variable = { BRG_ord_treue = 1 } }
+
+	# 上月一条指令都没发：秩序额外 -4、忠诚额外 -3（紧急状态期间不罚，因为指令本来就被锁）
+	if = {
+		limit = {
+			check_variable = { BRG_ord_lock < 1 }
+			NOT = { BRG_ord_orders_blocked = yes }
+		}
+		subtract_from_variable = { BRG_ord_ordnung = 4 }
+		subtract_from_variable = { BRG_ord_treue = 3 }
+	}
+
+	# 不安定层级：秩序低于 35 每月累积一层（上限 3）
+	if = {
+		limit = { check_variable = { BRG_ord_ordnung < 35 } }
+		add_to_variable = { BRG_ord_unrest = 1 }
+	}
+	if = {
+		limit = { check_variable = { BRG_ord_unrest > 3 } }
+		set_variable = { BRG_ord_unrest = 3 }
+	}
+
+	BRG_ord_clamp_stats = yes
+
+	# 2) 刷新劳动力上限（60 + 工厂数/10，最高 92）
+	set_variable = { BRG_ord_arbeit_cap = num_of_factories }
+	divide_variable = { BRG_ord_arbeit_cap = 10 }
+	add_to_variable = { BRG_ord_arbeit_cap = 60 }
+	if = { limit = { check_variable = { BRG_ord_arbeit_cap > 92 } } set_variable = { BRG_ord_arbeit_cap = 92 } }
+	if = { limit = { check_variable = { BRG_ord_arbeit > BRG_ord_arbeit_cap } } set_variable = { BRG_ord_arbeit = BRG_ord_arbeit_cap } }
+
+	# 3) 重算档位
+	BRG_ord_refresh_tiers = yes
+
+	# 4) 危机与状态事件
+	BRG_ord_crisis_check = yes
+
+	# 5) 清洗禁令倒计时
+	if = {
+		limit = { check_variable = { BRG_ord_purge_lock > 0 } }
+		subtract_from_variable = { BRG_ord_purge_lock = 1 }
+	}
+
+	# 6) 清指令锁
+	set_variable = { BRG_ord_lock = 0 }
+
+	# 7) 旧系统同步
+	BRG_ord_sync_legacy = yes
+
+	# 8) 成功轴
+	BRG_ord_calc_axis = yes
+
+	# 9) AI 每月自动补指令（紧急状态期间改走恢复决议）
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { BRG_ord_orders_blocked = yes }
+		}
+		country_event = { id = BRG_ordnung.10 }
+	}
+
+	clr_country_flag = BRG_ord_clock_started_this_month
+}
+
+##########################################################
+# 旧系统同步：把三条新数值喂回旧变量/flag
+# 实际变量名以 TNO 1.10.0c 源码为准：
+#   BRG_Skilled_Worker_Pop（州级工人）
+#   BRG_Cops_Pop_State_Counter（州级警察）
+#   BRG_Cops_National_Reserve（全国警察储备）
+#   BRG_Monthly_Intel_Gain（情报月增益，默认 7）
+##########################################################
+
+BRG_ord_sync_legacy = {
+	# ---- 劳动力 → 工人（1 点 = 5,000 工人）
+	set_temp_variable = { brg_ord_workers_now = 0 }
+	every_owned_state = {
+		if = {
+			limit = { has_variable = BRG_Skilled_Worker_Pop }
+			add_to_temp_variable = { brg_ord_workers_now = THIS.BRG_Skilled_Worker_Pop }
+		}
+	}
+
+	set_temp_variable = { brg_ord_workers_target = BRG_ord_arbeit }
+	multiply_temp_variable = { brg_ord_workers_target = 5000 }
+	set_variable = { BRG_ord_worker_total = brg_ord_workers_target }
+
+	if = {
+		limit = { check_variable = { brg_ord_workers_now > 0 } }
+		set_temp_variable = { brg_ord_workers_scale = brg_ord_workers_target }
+		divide_temp_variable = { brg_ord_workers_scale = brg_ord_workers_now }
+		every_owned_state = {
+			if = {
+				limit = { has_variable = BRG_Skilled_Worker_Pop }
+				multiply_variable = { THIS.BRG_Skilled_Worker_Pop = brg_ord_workers_scale }
+				round_variable = THIS.BRG_Skilled_Worker_Pop
+			}
+		}
+	}
+
+	# ---- 警察按 1:2 从工人派生
+	every_owned_state = {
+		if = {
+			limit = { has_variable = BRG_Skilled_Worker_Pop }
+			set_variable = { THIS.BRG_Cops_Pop_State_Counter = THIS.BRG_Skilled_Worker_Pop }
+			divide_variable = { THIS.BRG_Cops_Pop_State_Counter = 2 }
+		}
+	}
+
+	# ---- 全国警察储备 = 警察总量 / 10，限制在 5000-40000
+	set_temp_variable = { brg_ord_cops_total = 0 }
+	every_owned_state = {
+		if = {
+			limit = { has_variable = BRG_Cops_Pop_State_Counter }
+			add_to_temp_variable = { brg_ord_cops_total = THIS.BRG_Cops_Pop_State_Counter }
+		}
+	}
+	divide_temp_variable = { brg_ord_cops_total = 10 }
+	clamp_temp_variable = { var = brg_ord_cops_total min = 5000 max = 40000 }
+	set_variable = { BRG_Cops_National_Reserve = brg_ord_cops_total }
+
+	# ---- 情报保留 +7（只在缺失时补，不覆盖 TNO 已改动过的值）
+	if = {
+		limit = { NOT = { has_variable = BRG_Monthly_Intel_Gain } }
+		set_variable = { BRG_Monthly_Intel_Gain = 7 }
+	}
+
+	# ---- 州分配视为已分配
+	every_owned_state = {
+		clr_state_flag = BRG_State_Doesnt_Have_Enough_Cops
+	}
+
+	# ---- 按新系统状态推进旧调查线（只在旧线已启动时推进，避免凭空开启旧内容）
+	if = {
+		limit = {
+			has_country_flag = BRG_Investigating_DeGrelle
+			check_variable = { BRG_ord_ordnung > 49 }
+			check_variable = { BRG_ord_treue > 44 }
+		}
+		set_country_flag = BRG_Post_DeGrelle_Investigations_Unlocked
+	}
+	if = {
+		limit = {
+			has_country_flag = BRG_Post_DeGrelle_Investigations_Unlocked
+			check_variable = { BRG_ord_ordnung > 64 }
+			check_variable = { BRG_ord_treue > 49 }
+			check_variable = { BRG_ord_arbeit > 49 }
+		}
+		set_country_flag = BRG_Unlocked_RPY_Investigation
+		set_country_flag = BRG_Investigation_CHR_Evidence_21_Flag
+		set_country_flag = BRG_Investigation_WLN_Evidence_15_Flag
+		set_country_flag = BRG_Investigation_RPY_Evidence_9_Flag
+	}
+}
+
+##########################################################
+# 成功轴
+##########################################################
+
+BRG_ord_calc_axis = {
+	set_temp_variable = { brg_ord_axis_score = 0 }
+
+	if = {
+		limit = {
+			check_variable = { BRG_ord_ordnung > 44 }
+			check_variable = { BRG_ord_ordnung < 76 }
+		}
+		add_to_temp_variable = { brg_ord_axis_score = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { BRG_ord_treue > 39 }
+			check_variable = { BRG_ord_treue < 81 }
+		}
+		add_to_temp_variable = { brg_ord_axis_score = 1 }
+	}
+	if = {
+		limit = { check_variable = { BRG_ord_arbeit > 39 } }
+		add_to_temp_variable = { brg_ord_axis_score = 1 }
+	}
+	if = {
+		limit = { has_country_flag = BRGX_oc_crisis_resolved }
+		add_to_temp_variable = { brg_ord_axis_score = 1 }
+	}
+
+	if = {
+		limit = { has_country_flag = BRG_ord_permanent_emergency }
+		set_variable = { BRGX_axis_council = 2 }
+		set_country_flag = BRGX_axis_council_STRAINED
+		clr_country_flag = BRGX_axis_council_SECURED
+		clr_country_flag = BRGX_axis_council_FAILED
+	}
+	else_if = {
+		limit = { check_variable = { brg_ord_axis_score > 3 } }
+		set_variable = { BRGX_axis_council = 3 }
+		set_country_flag = BRGX_axis_council_SECURED
+		clr_country_flag = BRGX_axis_council_STRAINED
+		clr_country_flag = BRGX_axis_council_FAILED
+	}
+	else_if = {
+		limit = { check_variable = { brg_ord_axis_score > 1 } }
+		set_variable = { BRGX_axis_council = 2 }
+		set_country_flag = BRGX_axis_council_STRAINED
+		clr_country_flag = BRGX_axis_council_SECURED
+		clr_country_flag = BRGX_axis_council_FAILED
+	}
+	else = {
+		set_variable = { BRGX_axis_council = 1 }
+		set_country_flag = BRGX_axis_council_FAILED
+		clr_country_flag = BRGX_axis_council_SECURED
+		clr_country_flag = BRGX_axis_council_STRAINED
+	}
+}
+
+##########################################################
+# 三条月度指令（决议与 AI 事件共用，不含 PP 消耗）
+##########################################################
+
+BRG_ord_do_monitor = {
+	add_to_variable = { BRG_ord_ordnung = 5 }
+	subtract_from_variable = { BRG_ord_treue = 1 }
+	set_variable = { BRG_ord_lock = 1 }
+	BRG_ord_clamp_stats = yes
+	BRG_ord_refresh_tiers = yes
+}
+
+BRG_ord_do_forced_labor = {
+	add_to_variable = { BRG_ord_arbeit = 12 }
+	add_timed_idea = { idea = BRG_ord_idea_forced_labor days = 90 }
+	subtract_from_variable = { BRG_ord_ordnung = 2 }
+	set_variable = { BRG_ord_lock = 1 }
+	BRG_ord_clamp_stats = yes
+	BRG_ord_refresh_tiers = yes
+}
+
+BRG_ord_do_purge = {
+	add_to_variable = { BRG_ord_treue = 7 }
+	subtract_from_variable = { BRG_ord_ordnung = 3 }
+
+	# 清除一层不安定：优先压掉怠工浪潮，其次压掉反噬
+	if = {
+		limit = { has_idea = BRG_ord_idea_slowdown }
+		remove_ideas = BRG_ord_idea_slowdown
+	}
+	else_if = {
+		limit = { has_idea = BRG_ord_idea_backlash }
+		remove_ideas = BRG_ord_idea_backlash
+	}
+	else_if = {
+		limit = { check_variable = { BRG_ord_unrest > 0 } }
+		subtract_from_variable = { BRG_ord_unrest = 1 }
+	}
+
+	add_to_variable = { BRG_ord_purge_count = 1 }
+	set_variable = { BRG_ord_lock = 1 }
+	BRG_ord_clamp_stats = yes
+	BRG_ord_refresh_tiers = yes
+
+	# 20% 反噬
+	random_list = {
+		20 = { country_event = { id = BRG_ordnung.5 } }
+		80 = { }
+	}
+}
+
+BRG_ord_do_crackdown = {
+	add_to_variable = { BRG_ord_ordnung = 25 }
+	subtract_from_variable = { BRG_ord_treue = 5 }
+	add_timed_idea = { idea = BRG_ord_idea_crackdown days = 90 }
+	BRG_ord_clamp_stats = yes
+	BRG_ord_refresh_tiers = yes
+}
+
+BRG_ord_do_legion_deal = {
+	add_to_variable = { BRG_ord_ordnung = 15 }
+	add_to_variable = { BRG_ord_treue = 20 }
+	add_ideas = BRG_ord_idea_legion_autonomy
+	BRG_ord_clamp_stats = yes
+	BRG_ord_refresh_tiers = yes
+}
+
+BRG_ord_do_great_purge = {
+	add_to_variable = { BRG_ord_ordnung = 40 }
+	add_to_variable = { BRG_ord_treue = 15 }
+	add_ideas = BRG_ord_idea_manpower_scar
+
+	# 解除危机时钟
+	clr_country_flag = BRG_ord_crisis_clock_active
+	clr_country_flag = BRG_ord_emergency
+	if = { limit = { has_idea = BRG_ord_idea_emergency } remove_ideas = BRG_ord_idea_emergency }
+	set_variable = { BRG_ord_crisis_clock = 0 }
+	set_variable = { BRG_ord_crisis_zero = 0 }
+
+	BRG_ord_clamp_stats = yes
+	BRG_ord_refresh_tiers = yes
+}
+
+BRG_ord_do_industry_push = {
+	# 5,000 工人 = 1 点劳动力（1 点 = 5,000 人）
+	subtract_from_variable = { BRG_ord_arbeit = 1 }
+	add_timed_idea = { idea = BRG_ord_idea_industry_push days = 180 }
+	random_owned_controlled_state = {
+		limit = { is_core = ROOT }
+		add_extra_state_shared_building_slots = 1
+	}
+	BRG_ord_clamp_stats = yes
+	BRG_ord_refresh_tiers = yes
+}
+
+BRG_ord_do_infra_push = {
+	# 5,000 工人 = 1 点劳动力
+	subtract_from_variable = { BRG_ord_arbeit = 1 }
+	add_timed_idea = { idea = BRG_ord_idea_infra_push days = 180 }
+	random_owned_controlled_state = {
+		limit = { is_core = ROOT }
+		add_building_construction = {
+			type = infrastructure
+			level = 1
+			instant_build = yes
+		}
+	}
+	BRG_ord_clamp_stats = yes
+	BRG_ord_refresh_tiers = yes
+}
+
+BRG_ord_do_city_project = {
+	# 12,500 工人 ≈ 3 点劳动力（向上取整）
+	subtract_from_variable = { BRG_ord_arbeit = 3 }
+	add_timed_idea = { idea = BRG_ord_idea_city_project days = 180 }
+	random_owned_controlled_state = {
+		limit = { is_core = ROOT }
+		add_extra_state_shared_building_slots = 1
+	}
+	BRG_ord_clamp_stats = yes
+	BRG_ord_refresh_tiers = yes
+}
+
+##########################################################
+# 三条危机恢复决议
+##########################################################
+
+BRG_ord_do_recovery_levy = {
+	add_to_variable = { BRG_ord_arbeit = 15 }
+	subtract_from_variable = { BRG_ord_ordnung = 10 }
+	BRG_ord_clamp_stats = yes
+	BRG_ord_refresh_tiers = yes
+	BRG_ord_recovery_progress = yes
+}
+
+BRG_ord_do_recovery_amnesty = {
+	add_to_variable = { BRG_ord_treue = 10 }
+	subtract_from_variable = { BRG_ord_ordnung = 5 }
+	BRG_ord_clamp_stats = yes
+	BRG_ord_refresh_tiers = yes
+	BRG_ord_recovery_progress = yes
+}
+
+BRG_ord_do_recovery_ss = {
+	add_to_variable = { BRG_ord_treue = 15 }
+	subtract_from_variable = { BRG_ord_ordnung = 10 }
+	subtract_from_variable = { BRG_ord_arbeit = 10 }
+	BRG_ord_clamp_stats = yes
+	BRG_ord_refresh_tiers = yes
+	BRG_ord_recovery_progress = yes
+}
+
+BRG_ord_recovery_progress = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = BRGX_oc_crisis_resolved }
+			NOT = { has_country_flag = BRG_ord_permanent_emergency }
+		}
+		add_to_variable = { BRG_ord_recovery_count = 1 }
+		if = {
+			limit = { check_variable = { BRG_ord_recovery_count > 1 } }
+			country_event = { id = BRGX_oc.501 days = 1 }
+		}
+	}
+}
+
+##########################################################
+# 反噬（.5 事件里调用）
+##########################################################
+
+BRG_ord_do_backlash = {
+	random_list = {
+		50 = {
+			add_timed_idea = { idea = BRG_ord_idea_backlash days = 90 }
+		}
+		50 = {
+			add_manpower = -6000
+		}
+	}
+}
+
+##########################################################
+# AI 专用包装：走 .10 事件时按决议同样的价格扣费
+##########################################################
+
+BRG_ord_ai_monitor = {
+	add_political_power = -25
+	BRG_ord_do_monitor = yes
+}
+
+BRG_ord_ai_forced_labor = {
+	add_political_power = -15
+	add_manpower = -500
+	BRG_ord_do_forced_labor = yes
+}
+
+BRG_ord_ai_purge = {
+	add_political_power = -40
+	BRG_ord_do_purge = yes
+}
