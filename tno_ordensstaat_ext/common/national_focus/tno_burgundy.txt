@@ -32,6 +32,7 @@ focus_tree = {
 			add_political_power = 25
 			add_stability = 0.02
 			set_country_flag = ordensstaat_ext_will_completed
+			set_variable = { BRGX_regional_plans = 0 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -117,6 +118,7 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_black_sun_propaganda }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_expanded_cabinet
+			add_to_variable = { BRGX_regional_plans = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -212,6 +214,7 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_general_mobilization }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_civil_defense
+			add_to_variable = { BRGX_regional_plans = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -276,6 +279,22 @@ focus_tree = {
 				idea = ordensstaat_ext_idea_rationing_unrest
 				days = 180
 			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BRGX_oe_war_econ_transition
+		icon = GFX_focus_generic_economic_opportunity
+		x = -40
+		y = 5
+		cost = 2.0
+		prerequisite = { focus = ordensstaat_ext_rationing }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_war_econ_transition
+			add_stability = 0.03
+			set_country_flag = BRGX_oe_war_econ_transition
+			add_to_variable = { BRGX_regional_plans = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -359,11 +378,12 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_nordic_contacts }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_black_international_conference
+			add_to_variable = { BRGX_regional_plans = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
 
-	# ===== E 核 =====
+	# ===== E 核（只做威慑与筹码，不提供发射能力） =====
 	focus = {
 		id = ordensstaat_ext_nuclear_team
 		icon = GFX_focus_generic_invest_in_nuclear
@@ -385,34 +405,184 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ordensstaat_ext_deterrence
+		id = BRGX_oe_atom_threshold
 		icon = GFX_focus_generic_the_nuclear_option
 		x = -30
 		y = 2
 		cost = 2.0
 		prerequisite = { focus = ordensstaat_ext_nuclear_team }
-		mutually_exclusive = { focus = ordensstaat_ext_final_plan }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_deterrence
-			set_country_flag = ordensstaat_ext_deterrence
+			set_country_flag = BRGX_oe_atom_threshold
 		}
 		ai_will_do = { factor = 2 }
 	}
 
 	focus = {
-		id = ordensstaat_ext_final_plan
+		id = BRGX_oe_second_strike
 		icon = GFX_focus_generic_nuclear_power
 		x = -30
 		y = 3
-		cost = 3.0
-		prerequisite = { focus = ordensstaat_ext_nuclear_team }
-		mutually_exclusive = { focus = ordensstaat_ext_deterrence }
-		available = { has_country_flag = ordensstaat_ext_nuclear_team }
+		cost = 2.5
+		prerequisite = { focus = BRGX_oe_atom_threshold }
 		completion_reward = {
-			add_ideas = ordensstaat_ext_idea_final_plan
-			set_country_flag = ordensstaat_ext_final_plan
-			add_war_support = 0.05
+			add_ideas = ordensstaat_ext_idea_second_strike
+			set_country_flag = BRGX_oe_second_strike
 		}
-		ai_will_do = { factor = 0 }
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = BRGX_oe_bargain
+		icon = GFX_focus_generic_shady_deal
+		x = -30
+		y = 4
+		cost = 2.0
+		prerequisite = { focus = BRGX_oe_atom_threshold }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_nuclear_bargain
+			set_country_flag = BRGX_oe_bargain
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	# ===== F 收束与封存（成功结局组） =====
+	# converge_1：永不锁定，完成任一区域计划后可见
+	focus = {
+		id = BRGX_oe_converge_1
+		icon = GFX_focus_generic_unite_the_people
+		x = -25
+		y = 1
+		cost = 2.0
+		prerequisite = { focus = ordensstaat_ext_cabinet_reshuffle }
+		prerequisite = { focus = ordensstaat_ext_civil_defense }
+		prerequisite = { focus = BRGX_oe_war_econ_transition }
+		prerequisite = { focus = ordensstaat_ext_black_international_conference }
+		visible = {
+			check_variable = { BRGX_regional_plans > 0 }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.02
+			set_country_flag = BRGX_oe_converge_1
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BRGX_oe_converge_2
+		icon = GFX_focus_generic_fight_for_stability
+		x = -25
+		y = 2
+		cost = 2.0
+		prerequisite = { focus = BRGX_oe_converge_1 }
+		visible = {
+			has_country_flag = BRGX_oc_crisis_resolved
+		}
+		available = {
+			has_country_flag = BRGX_oc_crisis_resolved
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.02
+			set_country_flag = BRGX_oe_converge_2
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BRGX_oe_converge_3
+		icon = GFX_focus_generic_victory_parade
+		x = -25
+		y = 3
+		cost = 2.5
+		prerequisite = { focus = BRGX_oe_converge_2 }
+		visible = {
+			check_variable = { BRGX_regional_plans > 2 }
+		}
+		available = {
+			check_variable = { BRGX_regional_plans > 2 }
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+			set_country_flag = BRGX_oe_converge_3
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BRGX_oe_charter
+		icon = GFX_focus_generic_conservative_constitution
+		x = -25
+		y = 4
+		cost = 3.0
+		prerequisite = { focus = BRGX_oe_converge_3 }
+		mutually_exclusive = { focus = BRGX_oe_recognition }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_charter
+			set_country_flag = BRGX_oe_charter
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BRGX_oe_recognition
+		icon = GFX_focus_generic_diplomacy_peace
+		x = -22
+		y = 4
+		cost = 3.0
+		prerequisite = { focus = BRGX_oe_converge_3 }
+		mutually_exclusive = { focus = BRGX_oe_charter }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_recognition
+			set_country_flag = BRGX_oe_recognition
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BRGX_oe_amnesty
+		icon = GFX_focus_generic_change_law_welfare
+		x = -25
+		y = 5
+		cost = 2.0
+		prerequisite = { focus = BRGX_oe_charter }
+		prerequisite = { focus = BRGX_oe_recognition }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_amnesty
+			set_country_flag = BRGX_oe_amnesty
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BRGX_oe_archive
+		icon = GFX_focus_generic_paperwork_2
+		x = -25
+		y = 6
+		cost = 2.0
+		prerequisite = { focus = BRGX_oe_amnesty }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_archive
+			set_country_flag = BRGX_oe_archive
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# 最终预案组的收尾：封存，不再提供任何发射能力
+	focus = {
+		id = BRGX_oe_endgame_archive
+		icon = GFX_focus_generic_secret_meetings
+		x = -25
+		y = 7
+		cost = 3.0
+		prerequisite = { focus = BRGX_oe_archive }
+		completion_reward = {
+			set_country_flag = BRGX_archive_sealed
+			add_political_power = 100
+			add_stability = 0.05
+		}
+		ai_will_do = { factor = 3 }
 	}
 }
