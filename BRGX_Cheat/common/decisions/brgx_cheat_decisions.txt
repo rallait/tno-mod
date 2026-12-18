@@ -1,0 +1,93 @@
+# BRGX Cheat Menu - standalone debug submod
+# 免费、即时、无冷却；全部 ai_will_do = 0。
+# 只读取其它子模组的 flag，读不到时按钮仍然存在但效果为空或隐藏。
+
+BRGX_cheat = {
+	### 1. 跳到新国策分支
+	BRGX_cheat_jump_tree = {
+		icon = political_action
+		cost = 0
+		visible = { original_tag = BRG }
+		complete_effect = { BRGX_cheat_jump_tree_effect = yes }
+		ai_will_do = { factor = 0 }
+	}
+
+	### 2. 解锁四个区域计划
+	BRGX_cheat_unlock_plans = {
+		icon = propaganda
+		cost = 0
+		visible = { original_tag = BRG }
+		complete_effect = { BRGX_cheat_unlock_plans_effect = yes }
+		ai_will_do = { factor = 0 }
+	}
+
+	### 3. 直接完成三个区域计划
+	BRGX_cheat_complete_plans = {
+		icon = military_parade
+		cost = 0
+		visible = { original_tag = BRG }
+		complete_effect = { BRGX_cheat_complete_plans_effect = yes }
+		ai_will_do = { factor = 0 }
+	}
+
+	### 4. 解锁成功汇流
+	BRGX_cheat_unlock_success = {
+		icon = podium
+		cost = 0
+		visible = { original_tag = BRG }
+		complete_effect = { BRGX_cheat_unlock_success_effect = yes }
+		ai_will_do = { factor = 0 }
+	}
+
+	### 5. 结局 A / B / C：只在结局层安装后显示
+	BRGX_cheat_epilogue_a = {
+		icon = red_skull
+		cost = 0
+		visible = {
+			original_tag = BRG
+			has_country_flag = BRGX_epilogue_loaded
+		}
+		complete_effect = { BRGX_cheat_epilogue_a_effect = yes }
+		ai_will_do = { factor = 0 }
+	}
+
+	BRGX_cheat_epilogue_b = {
+		icon = political_discourse
+		cost = 0
+		visible = {
+			original_tag = BRG
+			has_country_flag = BRGX_epilogue_loaded
+		}
+		complete_effect = { BRGX_cheat_epilogue_b_effect = yes }
+		ai_will_do = { factor = 0 }
+	}
+
+	BRGX_cheat_epilogue_c = {
+		icon = timer
+		cost = 0
+		visible = {
+			original_tag = BRG
+			has_country_flag = BRGX_epilogue_loaded
+		}
+		complete_effect = { BRGX_cheat_epilogue_c_effect = yes }
+		ai_will_do = { factor = 0 }
+	}
+
+	### 6. 补给包
+	BRGX_cheat_supply = {
+		icon = supply
+		cost = 0
+		visible = { original_tag = BRG }
+		complete_effect = { BRGX_cheat_supply_effect = yes }
+		ai_will_do = { factor = 0 }
+	}
+
+	### 7. 一键全开
+	BRGX_cheat_all = {
+		icon = power
+		cost = 0
+		visible = { original_tag = BRG }
+		complete_effect = { BRGX_cheat_all_effect = yes }
+		ai_will_do = { factor = 0 }
+	}
+}
