@@ -50,13 +50,6 @@ BRGX_gp_add_stability = {
 	}
 }
 
-BRGX_gp_add_variable = {
-	if = {
-		limit = { country_exists = $TAG$ }
-		$TAG$ = { add_to_variable = { var = $VAR$ value = $VALUE$ } }
-	}
-}
-
 # USA_optics is a USA country variable (0-100 proxy-war "optics"), see TNO_forpol_USA.txt.
 # TNO itself reduces it with: USA = { subtract_from_variable = { USA_optics = 5 } }
 BRGX_gp_us_optics_down = {

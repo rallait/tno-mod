@@ -5,4 +5,7 @@ tags={
 	"Alternative History"
 	"Gameplay"
 }
+dependencies={
+	"The New Order: Last Days of Europe"
+}
 supported_version="1.20.*"
