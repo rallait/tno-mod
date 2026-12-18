@@ -1,0 +1,353 @@
+# BRGX Global Plan - standalone TNO submod
+# New files only. Do not overwrite TNO common/events/gfx files.
+
+add_namespace = BRGX_gp
+
+# elefant activation
+country_event = {
+	id = BRGX_gp.100
+	title = BRGX_gp.100.t
+	desc = BRGX_gp.100.d
+	is_triggered_only = yes
+	immediate = {
+		add_war_support = 0.02
+		add_to_variable = { var = BRGX_gp_supplies value = 10 }
+	}
+	option = {
+		name = BRGX_gp.100.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+# elefant stage 2
+country_event = {
+	id = BRGX_gp.101
+	title = BRGX_gp.101.t
+	desc = BRGX_gp.101.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.101.a
+		ai_chance = { factor = 1 }
+		add_to_variable = { var = BRGX_gp_supplies value = -20 }
+		clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+		BRGX_gp_add_war_support = { TAG = SAF VALUE = 0.03 }
+		BRGX_gp_add_variable = { TAG = USA VAR = USA_optics VALUE = -2 }
+	}
+	option = {
+		name = BRGX_gp.101.b
+		ai_chance = { factor = 1 }
+		add_to_variable = { var = BRGX_gp_supplies value = 20 }
+		clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+		BRGX_gp_add_war_support = { TAG = SAF VALUE = -0.01 }
+	}
+}
+
+# elefant stage 3
+country_event = {
+	id = BRGX_gp.102
+	title = BRGX_gp.102.t
+	desc = BRGX_gp.102.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.102.a
+		ai_chance = { factor = 1 }
+		add_to_variable = { var = BRGX_gp_supplies value = -10 }
+		clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+		BRGX_gp_add_war_support = { TAG = SAF VALUE = 0.05 }
+		BRGX_gp_add_stability = { TAG = COG VALUE = -0.03 }
+	}
+	option = {
+		name = BRGX_gp.102.b
+		ai_chance = { factor = 1 }
+		add_to_variable = { var = BRGX_gp_supplies value = 15 }
+		clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+		BRGX_gp_reduce_active_ops = { VALUE = -5 }
+	}
+}
+
+# elefant completion
+country_event = {
+	id = BRGX_gp.103
+	title = BRGX_gp.103.t
+	desc = BRGX_gp.103.d
+	is_triggered_only = yes
+	immediate = {
+		add_stability = 0.05
+		add_war_support = 0.05
+		add_political_power = 50
+	}
+	option = {
+		name = BRGX_gp.103.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+# kondor activation
+country_event = {
+	id = BRGX_gp.200
+	title = BRGX_gp.200.t
+	desc = BRGX_gp.200.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.200.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+# kondor stage 2
+country_event = {
+	id = BRGX_gp.201
+	title = BRGX_gp.201.t
+	desc = BRGX_gp.201.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.201.a
+		ai_chance = { factor = 1 }
+		BRGX_gp_add_war_support = { TAG = CNT VALUE = 0.05 }
+	}
+	option = {
+		name = BRGX_gp.201.b
+		ai_chance = { factor = 1 }
+		BRGX_gp_add_stability = { TAG = TBA VALUE = 0.05 }
+	}
+}
+
+# kondor stage 3
+country_event = {
+	id = BRGX_gp.202
+	title = BRGX_gp.202.t
+	desc = BRGX_gp.202.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.202.a
+		ai_chance = { factor = 1 }
+		BRGX_gp_add_stability = { TAG = IBR VALUE = -0.05 }
+		BRGX_gp_add_war_support = { TAG = CNT VALUE = 0.05 }
+		BRGX_gp_add_war_support = { TAG = TBA VALUE = 0.05 }
+	}
+	option = {
+		name = BRGX_gp.202.b
+		ai_chance = { factor = 1 }
+		add_to_variable = { var = BRGX_gp_supplies value = 20 }
+		clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+		BRGX_gp_reduce_active_ops = { VALUE = -5 }
+	}
+}
+
+# kondor completion
+country_event = {
+	id = BRGX_gp.203
+	title = BRGX_gp.203.t
+	desc = BRGX_gp.203.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.203.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+# bar activation
+country_event = {
+	id = BRGX_gp.300
+	title = BRGX_gp.300.t
+	desc = BRGX_gp.300.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.300.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+# bar stage 2
+country_event = {
+	id = BRGX_gp.301
+	title = BRGX_gp.301.t
+	desc = BRGX_gp.301.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.301.a
+		ai_chance = { factor = 1 }
+		BRGX_gp_add_war_support = { TAG = VYT VALUE = 0.05 }
+	}
+	option = {
+		name = BRGX_gp.301.b
+		ai_chance = { factor = 1 }
+		BRGX_gp_add_stability = { TAG = KOM VALUE = -0.05 }
+	}
+}
+
+# bar stage 3
+country_event = {
+	id = BRGX_gp.302
+	title = BRGX_gp.302.t
+	desc = BRGX_gp.302.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.302.a
+		ai_chance = { factor = 1 }
+		BRGX_gp_add_war_support = { TAG = VYT VALUE = 0.1 }
+		BRGX_gp_add_stability = { TAG = KOM VALUE = -0.05 }
+	}
+	option = {
+		name = BRGX_gp.302.b
+		ai_chance = { factor = 1 }
+		add_to_variable = { var = BRGX_gp_supplies value = 20 }
+		clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+		BRGX_gp_reduce_active_ops = { VALUE = -5 }
+	}
+}
+
+# bar completion
+country_event = {
+	id = BRGX_gp.303
+	title = BRGX_gp.303.t
+	desc = BRGX_gp.303.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.303.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+# wolf activation
+country_event = {
+	id = BRGX_gp.400
+	title = BRGX_gp.400.t
+	desc = BRGX_gp.400.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.400.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+# wolf stage 2
+country_event = {
+	id = BRGX_gp.401
+	title = BRGX_gp.401.t
+	desc = BRGX_gp.401.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.401.a
+		ai_chance = { factor = 1 }
+		BRGX_gp_add_war_support = { TAG = TUR VALUE = 0.05 }
+		BRGX_gp_add_stability = { TAG = SNS VALUE = -0.03 }
+	}
+	option = {
+		name = BRGX_gp.401.b
+		ai_chance = { factor = 1 }
+		BRGX_gp_add_stability = { TAG = EGY VALUE = -0.05 }
+	}
+}
+
+# wolf stage 3
+country_event = {
+	id = BRGX_gp.402
+	title = BRGX_gp.402.t
+	desc = BRGX_gp.402.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.402.a
+		ai_chance = { factor = 1 }
+		BRGX_gp_add_stability = { TAG = ITA VALUE = -0.05 }
+		BRGX_gp_add_war_support = { TAG = TUR VALUE = 0.05 }
+		BRGX_gp_add_stability = { TAG = COR VALUE = -0.03 }
+	}
+	option = {
+		name = BRGX_gp.402.b
+		ai_chance = { factor = 1 }
+		add_to_variable = { var = BRGX_gp_supplies value = 25 }
+		clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+		BRGX_gp_reduce_active_ops = { VALUE = -5 }
+	}
+}
+
+# wolf completion
+country_event = {
+	id = BRGX_gp.403
+	title = BRGX_gp.403.t
+	desc = BRGX_gp.403.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.403.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+# supply warning
+country_event = {
+	id = BRGX_gp.1
+	title = BRGX_gp.1.t
+	desc = BRGX_gp.1.d
+	is_triggered_only = yes
+	immediate = {
+		set_variable = { var = BRGX_gp_warn_cd value = 3 }
+	}
+	option = {
+		name = BRGX_gp.1.a
+		ai_chance = { factor = 1 }
+		BRGX_gp_reduce_active_ops = { VALUE = -10 }
+		add_to_variable = { var = BRGX_gp_supplies value = 10 }
+		clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+		add_stability = -0.03
+	}
+	option = {
+		name = BRGX_gp.1.b
+		ai_chance = { factor = 1 }
+		add_political_power = -50
+		add_to_variable = { var = BRGX_gp_supplies value = 20 }
+		clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+	}
+	option = {
+		name = BRGX_gp.1.c
+		ai_chance = { factor = 1 }
+		add_stability = -0.08
+		add_war_support = -0.05
+	}
+}
+
+# supply failure
+country_event = {
+	id = BRGX_gp.2
+	title = BRGX_gp.2.t
+	desc = BRGX_gp.2.d
+	is_triggered_only = yes
+	immediate = {
+		BRGX_gp_reset_all_plans = yes
+		set_variable = { var = BRGX_gp_supplies value = 100 }
+		set_variable = { var = BRGX_gp_warn_cd value = 0 }
+		add_stability = -0.10
+		add_war_support = -0.05
+		set_country_flag = { flag = BRGX_gp_cd_global days = 180 }
+		set_country_flag = BRGX_gp_failed_once
+	}
+	option = {
+		name = BRGX_gp.2.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+# endgame
+country_event = {
+	id = BRGX_gp.900
+	title = BRGX_gp.900.t
+	desc = BRGX_gp.900.d
+	is_triggered_only = yes
+	immediate = {
+		set_country_flag = BRGX_gp_ragnarok_seen
+	}
+	option = {
+		name = BRGX_gp.900.a
+		ai_chance = { factor = 1 }
+		BRGX_gp_declare_ragnarok = yes
+		add_stability = -0.20
+		add_war_support = 0.20
+	}
+	option = {
+		name = BRGX_gp.900.b
+		ai_chance = { factor = 1 }
+		add_stability = 0.10
+		add_political_power = -50
+		set_country_flag = { flag = BRGX_gp_cd_global days = 180 }
+	}
+}

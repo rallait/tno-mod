@@ -1,0 +1,202 @@
+# BRGX Global Plan - standalone TNO submod
+# New files only. Do not overwrite TNO common/events/gfx files.
+
+BRGX_gp_elefant = {
+	BRGX_gp_elefant_activate = {
+		icon = generic_political_actions
+		custom_cost_trigger = {
+			has_country_flag = BRGX_gp_initialized
+			has_political_power > 99
+			has_equipment = { infantry_equipment > 499 }
+			has_equipment = { support_equipment > 49 }
+			check_variable = { BRGX_gp_supplies > 49 }
+		}
+		custom_cost_text = BRGX_gp_cost_activate
+		ai_hint_pp_cost = 100
+		available = {
+			BRGX_gp_can_start_plan = yes
+			BRGX_gp_elefant_ready = yes
+			NOT = { has_country_flag = BRGX_gp_elefant_complete }
+		}
+		visible = { tag = BRG }
+		complete_effect = {
+			add_political_power = -100
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -500 }
+			add_equipment_to_stockpile = { type = support_equipment amount = -50 }
+			add_to_variable = { var = BRGX_gp_supplies value = -50 }
+			clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+			set_variable = { var = BRGX_gp_active_duration value = 0 }
+			set_variable = { var = BRGX_gp_elefant_ops value = 0 }
+			clr_country_flag = BRGX_gp_elefant_stage2
+			clr_country_flag = BRGX_gp_elefant_stage3
+			clr_country_flag = BRGX_gp_elefant_p1a_done
+			clr_country_flag = BRGX_gp_elefant_p1b_done
+			clr_country_flag = BRGX_gp_elefant_p2_done
+			clr_country_flag = BRGX_gp_elefant_final_done
+			set_country_flag = BRGX_gp_active_elefant
+			country_event = { id = BRGX_gp.100 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	BRGX_gp_elefant_p1_schild = {
+		icon = generic_political_actions
+		custom_cost_trigger = {
+			has_country_flag = BRGX_gp_initialized
+			has_country_flag = BRGX_gp_active_elefant
+			has_political_power > 39
+			check_variable = { BRGX_gp_supplies > 19 }
+		}
+		custom_cost_text = BRGX_gp_cost_phase1
+		ai_hint_pp_cost = 40
+		available = {
+			BRGX_gp_root_ok = yes
+			has_country_flag = BRGX_gp_active_elefant
+			NOT = { has_country_flag = BRGX_gp_elefant_p1a_done }
+			check_variable = { BRGX_gp_elefant_ops < 50 }
+		}
+		visible = { tag = BRG }
+		complete_effect = {
+			add_political_power = -40
+			add_to_variable = { var = BRGX_gp_supplies value = -20 }
+			clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+			add_to_variable = { var = BRGX_gp_elefant_ops value = 25 }
+			clamp_variable = { var = BRGX_gp_elefant_ops min = 0 max = 100 }
+			set_country_flag = BRGX_gp_elefant_p1a_done
+			BRGX_gp_add_war_support = { TAG = SAF VALUE = 0.02 }
+			BRGX_gp_check_stages = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	BRGX_gp_elefant_p1_east = {
+		icon = generic_political_actions
+		custom_cost_trigger = {
+			has_country_flag = BRGX_gp_initialized
+			has_country_flag = BRGX_gp_active_elefant
+			has_political_power > 39
+			check_variable = { BRGX_gp_supplies > 19 }
+		}
+		custom_cost_text = BRGX_gp_cost_phase1
+		ai_hint_pp_cost = 40
+		available = {
+			BRGX_gp_root_ok = yes
+			has_country_flag = BRGX_gp_active_elefant
+			NOT = { has_country_flag = BRGX_gp_elefant_p1b_done }
+			check_variable = { BRGX_gp_elefant_ops < 50 }
+		}
+		visible = { tag = BRG }
+		complete_effect = {
+			add_political_power = -40
+			add_to_variable = { var = BRGX_gp_supplies value = -20 }
+			clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+			add_to_variable = { var = BRGX_gp_elefant_ops value = 25 }
+			clamp_variable = { var = BRGX_gp_elefant_ops min = 0 max = 100 }
+			set_country_flag = BRGX_gp_elefant_p1b_done
+			BRGX_gp_add_war_support = { TAG = GRO VALUE = 0.02 }
+			BRGX_gp_check_stages = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	BRGX_gp_elefant_p2_escalate = {
+		icon = generic_political_actions
+		custom_cost_trigger = {
+			has_country_flag = BRGX_gp_initialized
+			has_country_flag = BRGX_gp_active_elefant
+			has_political_power > 59
+			check_variable = { BRGX_gp_supplies > 29 }
+		}
+		custom_cost_text = BRGX_gp_cost_phase2
+		ai_hint_pp_cost = 60
+		available = {
+			BRGX_gp_root_ok = yes
+			has_country_flag = BRGX_gp_active_elefant
+			has_country_flag = BRGX_gp_elefant_p1a_done
+			has_country_flag = BRGX_gp_elefant_p1b_done
+			NOT = { has_country_flag = BRGX_gp_elefant_p2_done }
+			check_variable = { BRGX_gp_elefant_ops > 49 }
+		}
+		visible = { tag = BRG }
+		complete_effect = {
+			add_political_power = -60
+			add_to_variable = { var = BRGX_gp_supplies value = -30 }
+			clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+			add_to_variable = { var = BRGX_gp_elefant_ops value = 30 }
+			clamp_variable = { var = BRGX_gp_elefant_ops min = 0 max = 100 }
+			set_country_flag = BRGX_gp_elefant_p2_done
+			BRGX_gp_add_war_support = { TAG = SAF VALUE = 0.03 }
+			BRGX_gp_add_variable = { TAG = USA VAR = USA_optics VALUE = -2 }
+			BRGX_gp_check_stages = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	BRGX_gp_elefant_final = {
+		icon = generic_political_actions
+		custom_cost_trigger = {
+			has_country_flag = BRGX_gp_initialized
+			has_country_flag = BRGX_gp_active_elefant
+			has_political_power > 79
+			check_variable = { BRGX_gp_supplies > 39 }
+		}
+		custom_cost_text = BRGX_gp_cost_final
+		ai_hint_pp_cost = 80
+		available = {
+			BRGX_gp_root_ok = yes
+			has_country_flag = BRGX_gp_active_elefant
+			has_country_flag = BRGX_gp_elefant_p2_done
+			has_country_flag = BRGX_gp_elefant_stage3
+			NOT = { has_country_flag = BRGX_gp_elefant_final_done }
+		}
+		visible = { tag = BRG }
+		complete_effect = {
+			add_political_power = -80
+			add_to_variable = { var = BRGX_gp_supplies value = -40 }
+			clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+			add_to_variable = { var = BRGX_gp_elefant_ops value = 20 }
+			clamp_variable = { var = BRGX_gp_elefant_ops min = 0 max = 100 }
+			set_country_flag = BRGX_gp_elefant_final_done
+			if = {
+				limit = { NOT = { has_country_flag = BRGX_gp_elefant_complete } }
+				add_to_variable = { var = BRGX_gp_completed_count value = 1 }
+			}
+			set_country_flag = BRGX_gp_elefant_complete
+			country_event = { id = BRGX_gp.103 }
+			clr_country_flag = BRGX_gp_active_elefant
+			set_variable = { var = BRGX_gp_active_duration value = 0 }
+			set_country_flag = { flag = BRGX_gp_cd_global days = 90 }
+			clr_country_flag = BRGX_gp_elefant_stage2
+			clr_country_flag = BRGX_gp_elefant_stage3
+			clr_country_flag = BRGX_gp_elefant_p1a_done
+			clr_country_flag = BRGX_gp_elefant_p1b_done
+			clr_country_flag = BRGX_gp_elefant_p2_done
+			clr_country_flag = BRGX_gp_elefant_final_done
+			BRGX_gp_final_check = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	BRGX_gp_elefant_cancel = {
+		icon = generic_political_actions
+		cost = 0
+		available = {
+			has_country_flag = BRGX_gp_active_elefant
+		}
+		visible = { tag = BRG }
+		days_remove = 7
+		remove_effect = {
+			if = {
+				limit = { has_country_flag = BRGX_gp_active_elefant }
+				add_to_variable = { var = BRGX_gp_supplies value = 25 }
+				clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+				clr_country_flag = BRGX_gp_active_elefant
+				set_variable = { var = BRGX_gp_elefant_ops value = 0 }
+				set_variable = { var = BRGX_gp_active_duration value = 0 }
+				set_country_flag = { flag = BRGX_gp_cd_global days = 180 }
+				clr_country_flag = BRGX_gp_elefant_stage2
+				clr_country_flag = BRGX_gp_elefant_stage3
+				clr_country_flag = BRGX_gp_elefant_p1a_done
+				clr_country_flag = BRGX_gp_elefant_p1b_done
+				clr_country_flag = BRGX_gp_elefant_p2_done
+				clr_country_flag = BRGX_gp_elefant_final_done
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

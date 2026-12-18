@@ -1,0 +1,19 @@
+# BRGX Global Plan - standalone TNO submod
+# New files only. Do not overwrite TNO common/events/gfx files.
+
+BRGX_gp_overview = {
+	BRGX_gp_emergency_supply = {
+		icon = generic_political_actions
+		cost = 50
+		available = {
+			BRGX_gp_root_ok = yes
+			check_variable = { BRGX_gp_supplies < 300 }
+		}
+		visible = { tag = BRG }
+		complete_effect = {
+			add_to_variable = { var = BRGX_gp_supplies value = 40 }
+			clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

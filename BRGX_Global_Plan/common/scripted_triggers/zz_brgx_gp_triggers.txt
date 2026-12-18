@@ -1,0 +1,65 @@
+# BRGX Global Plan - standalone TNO submod
+# New files only. Do not overwrite TNO common/events/gfx files.
+
+BRGX_gp_root_ok = {
+	tag = BRG
+	NOT = { has_country_flag = BRG_collapsed }
+	has_country_flag = BRG_start_tree
+	has_country_flag = BRGX_gp_initialized
+}
+
+BRGX_gp_any_plan_active = {
+	OR = {
+		has_country_flag = BRGX_gp_active_elefant
+		has_country_flag = BRGX_gp_active_kondor
+		has_country_flag = BRGX_gp_active_bar
+		has_country_flag = BRGX_gp_active_wolf
+	}
+}
+
+BRGX_gp_can_start_plan = {
+	BRGX_gp_root_ok = yes
+	NOT = { BRGX_gp_any_plan_active = yes }
+	NOT = { has_country_flag = BRGX_gp_cd_global }
+}
+
+BRGX_gp_elefant_ready = {
+	OR = {
+		has_country_flag = south_african_war_happening
+		has_global_flag = south_african_war_happening
+		any_country = { has_country_flag = south_african_war_happening }
+	}
+}
+
+BRGX_gp_kondor_ready = {
+	OR = {
+		has_country_flag = IBW_happening
+		has_global_flag = IBW_happening
+		any_country = { has_country_flag = IBW_happening }
+		has_country_flag = IBW_CONFLICT
+		has_global_flag = IBW_CONFLICT
+		any_country = { has_country_flag = IBW_CONFLICT }
+	}
+}
+
+BRGX_gp_bar_ready = {
+	OR = {
+		has_country_flag = RUS_West_Russian_unification
+		has_global_flag = RUS_West_Russian_unification
+		any_country = { has_country_flag = RUS_West_Russian_unification }
+		has_country_flag = RUS_Russia_unification
+		has_global_flag = RUS_Russia_unification
+		any_country = { has_country_flag = RUS_Russia_unification }
+	}
+}
+
+BRGX_gp_wolf_ready = {
+	OR = {
+		has_country_flag = oil_crisis_foreshocks
+		has_global_flag = oil_crisis_foreshocks
+		any_country = { has_country_flag = oil_crisis_foreshocks }
+		has_country_flag = oil_crisis_full_swing
+		has_global_flag = oil_crisis_full_swing
+		any_country = { has_country_flag = oil_crisis_full_swing }
+	}
+}

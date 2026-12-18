@@ -1,0 +1,322 @@
+# BRGX Global Plan - standalone TNO submod
+# New files only. Do not overwrite TNO common/events/gfx files.
+
+BRGX_gp_init = {
+	if = {
+		limit = {
+			tag = BRG
+			NOT = { has_country_flag = BRGX_gp_initialized }
+		}
+		set_variable = { var = BRGX_gp_supplies value = 100 }
+		set_variable = { var = BRGX_gp_active_duration value = 0 }
+		set_variable = { var = BRGX_gp_warn_cd value = 0 }
+		set_variable = { var = BRGX_gp_completed_count value = 0 }
+		if = {
+			limit = { has_country_flag = BRGX_gp_elefant_complete }
+			add_to_variable = { var = BRGX_gp_completed_count value = 1 }
+		}
+		if = {
+			limit = { has_country_flag = BRGX_gp_kondor_complete }
+			add_to_variable = { var = BRGX_gp_completed_count value = 1 }
+		}
+		if = {
+			limit = { has_country_flag = BRGX_gp_bar_complete }
+			add_to_variable = { var = BRGX_gp_completed_count value = 1 }
+		}
+		if = {
+			limit = { has_country_flag = BRGX_gp_wolf_complete }
+			add_to_variable = { var = BRGX_gp_completed_count value = 1 }
+		}
+		set_variable = { var = BRGX_gp_cost value = 0 }
+		set_variable = { var = BRGX_gp_elefant_ops value = 0 }
+		set_variable = { var = BRGX_gp_kondor_ops value = 0 }
+		set_variable = { var = BRGX_gp_bar_ops value = 0 }
+		set_variable = { var = BRGX_gp_wolf_ops value = 0 }
+		set_country_flag = BRGX_gp_initialized
+	}
+}
+
+BRGX_gp_add_war_support = {
+	if = {
+		limit = { country_exists = $TAG$ }
+		$TAG$ = { add_war_support = $VALUE$ }
+	}
+}
+
+BRGX_gp_add_stability = {
+	if = {
+		limit = { country_exists = $TAG$ }
+		$TAG$ = { add_stability = $VALUE$ }
+	}
+}
+
+BRGX_gp_add_variable = {
+	if = {
+		limit = { country_exists = $TAG$ }
+		$TAG$ = { add_to_variable = { var = $VAR$ value = $VALUE$ } }
+	}
+}
+
+BRGX_gp_reduce_active_ops = {
+	if = {
+		limit = { has_country_flag = BRGX_gp_active_elefant }
+		add_to_variable = { var = BRGX_gp_elefant_ops value = $VALUE$ }
+		clamp_variable = { var = BRGX_gp_elefant_ops min = 0 max = 100 }
+	}
+	if = {
+		limit = { has_country_flag = BRGX_gp_active_kondor }
+		add_to_variable = { var = BRGX_gp_kondor_ops value = $VALUE$ }
+		clamp_variable = { var = BRGX_gp_kondor_ops min = 0 max = 100 }
+	}
+	if = {
+		limit = { has_country_flag = BRGX_gp_active_bar }
+		add_to_variable = { var = BRGX_gp_bar_ops value = $VALUE$ }
+		clamp_variable = { var = BRGX_gp_bar_ops min = 0 max = 100 }
+	}
+	if = {
+		limit = { has_country_flag = BRGX_gp_active_wolf }
+		add_to_variable = { var = BRGX_gp_wolf_ops value = $VALUE$ }
+		clamp_variable = { var = BRGX_gp_wolf_ops min = 0 max = 100 }
+	}
+}
+
+BRGX_gp_reset_all_plans = {
+	clr_country_flag = BRGX_gp_active_elefant
+	clr_country_flag = BRGX_gp_active_kondor
+	clr_country_flag = BRGX_gp_active_bar
+	clr_country_flag = BRGX_gp_active_wolf
+	clr_country_flag = BRGX_gp_elefant_stage2
+	clr_country_flag = BRGX_gp_elefant_stage3
+	clr_country_flag = BRGX_gp_elefant_p1a_done
+	clr_country_flag = BRGX_gp_elefant_p1b_done
+	clr_country_flag = BRGX_gp_elefant_p2_done
+	clr_country_flag = BRGX_gp_elefant_final_done
+	clr_country_flag = BRGX_gp_kondor_stage2
+	clr_country_flag = BRGX_gp_kondor_stage3
+	clr_country_flag = BRGX_gp_kondor_p1a_done
+	clr_country_flag = BRGX_gp_kondor_p1b_done
+	clr_country_flag = BRGX_gp_kondor_p2_done
+	clr_country_flag = BRGX_gp_kondor_final_done
+	clr_country_flag = BRGX_gp_bar_stage2
+	clr_country_flag = BRGX_gp_bar_stage3
+	clr_country_flag = BRGX_gp_bar_p1a_done
+	clr_country_flag = BRGX_gp_bar_p1b_done
+	clr_country_flag = BRGX_gp_bar_p2_done
+	clr_country_flag = BRGX_gp_bar_final_done
+	clr_country_flag = BRGX_gp_wolf_stage2
+	clr_country_flag = BRGX_gp_wolf_stage3
+	clr_country_flag = BRGX_gp_wolf_p1a_done
+	clr_country_flag = BRGX_gp_wolf_p1b_done
+	clr_country_flag = BRGX_gp_wolf_p2_done
+	clr_country_flag = BRGX_gp_wolf_final_done
+	set_variable = { var = BRGX_gp_elefant_ops value = 0 }
+	set_variable = { var = BRGX_gp_kondor_ops value = 0 }
+	set_variable = { var = BRGX_gp_bar_ops value = 0 }
+	set_variable = { var = BRGX_gp_wolf_ops value = 0 }
+	set_variable = { var = BRGX_gp_active_duration value = 0 }
+}
+
+BRGX_gp_check_stages = {
+	if = {
+		limit = {
+			has_country_flag = BRGX_gp_active_elefant
+			check_variable = { BRGX_gp_elefant_ops > 49 }
+			NOT = { has_country_flag = BRGX_gp_elefant_stage2 }
+		}
+		set_country_flag = BRGX_gp_elefant_stage2
+		country_event = { id = BRGX_gp.101 }
+	}
+	if = {
+		limit = {
+			has_country_flag = BRGX_gp_active_elefant
+			check_variable = { BRGX_gp_elefant_ops > 79 }
+			NOT = { has_country_flag = BRGX_gp_elefant_stage3 }
+		}
+		set_country_flag = BRGX_gp_elefant_stage3
+		country_event = { id = BRGX_gp.102 }
+	}
+	if = {
+		limit = {
+			has_country_flag = BRGX_gp_active_kondor
+			check_variable = { BRGX_gp_kondor_ops > 49 }
+			NOT = { has_country_flag = BRGX_gp_kondor_stage2 }
+		}
+		set_country_flag = BRGX_gp_kondor_stage2
+		country_event = { id = BRGX_gp.201 }
+	}
+	if = {
+		limit = {
+			has_country_flag = BRGX_gp_active_kondor
+			check_variable = { BRGX_gp_kondor_ops > 79 }
+			NOT = { has_country_flag = BRGX_gp_kondor_stage3 }
+		}
+		set_country_flag = BRGX_gp_kondor_stage3
+		country_event = { id = BRGX_gp.202 }
+	}
+	if = {
+		limit = {
+			has_country_flag = BRGX_gp_active_bar
+			check_variable = { BRGX_gp_bar_ops > 49 }
+			NOT = { has_country_flag = BRGX_gp_bar_stage2 }
+		}
+		set_country_flag = BRGX_gp_bar_stage2
+		country_event = { id = BRGX_gp.301 }
+	}
+	if = {
+		limit = {
+			has_country_flag = BRGX_gp_active_bar
+			check_variable = { BRGX_gp_bar_ops > 79 }
+			NOT = { has_country_flag = BRGX_gp_bar_stage3 }
+		}
+		set_country_flag = BRGX_gp_bar_stage3
+		country_event = { id = BRGX_gp.302 }
+	}
+	if = {
+		limit = {
+			has_country_flag = BRGX_gp_active_wolf
+			check_variable = { BRGX_gp_wolf_ops > 49 }
+			NOT = { has_country_flag = BRGX_gp_wolf_stage2 }
+		}
+		set_country_flag = BRGX_gp_wolf_stage2
+		country_event = { id = BRGX_gp.401 }
+	}
+	if = {
+		limit = {
+			has_country_flag = BRGX_gp_active_wolf
+			check_variable = { BRGX_gp_wolf_ops > 79 }
+			NOT = { has_country_flag = BRGX_gp_wolf_stage3 }
+		}
+		set_country_flag = BRGX_gp_wolf_stage3
+		country_event = { id = BRGX_gp.402 }
+	}
+}
+
+BRGX_gp_final_check = {
+	if = {
+		limit = {
+			check_variable = { BRGX_gp_completed_count > 2 }
+			has_completed_focus = BRG_die_enzig_hoffnung
+			NOT = { has_country_flag = BRGX_gp_ragnarok_seen }
+		}
+		country_event = { id = BRGX_gp.900 }
+	}
+}
+
+BRGX_gp_declare_on = {
+	if = {
+		limit = { country_exists = $TAG$ }
+		if = {
+			limit = { NOT = { has_war_with = $TAG$ } }
+			declare_war_on = { target = $TAG$ type = annex }
+		}
+	}
+}
+
+BRGX_gp_declare_ragnarok = {
+	BRGX_gp_declare_on = { TAG = USA }
+	BRGX_gp_declare_on = { TAG = GER }
+	BRGX_gp_declare_on = { TAG = JAP }
+	country_event = { id = nuclearwar.1 days = 1 }
+}
+
+BRGX_gp_monthly_tick = {
+	if = {
+		limit = { tag = BRG }
+		BRGX_gp_init = yes
+	}
+	if = {
+		limit = {
+			tag = BRG
+			NOT = { has_country_flag = BRG_collapsed }
+			has_country_flag = BRG_start_tree
+		}
+		if = {
+			limit = { BRGX_gp_any_plan_active = yes }
+			add_to_variable = { var = BRGX_gp_supplies value = 30 }
+			add_to_variable = { var = BRGX_gp_active_duration value = 1 }
+			clamp_variable = { var = BRGX_gp_active_duration min = 0 max = 10 }
+			set_variable = { var = BRGX_gp_cost value = 15 }
+			if = {
+				limit = { check_variable = { BRGX_gp_active_duration > 0 } }
+				add_to_variable = { var = BRGX_gp_cost value = 3 }
+			}
+			if = {
+				limit = { check_variable = { BRGX_gp_active_duration > 1 } }
+				add_to_variable = { var = BRGX_gp_cost value = 3 }
+			}
+			if = {
+				limit = { check_variable = { BRGX_gp_active_duration > 2 } }
+				add_to_variable = { var = BRGX_gp_cost value = 3 }
+			}
+			if = {
+				limit = { check_variable = { BRGX_gp_active_duration > 3 } }
+				add_to_variable = { var = BRGX_gp_cost value = 3 }
+			}
+			if = {
+				limit = { check_variable = { BRGX_gp_active_duration > 4 } }
+				add_to_variable = { var = BRGX_gp_cost value = 3 }
+			}
+			if = {
+				limit = { check_variable = { BRGX_gp_active_duration > 5 } }
+				add_to_variable = { var = BRGX_gp_cost value = 3 }
+			}
+			if = {
+				limit = { check_variable = { BRGX_gp_active_duration > 6 } }
+				add_to_variable = { var = BRGX_gp_cost value = 3 }
+			}
+			if = {
+				limit = { check_variable = { BRGX_gp_active_duration > 7 } }
+				add_to_variable = { var = BRGX_gp_cost value = 3 }
+			}
+			if = {
+				limit = { check_variable = { BRGX_gp_active_duration > 8 } }
+				add_to_variable = { var = BRGX_gp_cost value = 3 }
+			}
+			if = {
+				limit = { check_variable = { BRGX_gp_active_duration > 9 } }
+				add_to_variable = { var = BRGX_gp_cost value = 3 }
+			}
+			clamp_variable = { var = BRGX_gp_cost min = 15 max = 45 }
+			if = {
+				limit = { stability < 0.5 }
+				add_to_variable = { var = BRGX_gp_cost value = 10 }
+			}
+			if = {
+				limit = { war_support < 0.5 }
+				add_to_variable = { var = BRGX_gp_cost value = 10 }
+			}
+			subtract_from_variable = { var = BRGX_gp_supplies value = BRGX_gp_cost }
+		}
+		else = {
+			add_to_variable = { var = BRGX_gp_supplies value = 15 }
+		}
+		clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+		if = {
+			limit = {
+				check_variable = { BRGX_gp_supplies < 100 }
+				has_equipment = { infantry_equipment > 199 }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -200 }
+			add_to_variable = { var = BRGX_gp_supplies value = 30 }
+			clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+		}
+		if = {
+			limit = { check_variable = { BRGX_gp_warn_cd > 0 } }
+			subtract_from_variable = { var = BRGX_gp_warn_cd value = 1 }
+			clamp_variable = { var = BRGX_gp_warn_cd min = 0 max = 12 }
+		}
+		if = {
+			limit = { check_variable = { BRGX_gp_supplies < 1 } }
+			country_event = { id = BRGX_gp.2 }
+		}
+		if = {
+			limit = {
+				check_variable = { BRGX_gp_supplies < 21 }
+				check_variable = { BRGX_gp_warn_cd < 1 }
+			}
+			country_event = { id = BRGX_gp.1 }
+		}
+		BRGX_gp_check_stages = yes
+		BRGX_gp_final_check = yes
+	}
+}
