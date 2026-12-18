@@ -266,36 +266,51 @@ BRGX_ep_calc_council_axis = {
 		set_variable = { var = BRGX_axis_council_met value = 2 }
 	}
 
-	clr_country_flag = BRGX_axis_council_secured
-	clr_country_flag = BRGX_axis_council_strained
-	clr_country_flag = BRGX_axis_council_failed
-
+	# 委员会（brg_ordnung）是委员会轴的权威：它每月写 BRGX_axis_council（1/2/3）。
+	# 检测到权威结论时只读不写，避免两边各维护一套档位旗标互相覆盖；
+	# 只有在委员会层未安装、变量缺失时才计算兜底。
 	if = {
 		limit = {
-			check_variable = { var = BRGX_axis_council_met value = 3 }
-			has_country_flag = BRGX_oc_crisis_resolved
+			has_variable = BRGX_axis_council
+			check_variable = { var = BRGX_axis_council value > 0 }
 		}
-		set_country_flag = BRGX_axis_council_secured
-		set_variable = { var = BRGX_axis_council_value value = 2 }
-	}
-	else_if = {
-		limit = {
-			OR = {
-				check_variable = { var = BRGX_axis_council_met value > 1 }
-				has_country_flag = BRGX_oc_permanent_emergency
-			}
-		}
-		set_country_flag = BRGX_axis_council_strained
-		set_variable = { var = BRGX_axis_council_value value = 1 }
-	}
-	else_if = {
-		limit = { NOT = { has_country_flag = BRGX_oc_crisis_resolved } }
-		set_country_flag = BRGX_axis_council_failed
-		set_variable = { var = BRGX_axis_council_value value = 0 }
+		# 权威值 3/2/1 换算成本层沿用的 2/1/0 口径
+		set_variable = { var = BRGX_axis_council_value value = BRGX_axis_council }
+		subtract_from_variable = { var = BRGX_axis_council_value value = 1 }
 	}
 	else = {
-		set_country_flag = BRGX_axis_council_strained
-		set_variable = { var = BRGX_axis_council_value value = 1 }
+		clr_country_flag = BRGX_axis_council_secured
+		clr_country_flag = BRGX_axis_council_strained
+		clr_country_flag = BRGX_axis_council_failed
+
+		if = {
+			limit = {
+				check_variable = { var = BRGX_axis_council_met value = 3 }
+				has_country_flag = BRGX_oc_crisis_resolved
+			}
+			set_country_flag = BRGX_axis_council_secured
+			set_variable = { var = BRGX_axis_council_value value = 2 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { var = BRGX_axis_council_met value > 1 }
+					has_country_flag = BRGX_oc_permanent_emergency
+					has_country_flag = BRG_ord_permanent_emergency
+				}
+			}
+			set_country_flag = BRGX_axis_council_strained
+			set_variable = { var = BRGX_axis_council_value value = 1 }
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = BRGX_oc_crisis_resolved } }
+			set_country_flag = BRGX_axis_council_failed
+			set_variable = { var = BRGX_axis_council_value value = 0 }
+		}
+		else = {
+			set_country_flag = BRGX_axis_council_strained
+			set_variable = { var = BRGX_axis_council_value value = 1 }
+		}
 	}
 }
 

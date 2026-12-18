@@ -35,6 +35,7 @@ BRG_ord_init = {
 	clr_country_flag = BRG_ord_emergency
 	clr_country_flag = BRG_ord_emergency_once
 	clr_country_flag = BRG_ord_permanent_emergency
+	clr_country_flag = BRGX_oc_permanent_emergency
 	clr_country_flag = BRG_ord_legion_risen
 	clr_country_flag = BRG_ord_clock_started_this_month
 	clr_country_flag = BRG_ord_old_system_complete

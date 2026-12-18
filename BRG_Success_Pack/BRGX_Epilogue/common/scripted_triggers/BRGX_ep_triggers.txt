@@ -44,7 +44,9 @@ BRGX_ep_any_branch_available = {
 BRGX_ep_council_resolved_or_emergency = {
 	OR = {
 		has_country_flag = BRGX_oc_crisis_resolved
+		# 两个前缀都读：BRGX_oc_ 是本层历史命名，BRG_ord_ 是秩序委员会的原生命名
 		has_country_flag = BRGX_oc_permanent_emergency
+		has_country_flag = BRG_ord_permanent_emergency
 	}
 }
 

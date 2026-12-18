@@ -200,6 +200,63 @@ for t in FORBID:
     check("7 违禁扫描", "%s = 0" % t, not h,
           "; ".join("%s:%d" % (x[0], x[1]) for x in h[:6]) if h else "0 命中")
 
+# ---------------------------------------------------------------- 8 三处修复
+ord_ev = TEXTS["brg_ordnung/events/brg_ordnung_events.txt"]
+ord_eff = TEXTS["brg_ordnung/common/scripted_effects/brg_ordnung_effects.txt"]
+ep_trig = TEXTS["BRGX_Epilogue/common/scripted_triggers/BRGX_ep_triggers.txt"]
+ep_eff = TEXTS["BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt"]
+ep_dec = TEXTS["BRGX_Epilogue/common/decisions/BRGX_ep_decisions.txt"]
+
+check("8 修复1 永久紧急", "委员会 .510 同时写 BRG_ord_ / BRGX_oc_ 两个 flag",
+      "set_country_flag = BRG_ord_permanent_emergency" in ord_ev
+      and "set_country_flag = BRGX_oc_permanent_emergency" in ord_ev, "")
+check("8 修复1 永久紧急", "委员会 init 同时清两个 flag",
+      "clr_country_flag = BRG_ord_permanent_emergency" in ord_eff
+      and "clr_country_flag = BRGX_oc_permanent_emergency" in ord_eff, "")
+check("8 修复1 永久紧急", "结局层 trigger 读两个 flag",
+      "has_country_flag = BRGX_oc_permanent_emergency" in ep_trig
+      and "has_country_flag = BRG_ord_permanent_emergency" in ep_trig, "")
+check("8 修复1 永久紧急", "结局层 effects 读两个 flag",
+      "has_country_flag = BRGX_oc_permanent_emergency" in ep_eff
+      and "has_country_flag = BRG_ord_permanent_emergency" in ep_eff, "")
+
+check("8 修复2 会议死锁", "900 写永久 BRGX_gp_conference_ready",
+      "set_country_flag = BRGX_gp_conference_ready" in e900, "")
+check("8 修复2 会议死锁", "conference_open 仍是 180 天临时窗口",
+      bool(re.search(r"BRGX_gp_conference_open\s+days\s*=\s*180", e900)), "")
+cc2 = cc
+check("8 修复2 会议死锁", "会议决议 visible 用 ready OR open",
+      "BRGX_gp_conference_ready" in cc2 and "BRGX_gp_conference_open" in cc2
+      and "OR = {" in cc2.split("BRGX_convene_conclave")[1][:400], "")
+
+check("8 修复3 委员会权威", "结局层有权威判定分支",
+      "has_variable = BRGX_axis_council" in ep_eff
+      and "check_variable = { var = BRGX_axis_council value > 0 }" in ep_eff, "")
+def brace_block(text, start_idx):
+    """从 start_idx 处的 '{' 开始返回完整块（含首尾花括号）。"""
+    depth = 0
+    for j in range(start_idx, len(text)):
+        if text[j] == "{":
+            depth += 1
+        elif text[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start_idx:j + 1]
+    return text[start_idx:]
+
+
+auth_pos = ep_eff.find("has_variable = BRGX_axis_council")
+if_pos = ep_eff.rfind("if = {", 0, auth_pos)
+auth_block = brace_block(ep_eff, ep_eff.index("{", if_pos))
+check("8 修复3 委员会权威", "权威分支内不写 BRGX_axis_council_* 档位旗标",
+      "BRGX_axis_council_secured" not in auth_block
+      and "BRGX_axis_council_strained" not in auth_block
+      and "BRGX_axis_council_failed" not in auth_block, "权威分支长度 %d 字符" % len(auth_block))
+check("8 修复3 委员会权威", "兜底分支内仍保留档位旗标写入",
+      "set_country_flag = BRGX_axis_council_secured" in ep_eff, "")
+check("8 修复3 委员会权威", "委员会侧仍是唯一写 BRGX_axis_council 变量的地方",
+      not re.search(r"(?m)^\s*set_variable\s*=\s*\{\s*BRGX_axis_council\s*=", ep_eff), "")
+
 # ---------------------------------------------------------------- 输出
 print("| 组 | 检查项 | 结果 | 证据 |")
 print("| --- | --- | --- | --- |")

@@ -2,7 +2,11 @@ BRGX_epilogue = {
 	# 召开黑日会议：150 PP，30 天，完成后触发 BRGX_ep.1
 	BRGX_convene_conclave = {
 		visible = {
-			has_country_flag = BRGX_gp_conference_open
+			# conference_ready 是永久资格；conference_open 只是 180 天的提前窗口
+			OR = {
+				has_country_flag = BRGX_gp_conference_ready
+				has_country_flag = BRGX_gp_conference_open
+			}
 			has_country_flag = BRGX_success_ready
 			NOT = { has_country_flag = BRGX_ep_ending_locked }
 		}

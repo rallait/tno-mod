@@ -401,6 +401,8 @@ country_event = {
 		add_ideas = BRG_ord_idea_permanent_emergency
 		set_country_flag = BRG_ord_emergency
 		set_country_flag = BRG_ord_permanent_emergency
+		# 结局层（BRGX_Epilogue）按 BRGX_oc_ 前缀读取，这里同步一份，两边都认
+		set_country_flag = BRGX_oc_permanent_emergency
 		clr_country_flag = BRG_ord_crisis_clock_active
 		set_country_flag = BRGX_oc_ending_c_double_cost
 		set_variable = { BRG_ord_crisis_clock = 0 }

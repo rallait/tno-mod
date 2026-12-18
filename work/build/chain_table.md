@@ -24,7 +24,7 @@
 | 2 全球计划 | 900 不含 annex | PASS |  |
 | 2 全球计划 | 900 不含 create_wargoal | PASS |  |
 | 3 秩序委员会 | BRGX_oc_crisis_resolved 存在（被设置） | PASS | brg_ordnung/events/brg_ordnung_events.txt:374 |
-| 3 秩序委员会 | BRGX_oc_permanent_emergency 存在（被设置） | **FAIL** | 无任何 set；读取点 2 处 |
+| 3 秩序委员会 | BRGX_oc_permanent_emergency 存在（被设置） | PASS | brg_ordnung/events/brg_ordnung_events.txt:405 |
 | 3 秩序委员会 | 变量 BRG_ord_ordnung 存在 | PASS | brg_ordnung/common/scripted_effects/brg_ordnung_effects.txt:13 |
 | 3 秩序委员会 | 变量 BRG_ord_treue 存在 | PASS | brg_ordnung/common/scripted_effects/brg_ordnung_effects.txt:14 |
 | 3 秩序委员会 | 变量 BRG_ord_arbeit 存在 | PASS | brg_ordnung/common/scripted_effects/brg_ordnung_effects.txt:15 |
@@ -64,12 +64,22 @@
 | 7 违禁扫描 | end_game = 0 | PASS | 0 命中 |
 | 7 违禁扫描 | declare_war_on = 0 | PASS | 0 命中 |
 | 7 违禁扫描 | nuclearwar = 0 | PASS | 0 命中 |
-| 7 违禁扫描 | ragnarok = 0 | **FAIL** | BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:446; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:447; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:448; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:450; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:451; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:454 |
+| 7 违禁扫描 | ragnarok = 0 | **FAIL** | BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:461; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:462; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:463; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:465; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:466; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:469 |
 | 7 违禁扫描 | type = annex = 0 | **FAIL** | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48 |
 | 7 违禁扫描 | annex_everything = 0 | **FAIL** | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48 |
+| 8 修复1 永久紧急 | 委员会 .510 同时写 BRG_ord_ / BRGX_oc_ 两个 flag | PASS |  |
+| 8 修复1 永久紧急 | 委员会 init 同时清两个 flag | PASS |  |
+| 8 修复1 永久紧急 | 结局层 trigger 读两个 flag | PASS |  |
+| 8 修复1 永久紧急 | 结局层 effects 读两个 flag | PASS |  |
+| 8 修复2 会议死锁 | 900 写永久 BRGX_gp_conference_ready | PASS |  |
+| 8 修复2 会议死锁 | conference_open 仍是 180 天临时窗口 | PASS |  |
+| 8 修复2 会议死锁 | 会议决议 visible 用 ready OR open | PASS |  |
+| 8 修复3 委员会权威 | 结局层有权威判定分支 | PASS |  |
+| 8 修复3 委员会权威 | 权威分支内不写 BRGX_axis_council_* 档位旗标 | PASS | 权威分支长度 294 字符 |
+| 8 修复3 委员会权威 | 兜底分支内仍保留档位旗标写入 | PASS |  |
+| 8 修复3 委员会权威 | 委员会侧仍是唯一写 BRGX_axis_council 变量的地方 | PASS |  |
 
-TOTAL 67 FAIL 4
-FAIL: 3 秩序委员会 | BRGX_oc_permanent_emergency 存在（被设置） | 无任何 set；读取点 2 处
-FAIL: 7 违禁扫描 | ragnarok = 0 | BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:446; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:447; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:448; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:450; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:451; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:454
+TOTAL 78 FAIL 3
+FAIL: 7 违禁扫描 | ragnarok = 0 | BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:461; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:462; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:463; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:465; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:466; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:469
 FAIL: 7 违禁扫描 | type = annex = 0 | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48
 FAIL: 7 违禁扫描 | annex_everything = 0 | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48

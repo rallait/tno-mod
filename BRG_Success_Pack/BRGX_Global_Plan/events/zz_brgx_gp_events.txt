@@ -355,6 +355,9 @@ country_event = {
 			limit = { NOT = { has_country_flag = BRGX_gp_converged_seen } }
 			set_country_flag = BRGX_gp_converged_seen
 			set_country_flag = BRGX_plan_converged
+			# 永久标记：会议资格一旦获得就不再收回，避免 180 天后会议按钮永久消失
+			set_country_flag = BRGX_gp_conference_ready
+			# 180 天只作为“提前开会”窗口，过期不影响资格考试
 			set_country_flag = { flag = BRGX_gp_conference_open days = 180 }
 			add_political_power = 50
 			add_stability = 0.05
