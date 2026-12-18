@@ -19,17 +19,9 @@
  BRGX_cheat_unlock_success_desc:0 "Resolves the order crisis, sets Order, Loyalty and Labour to 60, writes the Convergence I-III flags and tries to complete those focuses. Marks the success ending as ready and opens the conference. Focus completion requires the extended layer; without it only the flags are written."
  BRGX_cheat_tt_unlock_success:0 "Resolve the order crisis, set the three order variables to 60, complete Convergence I-III (extended layer only), mark the success ending ready."
 
- BRGX_cheat_epilogue_a:0 "Ending A - Coronation of the Black Sun"
- BRGX_cheat_epilogue_a_desc:0 "Fires ending event BRGX_ep.10 directly. Only shown when the epilogue layer is installed and has set BRGX_epilogue_loaded."
- BRGX_cheat_tt_epilogue_a:0 "Fire ending A (BRGX_ep.10)."
-
- BRGX_cheat_epilogue_b:0 "Ending B - The Order Endures"
- BRGX_cheat_epilogue_b_desc:0 "Fires ending event BRGX_ep.11 directly. Only shown when the epilogue layer is installed and has set BRGX_epilogue_loaded."
- BRGX_cheat_tt_epilogue_b:0 "Fire ending B (BRGX_ep.11)."
-
- BRGX_cheat_epilogue_c:0 "Ending C - The Long Silence"
- BRGX_cheat_epilogue_c_desc:0 "Fires ending event BRGX_ep.12 directly. Only shown when the epilogue layer is installed and has set BRGX_epilogue_loaded."
- BRGX_cheat_tt_epilogue_c:0 "Fire ending C (BRGX_ep.12)."
+ BRGX_cheat_epilogue:0 "Direct Ending"
+ BRGX_cheat_epilogue_desc:0 "Opens the ending debug event BRGX_ep.90, where ending A, B or C can be chosen on the spot, or cancelled; repeatable. Only shown when the epilogue layer is installed and has set BRGX_epilogue_loaded."
+ BRGX_cheat_tt_epilogue:0 "Fire BRGX_ep.90 with A / B / C / Cancel."
 
  BRGX_cheat_supply:0 "Supply Package"
  BRGX_cheat_supply_desc:0 "500 political power, 10000 infantry equipment, 1000 support equipment, 300 Global Plan supply and 3% stability. Repeatable."

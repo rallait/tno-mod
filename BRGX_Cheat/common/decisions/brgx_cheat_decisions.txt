@@ -39,37 +39,15 @@ BRGX_cheat = {
 		ai_will_do = { factor = 0 }
 	}
 
-	### 5. 结局 A / B / C：只在结局层安装后显示
-	BRGX_cheat_epilogue_a = {
+	### 5. 直接结局：BRGX_ep.90 自带 A/B/C/取消；只在结局层安装后显示
+	BRGX_cheat_epilogue = {
 		icon = red_skull
 		cost = 0
 		visible = {
 			original_tag = BRG
 			has_country_flag = BRGX_epilogue_loaded
 		}
-		complete_effect = { BRGX_cheat_epilogue_a_effect = yes }
-		ai_will_do = { factor = 0 }
-	}
-
-	BRGX_cheat_epilogue_b = {
-		icon = political_discourse
-		cost = 0
-		visible = {
-			original_tag = BRG
-			has_country_flag = BRGX_epilogue_loaded
-		}
-		complete_effect = { BRGX_cheat_epilogue_b_effect = yes }
-		ai_will_do = { factor = 0 }
-	}
-
-	BRGX_cheat_epilogue_c = {
-		icon = timer
-		cost = 0
-		visible = {
-			original_tag = BRG
-			has_country_flag = BRGX_epilogue_loaded
-		}
-		complete_effect = { BRGX_cheat_epilogue_c_effect = yes }
+		complete_effect = { BRGX_cheat_epilogue_effect = yes }
 		ai_will_do = { factor = 0 }
 	}
 

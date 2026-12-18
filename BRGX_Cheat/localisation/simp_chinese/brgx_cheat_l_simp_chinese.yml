@@ -19,17 +19,9 @@
  BRGX_cheat_unlock_success_desc:0 "解决秩序危机，把秩序、忠诚、劳动三项变量设为 60，写入汇流 I–III 标记并尝试直接完成这三个国策，同时标记成功结局就绪并开启会议。完成国策需要安装扩展层；未安装时只写入标记。"
  BRGX_cheat_tt_unlock_success:0 "解决秩序危机，三项秩序变量设为 60，完成汇流 I–III（需扩展层），标记成功结局就绪。"
 
- BRGX_cheat_epilogue_a:0 "结局 A · 黑日加冕"
- BRGX_cheat_epilogue_a_desc:0 "直接触发结局事件 BRGX_ep.10。仅在结局层已安装并写入 BRGX_epilogue_loaded 时显示。"
- BRGX_cheat_tt_epilogue_a:0 "触发结局 A（BRGX_ep.10）。"
-
- BRGX_cheat_epilogue_b:0 "结局 B · 秩序长存"
- BRGX_cheat_epilogue_b_desc:0 "直接触发结局事件 BRGX_ep.11。仅在结局层已安装并写入 BRGX_epilogue_loaded 时显示。"
- BRGX_cheat_tt_epilogue_b:0 "触发结局 B（BRGX_ep.11）。"
-
- BRGX_cheat_epilogue_c:0 "结局 C · 漫长沉默"
- BRGX_cheat_epilogue_c_desc:0 "直接触发结局事件 BRGX_ep.12。仅在结局层已安装并写入 BRGX_epilogue_loaded 时显示。"
- BRGX_cheat_tt_epilogue_c:0 "触发结局 C（BRGX_ep.12）。"
+ BRGX_cheat_epilogue:0 "直接结局"
+ BRGX_cheat_epilogue_desc:0 "打开结局调试事件 BRGX_ep.90，可在事件中当场选择结局 A / B / C，或点「取消」退出；可重复测试。仅在结局层已安装并写入 BRGX_epilogue_loaded 时显示。"
+ BRGX_cheat_tt_epilogue:0 "触发 BRGX_ep.90，自带 A / B / C / 取消。"
 
  BRGX_cheat_supply:0 "补给包"
  BRGX_cheat_supply_desc:0 "500 政治点数、10000 步兵装备、1000 支援装备、300 全球计划补给与 3% 稳定度。可重复点击。"

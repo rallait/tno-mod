@@ -91,28 +91,12 @@ BRGX_cheat_unlock_success_effect = {
 	set_country_flag = BRGX_gp_conference_open
 }
 
-### 5. 结局 A / B / C
-BRGX_cheat_epilogue_a_effect = {
-	custom_effect_tooltip = BRGX_cheat_tt_epilogue_a
+### 5. 直接结局：BRGX_ep.90 自带 A/B/C/取消，可重复测试
+BRGX_cheat_epilogue_effect = {
+	custom_effect_tooltip = BRGX_cheat_tt_epilogue
 	if = {
 		limit = { has_country_flag = BRGX_epilogue_loaded }
-		country_event = { id = BRGX_ep.10 }
-	}
-}
-
-BRGX_cheat_epilogue_b_effect = {
-	custom_effect_tooltip = BRGX_cheat_tt_epilogue_b
-	if = {
-		limit = { has_country_flag = BRGX_epilogue_loaded }
-		country_event = { id = BRGX_ep.11 }
-	}
-}
-
-BRGX_cheat_epilogue_c_effect = {
-	custom_effect_tooltip = BRGX_cheat_tt_epilogue_c
-	if = {
-		limit = { has_country_flag = BRGX_epilogue_loaded }
-		country_event = { id = BRGX_ep.12 }
+		country_event = { id = BRGX_ep.90 }
 	}
 }
 
