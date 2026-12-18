@@ -26,6 +26,8 @@ BRGX_gp_kondor = {
 			clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
 			set_variable = { var = BRGX_gp_active_duration value = 0 }
 			set_variable = { var = BRGX_gp_kondor_ops value = 0 }
+			set_variable = { var = BRGX_gp_kondor_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_kondor
 			clr_country_flag = BRGX_gp_kondor_stage2
 			clr_country_flag = BRGX_gp_kondor_stage3
 			clr_country_flag = BRGX_gp_kondor_p1a_done
@@ -62,6 +64,8 @@ BRGX_gp_kondor = {
 			set_country_flag = BRGX_gp_kondor_p1a_done
 			BRGX_gp_add_war_support = { TAG = CNT VALUE = 0.03 }
 			BRGX_gp_add_stability = { TAG = TBA VALUE = 0.03 }
+			set_variable = { var = BRGX_gp_kondor_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_kondor
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -92,6 +96,8 @@ BRGX_gp_kondor = {
 			BRGX_gp_add_stability = { TAG = BSQ VALUE = -0.03 }
 			BRGX_gp_add_stability = { TAG = SPA VALUE = -0.02 }
 			BRGX_gp_add_war_support = { TAG = CNT VALUE = 0.02 }
+			set_variable = { var = BRGX_gp_kondor_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_kondor
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -124,6 +130,8 @@ BRGX_gp_kondor = {
 			BRGX_gp_add_stability = { TAG = IBR VALUE = -0.05 }
 			BRGX_gp_add_war_support = { TAG = CNT VALUE = 0.05 }
 			BRGX_gp_add_war_support = { TAG = TBA VALUE = 0.05 }
+			set_variable = { var = BRGX_gp_kondor_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_kondor
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -167,6 +175,9 @@ BRGX_gp_kondor = {
 			clr_country_flag = BRGX_gp_kondor_p1b_done
 			clr_country_flag = BRGX_gp_kondor_p2_done
 			clr_country_flag = BRGX_gp_kondor_final_done
+			set_country_flag = BRGX_plan_kondor_done
+			set_variable = { var = BRGX_gp_kondor_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_kondor
 			BRGX_gp_final_check = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -186,6 +197,8 @@ BRGX_gp_kondor = {
 				clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
 				clr_country_flag = BRGX_gp_active_kondor
 				set_variable = { var = BRGX_gp_kondor_ops value = 0 }
+			set_variable = { var = BRGX_gp_kondor_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_kondor
 				set_variable = { var = BRGX_gp_active_duration value = 0 }
 				set_country_flag = { flag = BRGX_gp_cd_global days = 180 }
 				clr_country_flag = BRGX_gp_kondor_stage2

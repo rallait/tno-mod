@@ -26,6 +26,8 @@ BRGX_gp_bar = {
 			clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
 			set_variable = { var = BRGX_gp_active_duration value = 0 }
 			set_variable = { var = BRGX_gp_bar_ops value = 0 }
+			set_variable = { var = BRGX_gp_baer_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_baer
 			clr_country_flag = BRGX_gp_bar_stage2
 			clr_country_flag = BRGX_gp_bar_stage3
 			clr_country_flag = BRGX_gp_bar_p1a_done
@@ -62,6 +64,8 @@ BRGX_gp_bar = {
 			set_country_flag = BRGX_gp_bar_p1a_done
 			BRGX_gp_add_war_support = { TAG = VYT VALUE = 0.03 }
 			BRGX_gp_add_stability = { TAG = VYT VALUE = 0.02 }
+			set_variable = { var = BRGX_gp_baer_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_baer
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -91,6 +95,8 @@ BRGX_gp_bar = {
 			set_country_flag = BRGX_gp_bar_p1b_done
 			BRGX_gp_add_stability = { TAG = KOM VALUE = -0.05 }
 			BRGX_gp_add_stability = { TAG = PRM VALUE = -0.03 }
+			set_variable = { var = BRGX_gp_baer_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_baer
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -123,6 +129,8 @@ BRGX_gp_bar = {
 			BRGX_gp_add_war_support = { TAG = VYT VALUE = 0.08 }
 			BRGX_gp_add_stability = { TAG = KOM VALUE = -0.05 }
 			BRGX_gp_add_stability = { TAG = SAM VALUE = -0.02 }
+			set_variable = { var = BRGX_gp_baer_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_baer
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -166,6 +174,9 @@ BRGX_gp_bar = {
 			clr_country_flag = BRGX_gp_bar_p1b_done
 			clr_country_flag = BRGX_gp_bar_p2_done
 			clr_country_flag = BRGX_gp_bar_final_done
+			set_country_flag = BRGX_plan_baer_done
+			set_variable = { var = BRGX_gp_baer_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_baer
 			BRGX_gp_final_check = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -185,6 +196,8 @@ BRGX_gp_bar = {
 				clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
 				clr_country_flag = BRGX_gp_active_bar
 				set_variable = { var = BRGX_gp_bar_ops value = 0 }
+			set_variable = { var = BRGX_gp_baer_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_baer
 				set_variable = { var = BRGX_gp_active_duration value = 0 }
 				set_country_flag = { flag = BRGX_gp_cd_global days = 180 }
 				clr_country_flag = BRGX_gp_bar_stage2

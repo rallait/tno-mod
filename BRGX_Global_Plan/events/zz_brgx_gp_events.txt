@@ -327,27 +327,62 @@ country_event = {
 	}
 }
 
-# endgame
+# regional plan stalled for 365 days
+country_event = {
+	id = BRGX_gp.895
+	title = BRGX_gp.895.t
+	desc = BRGX_gp.895.d
+	is_triggered_only = yes
+	option = {
+		name = BRGX_gp.895.a
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = BRGX_gp.895.b
+		ai_chance = { factor = 1 }
+		BRGX_gp_clear_stall = yes
+	}
+}
+
+# convergence - the regional plans meet
 country_event = {
 	id = BRGX_gp.900
 	title = BRGX_gp.900.t
 	desc = BRGX_gp.900.d
 	is_triggered_only = yes
 	immediate = {
-		set_country_flag = BRGX_gp_ragnarok_seen
+		if = {
+			limit = { NOT = { has_country_flag = BRGX_gp_converged_seen } }
+			set_country_flag = BRGX_gp_converged_seen
+			set_country_flag = BRGX_plan_converged
+			set_country_flag = { flag = BRGX_gp_conference_open days = 180 }
+			add_political_power = 50
+			add_stability = 0.05
+		}
+		if = {
+			limit = {
+				BRGX_gp_all_regions_done = yes
+				NOT = { has_country_flag = BRGX_gp_ending_a_asked }
+			}
+			set_country_flag = BRGX_gp_ending_a_asked
+		}
 	}
 	option = {
 		name = BRGX_gp.900.a
+		trigger = {
+			BRGX_gp_all_regions_done = yes
+			NOT = { has_country_flag = BRGX_plan_ending_a }
+		}
 		ai_chance = { factor = 1 }
-		BRGX_gp_declare_ragnarok = yes
-		add_stability = -0.20
-		add_war_support = 0.20
+		set_country_flag = BRGX_plan_ending_a
+		add_stability = 0.10
+		add_war_support = 0.05
+		add_political_power = 100
 	}
 	option = {
 		name = BRGX_gp.900.b
+		trigger = { NOT = { has_country_flag = BRGX_plan_ending_a } }
 		ai_chance = { factor = 1 }
-		add_stability = 0.10
-		add_political_power = -50
-		set_country_flag = { flag = BRGX_gp_cd_global days = 180 }
+		add_political_power = 10
 	}
 }

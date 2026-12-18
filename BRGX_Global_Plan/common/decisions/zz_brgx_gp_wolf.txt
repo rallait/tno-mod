@@ -26,6 +26,8 @@ BRGX_gp_wolf = {
 			clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
 			set_variable = { var = BRGX_gp_active_duration value = 0 }
 			set_variable = { var = BRGX_gp_wolf_ops value = 0 }
+			set_variable = { var = BRGX_gp_wolf_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_wolf
 			clr_country_flag = BRGX_gp_wolf_stage2
 			clr_country_flag = BRGX_gp_wolf_stage3
 			clr_country_flag = BRGX_gp_wolf_p1a_done
@@ -63,6 +65,8 @@ BRGX_gp_wolf = {
 			BRGX_gp_add_war_support = { TAG = TUR VALUE = 0.03 }
 			BRGX_gp_add_stability = { TAG = SNS VALUE = -0.03 }
 			BRGX_gp_add_stability = { TAG = ITA VALUE = -0.02 }
+			set_variable = { var = BRGX_gp_wolf_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_wolf
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -93,6 +97,8 @@ BRGX_gp_wolf = {
 			BRGX_gp_add_stability = { TAG = EGY VALUE = -0.05 }
 			add_political_power = 25
 			BRGX_gp_add_war_support = { TAG = ITA VALUE = 0.02 }
+			set_variable = { var = BRGX_gp_wolf_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_wolf
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -125,6 +131,8 @@ BRGX_gp_wolf = {
 			BRGX_gp_add_stability = { TAG = ITA VALUE = -0.05 }
 			BRGX_gp_add_war_support = { TAG = TUR VALUE = 0.05 }
 			BRGX_gp_add_stability = { TAG = COR VALUE = -0.03 }
+			set_variable = { var = BRGX_gp_wolf_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_wolf
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -168,6 +176,9 @@ BRGX_gp_wolf = {
 			clr_country_flag = BRGX_gp_wolf_p1b_done
 			clr_country_flag = BRGX_gp_wolf_p2_done
 			clr_country_flag = BRGX_gp_wolf_final_done
+			set_country_flag = BRGX_plan_wolf_done
+			set_variable = { var = BRGX_gp_wolf_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_wolf
 			BRGX_gp_final_check = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -187,6 +198,8 @@ BRGX_gp_wolf = {
 				clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
 				clr_country_flag = BRGX_gp_active_wolf
 				set_variable = { var = BRGX_gp_wolf_ops value = 0 }
+			set_variable = { var = BRGX_gp_wolf_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_wolf
 				set_variable = { var = BRGX_gp_active_duration value = 0 }
 				set_country_flag = { flag = BRGX_gp_cd_global days = 180 }
 				clr_country_flag = BRGX_gp_wolf_stage2

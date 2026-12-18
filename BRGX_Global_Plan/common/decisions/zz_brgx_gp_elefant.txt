@@ -26,6 +26,8 @@ BRGX_gp_elefant = {
 			clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
 			set_variable = { var = BRGX_gp_active_duration value = 0 }
 			set_variable = { var = BRGX_gp_elefant_ops value = 0 }
+			set_variable = { var = BRGX_gp_elefant_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_elefant
 			clr_country_flag = BRGX_gp_elefant_stage2
 			clr_country_flag = BRGX_gp_elefant_stage3
 			clr_country_flag = BRGX_gp_elefant_p1a_done
@@ -61,6 +63,8 @@ BRGX_gp_elefant = {
 			clamp_variable = { var = BRGX_gp_elefant_ops min = 0 max = 100 }
 			set_country_flag = BRGX_gp_elefant_p1a_done
 			BRGX_gp_add_war_support = { TAG = SAF VALUE = 0.02 }
+			set_variable = { var = BRGX_gp_elefant_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_elefant
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -89,6 +93,8 @@ BRGX_gp_elefant = {
 			clamp_variable = { var = BRGX_gp_elefant_ops min = 0 max = 100 }
 			set_country_flag = BRGX_gp_elefant_p1b_done
 			BRGX_gp_add_war_support = { TAG = GRO VALUE = 0.02 }
+			set_variable = { var = BRGX_gp_elefant_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_elefant
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -120,6 +126,8 @@ BRGX_gp_elefant = {
 			set_country_flag = BRGX_gp_elefant_p2_done
 			BRGX_gp_add_war_support = { TAG = SAF VALUE = 0.03 }
 			BRGX_gp_us_optics_down = { VALUE = 2 }
+			set_variable = { var = BRGX_gp_elefant_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_elefant
 			BRGX_gp_check_stages = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -163,6 +171,9 @@ BRGX_gp_elefant = {
 			clr_country_flag = BRGX_gp_elefant_p1b_done
 			clr_country_flag = BRGX_gp_elefant_p2_done
 			clr_country_flag = BRGX_gp_elefant_final_done
+			set_country_flag = BRGX_plan_elefant_done
+			set_variable = { var = BRGX_gp_elefant_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_elefant
 			BRGX_gp_final_check = yes
 		}
 		ai_will_do = { factor = 0 }
@@ -182,6 +193,8 @@ BRGX_gp_elefant = {
 				clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
 				clr_country_flag = BRGX_gp_active_elefant
 				set_variable = { var = BRGX_gp_elefant_ops value = 0 }
+			set_variable = { var = BRGX_gp_elefant_idle value = 0 }
+			clr_country_flag = BRGX_gp_stall_elefant
 				set_variable = { var = BRGX_gp_active_duration value = 0 }
 				set_country_flag = { flag = BRGX_gp_cd_global days = 180 }
 				clr_country_flag = BRGX_gp_elefant_stage2

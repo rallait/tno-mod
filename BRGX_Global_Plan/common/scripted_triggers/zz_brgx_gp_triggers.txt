@@ -36,6 +36,26 @@ BRGX_gp_can_start_plan = {
 	NOT = { has_country_flag = BRGX_gp_cd_global }
 }
 
+BRGX_gp_any_stall = {
+	OR = {
+		has_country_flag = BRGX_gp_stall_elefant
+		has_country_flag = BRGX_gp_stall_kondor
+		has_country_flag = BRGX_gp_stall_baer
+		has_country_flag = BRGX_gp_stall_wolf
+	}
+}
+
+BRGX_gp_all_regions_done = {
+	has_country_flag = BRGX_plan_elefant_done
+	has_country_flag = BRGX_plan_kondor_done
+	has_country_flag = BRGX_plan_baer_done
+	has_country_flag = BRGX_plan_wolf_done
+}
+
+BRGX_gp_three_regions_done = {
+	check_variable = { BRGX_gp_completed_count > 2 }
+}
+
 BRGX_gp_elefant_ready = {
 	has_global_flag = south_african_war_happening
 }

@@ -32,6 +32,10 @@ BRGX_gp_init = {
 		set_variable = { var = BRGX_gp_kondor_ops value = 0 }
 		set_variable = { var = BRGX_gp_bar_ops value = 0 }
 		set_variable = { var = BRGX_gp_wolf_ops value = 0 }
+		set_variable = { var = BRGX_gp_elefant_idle value = 0 }
+		set_variable = { var = BRGX_gp_kondor_idle value = 0 }
+		set_variable = { var = BRGX_gp_baer_idle value = 0 }
+		set_variable = { var = BRGX_gp_wolf_idle value = 0 }
 		set_country_flag = BRGX_gp_initialized
 	}
 }
@@ -118,6 +122,14 @@ BRGX_gp_reset_all_plans = {
 	set_variable = { var = BRGX_gp_kondor_ops value = 0 }
 	set_variable = { var = BRGX_gp_bar_ops value = 0 }
 	set_variable = { var = BRGX_gp_wolf_ops value = 0 }
+	set_variable = { var = BRGX_gp_elefant_idle value = 0 }
+	set_variable = { var = BRGX_gp_kondor_idle value = 0 }
+	set_variable = { var = BRGX_gp_baer_idle value = 0 }
+	set_variable = { var = BRGX_gp_wolf_idle value = 0 }
+	clr_country_flag = BRGX_gp_stall_elefant
+	clr_country_flag = BRGX_gp_stall_kondor
+	clr_country_flag = BRGX_gp_stall_baer
+	clr_country_flag = BRGX_gp_stall_wolf
 	set_variable = { var = BRGX_gp_active_duration value = 0 }
 }
 
@@ -196,32 +208,104 @@ BRGX_gp_check_stages = {
 	}
 }
 
-BRGX_gp_final_check = {
+BRGX_gp_apply_admin_ideas = {
 	if = {
 		limit = {
-			check_variable = { BRGX_gp_completed_count > 2 }
-			has_completed_focus = BRG_die_enzig_hoffnung
-			NOT = { has_country_flag = BRGX_gp_ragnarok_seen }
+			has_country_flag = BRGX_plan_elefant_done
+			NOT = { has_idea = BRGX_gp_admin_elefant }
+		}
+		add_ideas = BRGX_gp_admin_elefant
+	}
+	if = {
+		limit = {
+			has_country_flag = BRGX_plan_kondor_done
+			NOT = { has_idea = BRGX_gp_admin_kondor }
+		}
+		add_ideas = BRGX_gp_admin_kondor
+	}
+	if = {
+		limit = {
+			has_country_flag = BRGX_plan_baer_done
+			NOT = { has_idea = BRGX_gp_admin_baer }
+		}
+		add_ideas = BRGX_gp_admin_baer
+	}
+	if = {
+		limit = {
+			has_country_flag = BRGX_plan_wolf_done
+			NOT = { has_idea = BRGX_gp_admin_wolf }
+		}
+		add_ideas = BRGX_gp_admin_wolf
+	}
+}
+
+BRGX_gp_final_check = {
+	BRGX_gp_apply_admin_ideas = yes
+	if = {
+		limit = {
+			NOT = { has_country_flag = BRGX_gp_converged_seen }
+			BRGX_gp_three_regions_done = yes
+		}
+		country_event = { id = BRGX_gp.900 }
+	}
+	else_if = {
+		limit = {
+			has_country_flag = BRGX_gp_converged_seen
+			BRGX_gp_all_regions_done = yes
+			NOT = { has_country_flag = BRGX_plan_ending_a }
+			NOT = { has_country_flag = BRGX_gp_ending_a_asked }
 		}
 		country_event = { id = BRGX_gp.900 }
 	}
 }
 
-BRGX_gp_declare_on = {
+# Shared completion path used by the proxy finish decision (discounted completion).
+BRGX_gp_complete_region = {
 	if = {
-		limit = { country_exists = $TAG$ }
-		if = {
-			limit = { NOT = { has_war_with = $TAG$ } }
-			declare_war_on = { target = $TAG$ type = annex_everything }
-		}
+		limit = { NOT = { has_country_flag = $COMPLETE$ } }
+		add_to_variable = { var = BRGX_gp_completed_count value = 1 }
 	}
+	set_country_flag = $COMPLETE$
+	set_country_flag = $DONE$
+	set_variable = { var = $IDLE$ value = 0 }
+	set_country_flag = BRGX_gp_proxy_used
+	clr_country_flag = $ACTIVE$
+	clr_country_flag = $STALL$
+	set_variable = { var = BRGX_gp_active_duration value = 0 }
+	set_country_flag = { flag = BRGX_gp_cd_global days = 90 }
+	country_event = { id = $EVENT$ }
+	BRGX_gp_final_check = yes
 }
 
-BRGX_gp_declare_ragnarok = {
-	BRGX_gp_declare_on = { TAG = USA }
-	BRGX_gp_declare_on = { TAG = GER }
-	BRGX_gp_declare_on = { TAG = JAP }
-	country_event = { id = nuclearwar.1 days = 1 }
+BRGX_gp_clear_stall = {
+	clr_country_flag = BRGX_gp_stall_elefant
+	clr_country_flag = BRGX_gp_stall_kondor
+	clr_country_flag = BRGX_gp_stall_baer
+	clr_country_flag = BRGX_gp_stall_wolf
+	set_variable = { var = BRGX_gp_elefant_idle value = 0 }
+	set_variable = { var = BRGX_gp_kondor_idle value = 0 }
+	set_variable = { var = BRGX_gp_baer_idle value = 0 }
+	set_variable = { var = BRGX_gp_wolf_idle value = 0 }
+}
+
+BRGX_gp_proxy_finish_region = {
+	if = {
+		limit = { has_country_flag = BRGX_gp_stall_elefant }
+		BRGX_gp_complete_region = { COMPLETE = BRGX_gp_elefant_complete DONE = BRGX_plan_elefant_done IDLE = BRGX_gp_elefant_idle ACTIVE = BRGX_gp_active_elefant STALL = BRGX_gp_stall_elefant EVENT = BRGX_gp.103 }
+	}
+	if = {
+		limit = { has_country_flag = BRGX_gp_stall_kondor }
+		BRGX_gp_complete_region = { COMPLETE = BRGX_gp_kondor_complete DONE = BRGX_plan_kondor_done IDLE = BRGX_gp_kondor_idle ACTIVE = BRGX_gp_active_kondor STALL = BRGX_gp_stall_kondor EVENT = BRGX_gp.203 }
+	}
+	if = {
+		limit = { has_country_flag = BRGX_gp_stall_baer }
+		BRGX_gp_complete_region = { COMPLETE = BRGX_gp_bar_complete DONE = BRGX_plan_baer_done IDLE = BRGX_gp_baer_idle ACTIVE = BRGX_gp_active_bar STALL = BRGX_gp_stall_baer EVENT = BRGX_gp.303 }
+	}
+	if = {
+		limit = { has_country_flag = BRGX_gp_stall_wolf }
+		BRGX_gp_complete_region = { COMPLETE = BRGX_gp_wolf_complete DONE = BRGX_plan_wolf_done IDLE = BRGX_gp_wolf_idle ACTIVE = BRGX_gp_active_wolf STALL = BRGX_gp_stall_wolf EVENT = BRGX_gp.403 }
+	}
+	BRGX_gp_clear_stall = yes
 }
 
 BRGX_gp_monthly_tick = {
@@ -233,7 +317,7 @@ BRGX_gp_monthly_tick = {
 		limit = {
 			tag = BRG
 			NOT = { has_country_flag = BRG_collapsed }
-			has_country_flag = BRG_start_tree
+			BRGX_gp_tree_started = yes
 		}
 		if = {
 			limit = { BRGX_gp_any_plan_active = yes }
@@ -323,5 +407,63 @@ BRGX_gp_monthly_tick = {
 		}
 		BRGX_gp_check_stages = yes
 		BRGX_gp_final_check = yes
+
+		# Stagnation tracking: 30 days per monthly tick, reset by every plan action.
+		if = {
+			limit = { has_country_flag = BRGX_gp_active_elefant }
+			add_to_variable = { var = BRGX_gp_elefant_idle value = 30 }
+			clamp_variable = { var = BRGX_gp_elefant_idle min = 0 max = 400 }
+		}
+		if = {
+			limit = { has_country_flag = BRGX_gp_active_kondor }
+			add_to_variable = { var = BRGX_gp_kondor_idle value = 30 }
+			clamp_variable = { var = BRGX_gp_kondor_idle min = 0 max = 400 }
+		}
+		if = {
+			limit = { has_country_flag = BRGX_gp_active_bar }
+			add_to_variable = { var = BRGX_gp_baer_idle value = 30 }
+			clamp_variable = { var = BRGX_gp_baer_idle min = 0 max = 400 }
+		}
+		if = {
+			limit = { has_country_flag = BRGX_gp_active_wolf }
+			add_to_variable = { var = BRGX_gp_wolf_idle value = 30 }
+			clamp_variable = { var = BRGX_gp_wolf_idle min = 0 max = 400 }
+		}
+		if = {
+			limit = {
+				has_country_flag = BRGX_gp_active_elefant
+				check_variable = { BRGX_gp_elefant_idle > 364 }
+				NOT = { has_country_flag = BRGX_gp_stall_elefant }
+			}
+			set_country_flag = BRGX_gp_stall_elefant
+			country_event = { id = BRGX_gp.895 }
+		}
+		if = {
+			limit = {
+				has_country_flag = BRGX_gp_active_kondor
+				check_variable = { BRGX_gp_kondor_idle > 364 }
+				NOT = { has_country_flag = BRGX_gp_stall_kondor }
+			}
+			set_country_flag = BRGX_gp_stall_kondor
+			country_event = { id = BRGX_gp.895 }
+		}
+		if = {
+			limit = {
+				has_country_flag = BRGX_gp_active_bar
+				check_variable = { BRGX_gp_baer_idle > 364 }
+				NOT = { has_country_flag = BRGX_gp_stall_baer }
+			}
+			set_country_flag = BRGX_gp_stall_baer
+			country_event = { id = BRGX_gp.895 }
+		}
+		if = {
+			limit = {
+				has_country_flag = BRGX_gp_active_wolf
+				check_variable = { BRGX_gp_wolf_idle > 364 }
+				NOT = { has_country_flag = BRGX_gp_stall_wolf }
+			}
+			set_country_flag = BRGX_gp_stall_wolf
+			country_event = { id = BRGX_gp.895 }
+		}
 	}
 }
