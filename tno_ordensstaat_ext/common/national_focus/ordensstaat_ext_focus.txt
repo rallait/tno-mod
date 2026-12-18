@@ -1,0 +1,404 @@
+focus_tree = {
+	id = ordensstaat_ext_focus
+	country = {
+		factor = 0
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 0 y = 800 }
+
+	# 起点：大团长的意志（2 天）
+	focus = {
+		id = ordensstaat_ext_will_of_the_grandmaster
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 0
+		cost = 0.2857
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.02
+			set_country_flag = ordensstaat_ext_will_completed
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# ===== A 内政 =====
+	focus = {
+		id = ordensstaat_ext_knights_codex
+		icon = GFX_goal_generic_national_unity
+		x = -10
+		y = 1
+		cost = 1.0
+		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ordensstaat_ext_idea_rigid_administration }
+				remove_ideas = ordensstaat_ext_idea_rigid_administration
+			}
+			add_ideas = ordensstaat_ext_idea_knights_codex
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_ss_oversight
+		icon = GFX_goal_generic_intelligence_exchange
+		x = -10
+		y = 2
+		cost = 1.0
+		prerequisite = { focus = ordensstaat_ext_knights_codex }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_ss_oversight
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_succession_law
+		icon = GFX_goal_generic_political_pressure
+		x = -10
+		y = 3
+		cost = 1.5
+		prerequisite = { focus = ordensstaat_ext_ss_oversight }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_succession_secured
+			set_country_flag = ordensstaat_ext_succession_secured
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_youth_education
+		icon = GFX_goal_generic_propaganda
+		x = -10
+		y = 4
+		cost = 1.5
+		prerequisite = { focus = ordensstaat_ext_succession_law }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_youth_education
+			add_popularity = { ideology = national_socialism popularity = 0.02 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_black_sun_propaganda
+		icon = GFX_goal_generic_propaganda
+		x = -10
+		y = 5
+		cost = 1.0
+		prerequisite = { focus = ordensstaat_ext_youth_education }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_black_sun_propaganda
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_cabinet_reshuffle
+		icon = GFX_goal_generic_political_pressure
+		x = -10
+		y = 6
+		cost = 1.5
+		prerequisite = { focus = ordensstaat_ext_black_sun_propaganda }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_expanded_cabinet
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# ===== B 军事 =====
+	focus = {
+		id = ordensstaat_ext_ss_expansion
+		icon = GFX_goal_generic_army_effort
+		x = -5
+		y = 1
+		cost = 1.5
+		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
+		completion_reward = {
+			add_army_experience = 25
+			add_ideas = ordensstaat_ext_idea_ss_expansion
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_border_fortification
+		icon = GFX_goal_generic_defensive_war
+		x = -5
+		y = 2
+		cost = 2.0
+		prerequisite = { focus = ordensstaat_ext_ss_expansion }
+		mutually_exclusive = { focus = ordensstaat_ext_panzer_lehr }
+		completion_reward = {
+			34 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+				}
+			}
+			every_owned_state = {
+				limit = {
+					is_border_state = yes
+					is_core = ROOT
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_ideas = ordensstaat_ext_idea_fortification_program
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_panzer_lehr
+		icon = GFX_goal_generic_armor
+		x = -5
+		y = 2
+		cost = 2.0
+		prerequisite = { focus = ordensstaat_ext_ss_expansion }
+		mutually_exclusive = { focus = ordensstaat_ext_border_fortification }
+		completion_reward = {
+			add_tech_bonus = {
+				name = ordensstaat_ext_armor_bonus
+				bonus = 0.5
+				uses = 1
+				category = armor
+			}
+			add_ideas = ordensstaat_ext_idea_panzer_lehr
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_general_mobilization
+		icon = GFX_goal_generic_army_effort
+		x = -5
+		y = 4
+		cost = 1.5
+		prerequisite = { focus = ordensstaat_ext_border_fortification }
+		prerequisite = { focus = ordensstaat_ext_panzer_lehr }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_mobilization
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_civil_defense
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -5
+		y = 5
+		cost = 1.5
+		prerequisite = { focus = ordensstaat_ext_general_mobilization }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_civil_defense
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	# ===== C 战争经济 =====
+	focus = {
+		id = ordensstaat_ext_autarky
+		icon = GFX_goal_generic_production
+		x = 0
+		y = 1
+		cost = 1.5
+		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_autarky
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_wallonian_industry
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 2
+		cost = 2.0
+		prerequisite = { focus = ordensstaat_ext_autarky }
+		completion_reward = {
+			34 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_ideas = ordensstaat_ext_idea_wallonian_industry
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_forced_labor
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 3
+		cost = 1.5
+		prerequisite = { focus = ordensstaat_ext_wallonian_industry }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_forced_labor
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_rationing
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 4
+		cost = 1.0
+		prerequisite = { focus = ordensstaat_ext_forced_labor }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_rationing_permanent
+			add_timed_idea = {
+				idea = ordensstaat_ext_idea_rationing_unrest
+				days = 180
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# ===== D 黑色国际 =====
+	focus = {
+		id = ordensstaat_ext_ss_foreign_branches
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 5
+		y = 1
+		cost = 1.0
+		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
+		completion_reward = {
+			set_country_flag = ordensstaat_ext_black_international_unlocked
+			add_ideas = ordensstaat_ext_idea_black_international
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_low_countries
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 5
+		y = 2
+		cost = 2.0
+		prerequisite = { focus = ordensstaat_ext_ss_foreign_branches }
+		mutually_exclusive = { focus = ordensstaat_ext_french_ties }
+		available = {
+			NOT = { has_country_flag = ordensstaat_ext_low_countries_cooldown }
+		}
+		completion_reward = {
+			country_event = { id = ordensstaat_ext.1 days = 3 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_french_ties
+		icon = GFX_goal_generic_diplomatic_treaty
+		x = 5
+		y = 2
+		cost = 1.0
+		prerequisite = { focus = ordensstaat_ext_ss_foreign_branches }
+		mutually_exclusive = { focus = ordensstaat_ext_low_countries }
+		completion_reward = {
+			if = {
+				limit = { exists = FRS }
+				FRS = {
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = ordensstaat_ext_opinion_french_ties
+					}
+				}
+			}
+			add_ideas = ordensstaat_ext_idea_french_ties
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_nordic_contacts
+		icon = GFX_goal_generic_diplomatic_treaty
+		x = 5
+		y = 4
+		cost = 1.0
+		prerequisite = { focus = ordensstaat_ext_low_countries }
+		prerequisite = { focus = ordensstaat_ext_french_ties }
+		completion_reward = {
+			set_country_flag = ordensstaat_ext_nordic_contacts_unlocked
+			add_ideas = ordensstaat_ext_idea_nordic_contacts
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_black_international_conference
+		icon = GFX_goal_generic_dangerous_deal
+		x = 5
+		y = 5
+		cost = 3.0
+		prerequisite = { focus = ordensstaat_ext_nordic_contacts }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_black_international_conference
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	# ===== E 核 =====
+	focus = {
+		id = ordensstaat_ext_nuclear_team
+		icon = GFX_goal_generic_nuclear
+		x = 10
+		y = 1
+		cost = 2.0
+		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
+		completion_reward = {
+			add_tech_bonus = {
+				name = ordensstaat_ext_nuclear_bonus
+				bonus = 0.5
+				uses = 1
+				category = nuclear
+			}
+			set_country_flag = ordensstaat_ext_nuclear_team
+			add_ideas = ordensstaat_ext_idea_nuclear_team
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_deterrence
+		icon = GFX_goal_generic_secret_weapon
+		x = 10
+		y = 2
+		cost = 2.0
+		prerequisite = { focus = ordensstaat_ext_nuclear_team }
+		mutually_exclusive = { focus = ordensstaat_ext_final_plan }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_deterrence
+			set_country_flag = ordensstaat_ext_deterrence
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = ordensstaat_ext_final_plan
+		icon = GFX_goal_generic_secret_weapon
+		x = 10
+		y = 3
+		cost = 3.0
+		prerequisite = { focus = ordensstaat_ext_nuclear_team }
+		mutually_exclusive = { focus = ordensstaat_ext_deterrence }
+		available = { has_country_flag = ordensstaat_ext_nuclear_team }
+		completion_reward = {
+			add_ideas = ordensstaat_ext_idea_final_plan
+			set_country_flag = ordensstaat_ext_final_plan
+			add_war_support = 0.05
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

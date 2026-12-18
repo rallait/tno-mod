@@ -1,0 +1,21 @@
+opinion_modifiers = {
+	ordensstaat_ext_opinion_french_ties = {
+		value = 50
+		months = 120
+	}
+
+	ordensstaat_ext_opinion_german_pressure = {
+		value = -50
+		months = 60
+	}
+
+	ordensstaat_ext_opinion_deterrence_declaration = {
+		value = -25
+		months = 24
+	}
+
+	ordensstaat_ext_opinion_coup_failure = {
+		value = -100
+		months = 60
+	}
+}

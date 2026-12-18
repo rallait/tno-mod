@@ -1,0 +1,260 @@
+ideas = {
+	country = {
+		# 旧官僚体系的僵化（由扩展国策树启用决议添加，法典国策移除）
+		ordensstaat_ext_idea_rigid_administration = {
+			modifier = {
+				political_power_factor = -0.10
+				stability_factor = -0.03
+			}
+		}
+
+		# A 内政
+		ordensstaat_ext_idea_knights_codex = {
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+
+		ordensstaat_ext_idea_ss_oversight = {
+			modifier = {
+				political_power_factor = 0.10
+			}
+		}
+
+		ordensstaat_ext_idea_succession_secured = {
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.03
+			}
+		}
+
+		ordensstaat_ext_idea_youth_education = {
+			modifier = {
+				conscription_factor = 0.02
+				stability_factor = 0.01
+			}
+		}
+
+		ordensstaat_ext_idea_black_sun_propaganda = {
+			modifier = {
+				war_support_factor = 0.05
+			}
+		}
+
+		ordensstaat_ext_idea_expanded_cabinet = {
+			modifier = {
+				political_power_factor = 0.05
+				political_advisor_cost_factor = -0.15
+			}
+		}
+
+		# B 军事
+		ordensstaat_ext_idea_ss_expansion = {
+			modifier = {
+				special_forces_cap = 0.05
+				training_time_factor = -0.10
+			}
+		}
+
+		ordensstaat_ext_idea_fortification_program = {
+			modifier = {
+				construction_speed = 0.05
+				stability_factor = 0.02
+			}
+		}
+
+		ordensstaat_ext_idea_panzer_lehr = {
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
+		ordensstaat_ext_idea_mobilization = {
+			modifier = {
+				conscription_factor = 0.05
+				war_support_factor = 0.03
+			}
+		}
+
+		ordensstaat_ext_idea_civil_defense = {
+			modifier = {
+				industry_air_damage_factor = -0.25
+				stability_factor = 0.03
+			}
+		}
+
+		# C 战争经济
+		ordensstaat_ext_idea_autarky = {
+			modifier = {
+				consumer_goods_factor = -0.03
+				construction_speed = 0.03
+			}
+		}
+
+		ordensstaat_ext_idea_wallonian_industry = {
+			modifier = {
+				construction_speed = 0.05
+			}
+		}
+
+		ordensstaat_ext_idea_forced_labor = {
+			modifier = {
+				construction_speed = 0.10
+				stability_factor = -0.03
+			}
+		}
+
+		ordensstaat_ext_idea_rationing_permanent = {
+			modifier = {
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		ordensstaat_ext_idea_rationing_unrest = {
+			modifier = {
+				stability_factor = -0.02
+			}
+		}
+
+		# D 黑色国际
+		ordensstaat_ext_idea_black_international = {
+			modifier = {
+				political_power_factor = 0.03
+			}
+		}
+
+		ordensstaat_ext_idea_french_ties = {
+			modifier = {
+				opinion_gain_monthly_factor = 0.25
+			}
+		}
+
+		ordensstaat_ext_idea_nordic_contacts = {
+			modifier = {
+				opinion_gain_monthly_factor = 0.10
+				political_power_factor = 0.02
+			}
+		}
+
+		ordensstaat_ext_idea_black_international_conference = {
+			modifier = {
+				improve_relations_maintain_cost_factor = -0.25
+				justify_war_goal_time = -0.10
+				political_power_factor = 0.03
+			}
+		}
+
+		# E 核
+		ordensstaat_ext_idea_nuclear_team = {
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
+		ordensstaat_ext_idea_deterrence = {
+			modifier = {
+				enemy_justify_war_goal_time = 0.25
+				war_support_factor = 0.03
+				stability_factor = 0.03
+			}
+		}
+
+		ordensstaat_ext_idea_final_plan = {
+			modifier = {
+				war_support_factor = 0.10
+				stability_factor = 0.05
+				enemy_justify_war_goal_time = 0.50
+			}
+		}
+
+		# 事件与决议精神
+		ordensstaat_ext_idea_black_sun = {
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = -0.03
+			}
+		}
+
+		ordensstaat_ext_idea_grandmaster_triumph = {
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+
+		ordensstaat_ext_idea_aftermath = {
+			modifier = {
+				political_power_factor = -0.05
+				stability_factor = -0.02
+			}
+		}
+
+		ordensstaat_ext_idea_german_pressure = {
+			modifier = {
+				political_power_factor = -0.10
+				stability_factor = -0.02
+			}
+		}
+
+		ordensstaat_ext_idea_bureaucratic_purge_bonus = {
+			modifier = {
+				political_power_factor = 0.10
+			}
+		}
+
+		ordensstaat_ext_idea_bureaucratic_purge_penalty = {
+			modifier = {
+				conscription_factor = -0.01
+			}
+		}
+
+		ordensstaat_ext_idea_speech_bonus = {
+			modifier = {
+				war_support_factor = 0.03
+			}
+		}
+
+		ordensstaat_ext_idea_labor_quota = {
+			modifier = {
+				construction_speed = 0.10
+				stability_factor = -0.02
+			}
+		}
+
+		ordensstaat_ext_idea_rationing_tight = {
+			modifier = {
+				industrial_capacity_factory = 0.05
+				stability_factor = -0.03
+			}
+		}
+
+		ordensstaat_ext_idea_nuclear_deterrence = {
+			modifier = {
+				war_support_factor = 0.05
+				stability_factor = 0.03
+				enemy_justify_war_goal_time = 0.25
+			}
+		}
+
+		ordensstaat_ext_idea_deterrence_declaration = {
+			modifier = {
+				war_support_factor = 0.02
+				enemy_justify_war_goal_time = 0.15
+			}
+		}
+
+		ordensstaat_ext_idea_black_international_overreach = {
+			modifier = {
+				political_power_factor = -0.05
+				stability_factor = -0.02
+			}
+		}
+
+		ordensstaat_ext_idea_belgian_cooperation = {
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.02
+			}
+		}
+	}
+}
