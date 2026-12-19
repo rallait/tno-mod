@@ -651,6 +651,10 @@ focus_tree = {
 					has_completed_focus = BRG_unter_der_schwarzen_sonne
 				}
 				OR = {
+					has_country_flag = BRGX_plan_elefant_done
+					has_country_flag = BRGX_plan_kondor_done
+					has_country_flag = BRGX_plan_baer_done
+					has_country_flag = BRGX_plan_wolf_done
 					has_completed_focus = ordensstaat_ext_cabinet_reshuffle
 					has_completed_focus = ordensstaat_ext_civil_defense
 					has_completed_focus = BRGX_oe_war_econ_transition
@@ -663,6 +667,10 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
 		available = {
 			OR = {
+				has_country_flag = BRGX_plan_elefant_done
+				has_country_flag = BRGX_plan_kondor_done
+				has_country_flag = BRGX_plan_baer_done
+				has_country_flag = BRGX_plan_wolf_done
 				has_completed_focus = ordensstaat_ext_cabinet_reshuffle
 				has_completed_focus = ordensstaat_ext_civil_defense
 				has_completed_focus = BRGX_oe_war_econ_transition
@@ -686,13 +694,19 @@ focus_tree = {
 		offset = { x = 0 y = 1 }
 		cost = 7
 		visible = {
-			OR = {
-				has_country_flag = BRG_start_tree_complete
-				has_country_flag = BRG_start_tree
-				has_completed_focus = BRG_unter_der_schwarzen_sonne
+			AND = {
+				OR = {
+					has_country_flag = BRG_start_tree_complete
+					has_country_flag = BRG_start_tree
+					has_completed_focus = BRG_unter_der_schwarzen_sonne
+				}
+				has_country_flag = BRGX_oc_crisis_resolved
 			}
 		}
 		prerequisite = { focus = BRGX_oe_converge_1 }
+		available = {
+			has_country_flag = BRGX_oc_crisis_resolved
+		}
 		completion_reward = {
 			add_political_power = 50
 			add_stability = 0.02
@@ -708,13 +722,29 @@ focus_tree = {
 		offset = { x = 0 y = 1 }
 		cost = 8
 		visible = {
-			OR = {
-				has_country_flag = BRG_start_tree_complete
-				has_country_flag = BRG_start_tree
-				has_completed_focus = BRG_unter_der_schwarzen_sonne
+			AND = {
+				OR = {
+					has_country_flag = BRG_start_tree_complete
+					has_country_flag = BRG_start_tree
+					has_completed_focus = BRG_unter_der_schwarzen_sonne
+				}
+				OR = {
+					AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_baer_done }
+					AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_wolf_done }
+					AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_baer_done has_country_flag = BRGX_plan_wolf_done }
+					AND = { has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_baer_done has_country_flag = BRGX_plan_wolf_done }
+				}
 			}
 		}
 		prerequisite = { focus = BRGX_oe_converge_2 }
+		available = {
+			OR = {
+				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_baer_done }
+				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_wolf_done }
+				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_baer_done has_country_flag = BRGX_plan_wolf_done }
+				AND = { has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_baer_done has_country_flag = BRGX_plan_wolf_done }
+			}
+		}
 		completion_reward = {
 			add_political_power = 75
 			add_stability = 0.03
