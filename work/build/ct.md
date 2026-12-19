@@ -17,6 +17,7 @@
 | 1 国策树 | 根节点 visible = { tag = BRG } | PASS |  |
 | 1 国策树 | 根节点 available 保留三条件 | PASS |  |
 | 1 国策树 | 根节点绝对坐标 x=2, y=4 | PASS |  |
+| 1 国策树 | 34 个 focus 全部用绝对 x/y，0 个 relative_position_id / offset | PASS | relative=0 offset=0 绝对=34 |
 | 1 国策树 | 34 个 focus 坐标全部可解析 | PASS | 解析 34/34 |
 | 1 国策树 | 坐标落在 x 2..30 / y 4..10（与 TNO 原树 y -5..3 不重叠） | PASS | x 2..30  y 4..10 |
 | 1 国策树 | 34 个 focus 无坐标重叠 | PASS | 重叠 [] |
@@ -135,7 +136,7 @@
 | 12 最终包 | 焦点事件无 option 缺 ai_chance/name | PASS |  |
 | 12 最终包 | 模块 loc 中英各 356 键 | PASS |  |
 
-TOTAL 134 FAIL 4
+TOTAL 135 FAIL 4
 FAIL: 7 违禁扫描 | declare_war_on = 0 | BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:362; BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:370; BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:378
 FAIL: 7 违禁扫描 | ragnarok = 0 | BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:461; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:462; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:463; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:465; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:466; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:469
 FAIL: 7 违禁扫描 | type = annex = 0 | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48

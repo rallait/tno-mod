@@ -18,8 +18,8 @@ focus_tree = {
 
 	# ==========================================================
 	# 子模组扩展：大团长之下（34 个国策）
-	# 位于 TNO 勃艮第原树右侧空区，A-E 分支纵向排开，F 为收束与封存
-	# 全部节点以 relative_position_id 锚定，开局不显示
+	# 位于 TNO 勃艮第原树正下方（原树 y ≤ 3），A-E 五列 + F 收束列
+	# 全部使用绝对 x/y 坐标（x 2-30，y 4-10），不使用相对定位
 	# ==========================================================
 	# 起点：大团长的意志（35 天）
 	focus = {
@@ -52,8 +52,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_knights_codex
 		icon = GFX_focus_BRG_the_burgundian_system
-		relative_position_id = ordensstaat_ext_will_of_the_grandmaster
-		offset = { x = 0 y = 1 }
+		x = 2
+		y = 5
 		cost = 5
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -72,8 +72,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_ss_oversight
 		icon = GFX_focus_BRG_a_mole_in_every_headquarters
-		relative_position_id = ordensstaat_ext_knights_codex
-		offset = { x = 0 y = 1 }
+		x = 2
+		y = 6
 		cost = 5
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -88,8 +88,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_succession_law
 		icon = GFX_focus_BRG_absolute_loyalty
-		relative_position_id = ordensstaat_ext_ss_oversight
-		offset = { x = 0 y = 1 }
+		x = 2
+		y = 7
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -105,8 +105,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_youth_education
 		icon = GFX_focus_BRG_bildungsprogramm
-		relative_position_id = ordensstaat_ext_succession_law
-		offset = { x = 0 y = 1 }
+		x = 2
+		y = 8
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -122,8 +122,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_black_sun_propaganda
 		icon = GFX_focus_BRG_unter_der_schwarzen_sonne
-		relative_position_id = ordensstaat_ext_youth_education
-		offset = { x = 0 y = 1 }
+		x = 2
+		y = 9
 		cost = 5
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -138,8 +138,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_cabinet_reshuffle
 		icon = GFX_focus_BRG_the_burgundian_diet
-		relative_position_id = ordensstaat_ext_black_sun_propaganda
-		offset = { x = 0 y = 1 }
+		x = 2
+		y = 10
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -156,8 +156,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_ss_expansion
 		icon = GFX_focus_BRG_the_spartan_phalanx
-		relative_position_id = ordensstaat_ext_will_of_the_grandmaster
-		offset = { x = 5 y = 1 }
+		x = 8
+		y = 5
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -173,8 +173,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_border_fortification
 		icon = GFX_focus_generic_fortify_the_border
-		relative_position_id = ordensstaat_ext_ss_expansion
-		offset = { x = 0 y = 1 }
+		x = 7
+		y = 6
 		cost = 7
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -208,8 +208,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_panzer_lehr
 		icon = GFX_focus_BRG_standardized_equipment
-		relative_position_id = ordensstaat_ext_ss_expansion
-		offset = { x = 2 y = 1 }
+		x = 9
+		y = 6
 		cost = 7
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -231,8 +231,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_general_mobilization
 		icon = GFX_focus_generic_ramp_up_military_production
-		relative_position_id = ordensstaat_ext_border_fortification
-		offset = { x = 1 y = 1 }
+		x = 8
+		y = 7
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -249,8 +249,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_civil_defense
 		icon = GFX_focus_generic_change_law_enforcement
-		relative_position_id = ordensstaat_ext_general_mobilization
-		offset = { x = 0 y = 1 }
+		x = 8
+		y = 8
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -267,8 +267,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_autarky
 		icon = GFX_focus_generic_an_economy_for_the_modern_age
-		relative_position_id = ordensstaat_ext_will_of_the_grandmaster
-		offset = { x = 10 y = 1 }
+		x = 14
+		y = 5
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -283,8 +283,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_wallonian_industry
 		icon = GFX_focus_BRG_seine_industrial_complex
-		relative_position_id = ordensstaat_ext_autarky
-		offset = { x = 0 y = 1 }
+		x = 14
+		y = 6
 		cost = 7
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -306,8 +306,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_forced_labor
 		icon = GFX_focus_generic_change_law_labor
-		relative_position_id = ordensstaat_ext_wallonian_industry
-		offset = { x = 0 y = 1 }
+		x = 14
+		y = 7
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -322,8 +322,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_rationing
 		icon = GFX_focus_BRG_tighten_the_belts
-		relative_position_id = ordensstaat_ext_forced_labor
-		offset = { x = 0 y = 1 }
+		x = 14
+		y = 8
 		cost = 5
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -342,8 +342,8 @@ focus_tree = {
 	focus = {
 		id = BRGX_oe_war_econ_transition
 		icon = GFX_focus_generic_economic_opportunity
-		relative_position_id = ordensstaat_ext_rationing
-		offset = { x = 0 y = 1 }
+		x = 14
+		y = 9
 		cost = 8
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -362,8 +362,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_ss_foreign_branches
 		icon = GFX_focus_generic_espionage
-		relative_position_id = ordensstaat_ext_will_of_the_grandmaster
-		offset = { x = 15 y = 1 }
+		x = 20
+		y = 5
 		cost = 5
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -379,8 +379,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_low_countries
 		icon = GFX_focus_generic_diplomacy_political
-		relative_position_id = ordensstaat_ext_ss_foreign_branches
-		offset = { x = 0 y = 1 }
+		x = 19
+		y = 6
 		cost = 8
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -398,8 +398,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_french_ties
 		icon = GFX_focus_BRG_our_friends_the_french
-		relative_position_id = ordensstaat_ext_ss_foreign_branches
-		offset = { x = 2 y = 1 }
+		x = 21
+		y = 6
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -424,8 +424,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_nordic_contacts
 		icon = GFX_focus_generic_diplomacy_trade
-		relative_position_id = ordensstaat_ext_low_countries
-		offset = { x = 1 y = 1 }
+		x = 20
+		y = 7
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -442,8 +442,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_black_international_conference
 		icon = GFX_focus_generic_international_diplomacy
-		relative_position_id = ordensstaat_ext_nordic_contacts
-		offset = { x = 0 y = 1 }
+		x = 20
+		y = 8
 		cost = 10
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -460,8 +460,8 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_nuclear_team
 		icon = GFX_focus_generic_invest_in_nuclear
-		relative_position_id = ordensstaat_ext_will_of_the_grandmaster
-		offset = { x = 20 y = 1 }
+		x = 26
+		y = 5
 		cost = 7
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -483,8 +483,8 @@ focus_tree = {
 	focus = {
 		id = BRGX_oe_atom_threshold
 		icon = GFX_focus_generic_the_nuclear_option
-		relative_position_id = ordensstaat_ext_nuclear_team
-		offset = { x = 0 y = 1 }
+		x = 26
+		y = 6
 		cost = 7
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -500,8 +500,8 @@ focus_tree = {
 	focus = {
 		id = BRGX_oe_second_strike
 		icon = GFX_focus_generic_nuclear_power
-		relative_position_id = BRGX_oe_atom_threshold
-		offset = { x = 0 y = 1 }
+		x = 25
+		y = 7
 		cost = 8
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -517,8 +517,8 @@ focus_tree = {
 	focus = {
 		id = BRGX_oe_bargain
 		icon = GFX_focus_generic_shady_deal
-		relative_position_id = BRGX_oe_atom_threshold
-		offset = { x = 2 y = 1 }
+		x = 27
+		y = 7
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -536,8 +536,8 @@ focus_tree = {
 	focus = {
 		id = BRGX_oe_converge_1
 		icon = GFX_focus_generic_unite_the_people
-		relative_position_id = ordensstaat_ext_will_of_the_grandmaster
-		offset = { x = 26 y = 0 }
+		x = 30
+		y = 4
 		cost = 7
 		visible = {
 			AND = {
@@ -582,8 +582,8 @@ focus_tree = {
 	focus = {
 		id = BRGX_oe_converge_2
 		icon = GFX_focus_generic_fight_for_stability
-		relative_position_id = BRGX_oe_converge_1
-		offset = { x = 0 y = 1 }
+		x = 30
+		y = 5
 		cost = 7
 		visible = {
 			AND = {
@@ -606,8 +606,8 @@ focus_tree = {
 	focus = {
 		id = BRGX_oe_converge_3
 		icon = GFX_focus_generic_victory_parade
-		relative_position_id = BRGX_oe_converge_2
-		offset = { x = 0 y = 1 }
+		x = 30
+		y = 6
 		cost = 8
 		visible = {
 			AND = {
@@ -640,8 +640,8 @@ focus_tree = {
 	focus = {
 		id = BRGX_oe_charter
 		icon = GFX_focus_generic_conservative_constitution
-		relative_position_id = BRGX_oe_converge_3
-		offset = { x = 0 y = 1 }
+		x = 29
+		y = 7
 		cost = 8
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -658,8 +658,8 @@ focus_tree = {
 	focus = {
 		id = BRGX_oe_recognition
 		icon = GFX_focus_generic_diplomacy_peace
-		relative_position_id = BRGX_oe_converge_3
-		offset = { x = 2 y = 1 }
+		x = 30
+		y = 7
 		cost = 8
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -676,8 +676,8 @@ focus_tree = {
 	focus = {
 		id = BRGX_oe_amnesty
 		icon = GFX_focus_generic_change_law_welfare
-		relative_position_id = BRGX_oe_charter
-		offset = { x = 1 y = 1 }
+		x = 30
+		y = 8
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -694,8 +694,8 @@ focus_tree = {
 	focus = {
 		id = BRGX_oe_archive
 		icon = GFX_focus_generic_paperwork_2
-		relative_position_id = BRGX_oe_amnesty
-		offset = { x = 0 y = 1 }
+		x = 30
+		y = 9
 		cost = 6
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
@@ -711,8 +711,8 @@ focus_tree = {
 	focus = {
 		id = BRGX_oe_endgame_archive
 		icon = GFX_focus_BRG_the_ordensstaats_future
-		relative_position_id = BRGX_oe_archive
-		offset = { x = 0 y = 1 }
+		x = 30
+		y = 10
 		cost = 10
 		visible = {
 			has_completed_focus = ordensstaat_ext_will_of_the_grandmaster

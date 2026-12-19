@@ -148,6 +148,9 @@ while _ch:
     for _f, (_par, _dx, _dy) in _rel.items():
         if _f not in _abs and _par in _abs:
             _abs[_f] = (_abs[_par][0] + _dx, _abs[_par][1] + _dy); _ch = True
+check("1 国策树", "34 个 focus 全部用绝对 x/y，0 个 relative_position_id / offset",
+      tree.count("relative_position_id") == 0 and tree.count("offset =") == 0 and len(_pos) == 34,
+      "relative=%d offset=%d 绝对=%d" % (tree.count("relative_position_id"), tree.count("offset ="), len(_pos)))
 check("1 国策树", "34 个 focus 坐标全部可解析", len(_abs) == 34, "解析 %d/34" % len(_abs))
 _xs = [v[0] for v in _abs.values()]; _ys = [v[1] for v in _abs.values()]
 check("1 国策树", "坐标落在 x 2..30 / y 4..10（与 TNO 原树 y -5..3 不重叠）",

@@ -17,6 +17,7 @@
 | 1 国策树 | 根节点 visible = { tag = BRG } | PASS |  |
 | 1 国策树 | 根节点 available 保留三条件 | PASS |  |
 | 1 国策树 | 根节点绝对坐标 x=2, y=4 | PASS |  |
+| 1 国策树 | 34 个 focus 全部用绝对 x/y，0 个 relative_position_id / offset | PASS | relative=0 offset=0 绝对=34 |
 | 1 国策树 | 34 个 focus 坐标全部可解析 | PASS | 解析 34/34 |
 | 1 国策树 | 坐标落在 x 2..30 / y 4..10（与 TNO 原树 y -5..3 不重叠） | PASS | x 2..30  y 4..10 |
 | 1 国策树 | 34 个 focus 无坐标重叠 | PASS | 重叠 [] |
