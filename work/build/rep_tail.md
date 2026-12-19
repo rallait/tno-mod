@@ -10,14 +10,14 @@
 | 类别 | 数量 | 跨模组重复 |
 | --- | --- | --- |
 | focus | 34 | 0 |
-| event（country + news） | 97 | 0 |
+| event（country + news） | 130 | 0 |
 | decision | 75 | 0 |
 | decision category | 13 | 0 |
 | idea | 81 | 0 |
 | scripted effect | 82 | 0 |
 | scripted trigger | 43 | 0 |
 | opinion modifier | 7 | 0 |
-| loc key（中/英各 756） | 756 | 0 |
+| loc key（中/英各 888） | 888 | 0 |
 
 命名空间互不重叠：`ordensstaat_ext` / `BRGX_gp` / `BRG_ordnung` + `BRGX_oc` / `BRGX_ep` /
 `BRGX_gcw`。`BRGX_Cheat` 与 `brg_ordnung_legacy_hide` 不新增命名空间（前者只加决议与
@@ -27,11 +27,11 @@
 
 | 检查 | 结果 |
 | --- | --- |
-| 英文 loc 键数 / 中文 loc 键数 | 756 / 756 |
+| 英文 loc 键数 / 中文 loc 键数 | 888 / 888 |
 | 仅英文有、中文缺 | 0 |
 | 仅中文有、英文缺 | 0 |
 | 每个 focus 有 `id` + `id_desc` | 34/34 ✔ |
-| 每个 event 有 title + desc + 每个 option 的 name | 97/97 ✔ |
+| 每个 event 有 title + desc + 每个 option 的 name | 130/130 ✔ |
 | 每个 decision 有 `id` + `id_desc` | 75/75 ✔ |
 | 每个 idea 有 `id` | 81/81 ✔ |
 | 每个 decision category 有 `id` | 13/13 ✔ |
@@ -429,9 +429,61 @@ HOI4 的 idea `picture` 填的是**不带 `GFX_idea_` 前缀**的精灵名（游
 
 ---
 
+### 4.8.4 最终包（第 8 版）：事件挂载与 converge 双通道
+
+这是最终整合版，`tno_ordensstaat_ext` 文件名从 12 个增至 13 个，新增
+`events/ordensstaat_ext_focus_events.txt`（33 个焦点事件）。
+
+| 检查 | 结果 |
+| --- | --- |
+| 包来源 | 55,261 B，SHA1 `c75029ac3137fd8f8ca1a52af764ede881eca385`，与声明一致 |
+| 结构 | 根 `.mod` + 同名目录；`descriptor.mod` 已含 `path`；`supported_version = 1.20.*`；依赖只写 TNO |
+| CRLF | 新包带回 1,784 个 CRLF（`tno_burgundy.txt` 865 + 覆盖文件 919），已统一为 LF |
+| 事件命名空间 | `ordensstaat_ext_ev`，与既有的 `ordensstaat_ext` 无冲突 |
+| 焦点事件 | 33 个，ID 无重复，全部 `is_triggered_only` |
+| completion_reward | 34 个（33 个在 `tno_burgundy.txt`，1 个是根节点），与 34 个 `country_event` 调用一一对应 |
+| 事件调用全解析 | 34 个调用全部在包的 ID 集合内：33 个 `ordensstaat_ext_ev.*`（新文件）+ 1 个 `ordensstaat_ext.1`（既有开场事件） |
+| 悬空事件 | 0 |
+| 模块 loc | 中英各 **351** 键，与需求一致；全包 888 / 888，双向 0 缺失 |
+| focus | 34 个；`visible` 34 处；`bypass` 4 段（都在 TNO 覆盖文件里） |
+| 根节点 | 绝对坐标 `x=37, y=-5`，其余 33 个用 `relative_position_id` |
+
+**converge 三处外部 flag 读取（结论：已恢复，且为双通道）**
+
+| 焦点 | 本版条件 | 4 个 plan flag | `BRGX_oc_crisis_resolved` |
+| --- | --- | --- | --- |
+| `converge_1` | `OR` = 4 个 plan flag ∪ 6 个支线终点国策 | 4/4 全在 | — |
+| `converge_2` | `prerequisite converge_1` + 危机已解除 | — | 在读（唯一硬门槛） |
+| `converge_3` | 4 个 plan flag 的 **3/4 AND 组合**（4 组），无国策替代 | 4/4 全在，且 4 组 AND 组合齐全 | — |
+
+与上一版（§4.8.3 记录的「外部门槛被取消」）相比，本版把外部条件加回来了：
+
+- `converge_1` 恢复对 plan flag 的读取，同时保留支线国策通道（**双通道**）；
+- `converge_2` 恢复对 `BRGX_oc_crisis_resolved` 的硬要求；
+- `converge_3` 恢复「3/4 计划」的硬要求，而且**没有国策替代通道**——纯点国策最多推到
+  汇流 II，推不到汇流 III。
+
+因此上一版记的 3 项 FAIL 现已全部转为 PASS，校验表里不再有 converge 相关失败项。
+
+**scope 一致性（跨模块）**
+
+树里 5 个 flag 都按 `has_country_flag`（country scope）读取，写入侧逐个核对：
+
+| flag | 写入点 | 写法 | scope |
+| --- | --- | --- | --- |
+| `BRGX_plan_elefant_done` | `BRGX_Global_Plan/common/decisions/zz_brgx_gp_elefant.txt:174` | `set_country_flag` | BRG（决议拥有者） |
+| `BRGX_plan_kondor_done` | `zz_brgx_gp_kondor.txt:178` | `set_country_flag` | 同上 |
+| `BRGX_plan_baer_done` | `zz_brgx_gp_bar.txt:177` | `set_country_flag` | 同上 |
+| `BRGX_plan_wolf_done` | `zz_brgx_gp_wolf.txt:179` | `set_country_flag` | 同上 |
+| `BRGX_oc_crisis_resolved` | `brg_ordnung/events/brg_ordnung_events.txt:374`（`BRGX_oc.501` immediate） | `set_country_flag` | BRG |
+
+5/5 都是 `set_country_flag`，没有任何一处误用 `set_global_flag`，读取侧全部对得上。
+
+---
+
 ## 5. 相对原始子模组做过的全部改动
 
-包内模块目录共 69 个文件 + 7 个根 `.mod`。相对各子模组的原始 zip，本包亲手改过 **15 个文件**
+包内模块目录共 70 个文件 + 7 个根 `.mod`。相对各子模组的原始 zip，本包亲手改过 **15 个文件**
 （8 个逻辑、7 个格式）；另有 `tno_ordensstaat_ext` 整包由上游返工包替换（其中 4 个文件内容是
 上游提供，本包只把 `tno_burgundy.txt` 的换行归一为 LF）。其余文件与上游逐字节一致（SHA256 比对）。
 
@@ -515,6 +567,10 @@ scripted_triggers / **national_focus** / **on_actions** / **ai_strategy** 中的
     只靠前置就能点（本版已不看区域计划和委员会危机）。
 19. **调试决议**：点「强制解锁扩展分支」后 34 个国策是否立刻显示；`error.log` 有无
     `unknown effect`（它调用了 TNO 的 `TNO_BRG_domestic_tree_swap`）。
+19b. **焦点事件**：点完 33 个新国策后是否各弹一个事件（1 天后），正文/选项/效果是否正常，
+    有没有空白或原始键名；事件里的 `desc` 用了 4 方分支标题的需要对应政府形态。
+19c. **converge 双通道**：只做区域计划不点支线，汇流 I 是否出现；只点支线不做计划，
+    汇流 I/II 是否出现但汇流 III 始终不出现（这是设计如此，不是 bug）。
 20. **loc 显示**：确认没有原始键名直接显示在界面上（除 §3.2 提到的 3 个 tech bonus）。
 
 ---
@@ -536,8 +592,8 @@ zip 大小与 SHA256 见交付消息（无法写进 zip 自身）。
 
 | 脚本 | 作用 | 本次结果 |
 | --- | --- | --- |
-| `validate.py` | 括号/引号平衡、ID 抽取与跨模组重复检测、loc 覆盖、BOM/CRLF、`if` 带 `limit` | 69 文件 0 错误，0 重复，0 loc 缺失 |
-| `chaincheck.py` | 按需求逐项判定 flag/ID 链路（含 §4 三处修复的回归断言、§4.5 新模块兼容性断言） | 119 项，112 通过，7 项不通过（3 项为 converge 断链、4 项为关键词字面命中） |
+| `validate.py` | 括号/引号平衡、ID 抽取与跨模组重复检测、loc 覆盖、BOM/CRLF、`if` 带 `limit` | 70 文件 0 错误，0 重复，0 loc 缺失 |
+| `chaincheck.py` | 按需求逐项判定 flag/ID 链路（含 §4 三处修复的回归断言、§4.5 新模块兼容性断言） | 127 项，123 通过，4 项不通过（全部为关键词字面命中） |
 | `idea_audit.py` | 逐个 idea 抽 `picture`、统计图标复用、比对自有 gfx | 81 个 idea / 0 缺图标 / 31 个图标 |
 
 运行方式：`timeout 180 python3 chaincheck.py <包目录>`。

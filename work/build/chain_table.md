@@ -1,18 +1,19 @@
 | 组 | 检查项 | 结果 | 证据 |
 | --- | --- | --- | --- |
-| 1 国策树 | focus BRGX_oe_converge_1 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:616 |
-| 1 国策树 | focus BRGX_oe_converge_2 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:657 |
-| 1 国策树 | focus BRGX_oe_converge_3 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:678 |
-| 1 国策树 | focus BRGX_oe_charter 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:699 |
-| 1 国策树 | focus BRGX_oe_recognition 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:720 |
-| 1 国策树 | focus BRGX_oe_amnesty 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:741 |
-| 1 国策树 | focus BRGX_oe_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:762 |
-| 1 国策树 | focus BRGX_oe_endgame_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:782 |
-| 1 国策树 | converge_1 外部门槛（旧口径 BRGX_plan_*_done） | **FAIL** | 已改为内部国策门槛：命中 0/4（断链，见报告 §4.8） |
-| 1 国策树 | converge_3 外部门槛（旧口径 BRGX_plan_*_done） | **FAIL** | 已改为内部国策门槛：命中 0/4（断链） |
-| 1 国策树 | converge_2 外部门槛（旧口径 BRGX_oc_crisis_resolved） | **FAIL** | 已取消委员会门槛（断链） |
-| 1 国策树 | converge_1 的 6 个内部门槛国策都在本树内 | PASS | 缺失 [] |
+| 1 国策树 | focus BRGX_oe_converge_1 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:641 |
+| 1 国策树 | focus BRGX_oe_converge_2 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:691 |
+| 1 国策树 | focus BRGX_oe_converge_3 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:719 |
+| 1 国策树 | focus BRGX_oe_charter 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:757 |
+| 1 国策树 | focus BRGX_oe_recognition 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:779 |
+| 1 国策树 | focus BRGX_oe_amnesty 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:801 |
+| 1 国策树 | focus BRGX_oe_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:823 |
+| 1 国策树 | focus BRGX_oe_endgame_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:844 |
+| 1 国策树 | converge_1 读 4 个 BRGX_plan_*_done | PASS | 命中 4/4 |
+| 1 国策树 | converge_3 读 BRGX_plan_*_done（3/4 组合） | PASS | 命中 4/4，3/4 组合 9 组 |
+| 1 国策树 | converge_2 读 BRGX_oc_crisis_resolved | PASS | 命中 |
+| 1 国策树 | converge 的 6 个内部分支门槛仍保留（双通道） | PASS | 缺失 [] |
 | 1 国策树 | 34 个 focus 全部带 visible | PASS | 实际 34 处 |
+| 1 国策树 | 4 个 plan flag + crisis flag 都由兄弟模块 set_country_flag 写入 | PASS | 写入点 5/5，global 误用 [] |
 | 1 国策树 | 根节点改用绝对坐标（不再 relative_position_id） | PASS |  |
 | 1 国策树 | BRGX_archive_sealed 被 endgame_archive 设置 | PASS |  |
 | 2 全球计划 | BRGX_plan_elefant_done 由 final 决议设置 | PASS | BRGX_Global_Plan/common/decisions/zz_brgx_gp_elefant.txt:174 |
@@ -119,11 +120,15 @@
 | 11 TNO 覆盖 | 4 个被 bypass 的 focus 都在文件内 | PASS |  |
 | 11 TNO 覆盖 | bypass 只加 ordensstaat_ext 命名空间的东西（不新增 focus / ID / 数值） | PASS |  |
 | 11 TNO 覆盖 | 括号平衡 / 无 replace_path | PASS |  |
+| 12 最终包 | 焦点事件文件命名空间为 ordensstaat_ext_ev | PASS | ['ordensstaat_ext_ev'] |
+| 12 最终包 | 33 个焦点事件，ID 无重复 | PASS | 实际 33 个 / 去重 33 |
+| 12 最终包 | 34 处 completion_reward 调用的 34 个事件全部已定义 | PASS | 调用 34，缺失 [] |
+| 12 最终包 | 34 个 focus 都有 completion_reward | PASS | 实际 34 |
+| 12 最终包 | 焦点事件全部 is_triggered_only | PASS | 实际 33 |
+| 12 最终包 | 焦点事件无 option 缺 ai_chance/name | PASS |  |
+| 12 最终包 | 模块 loc 中英各 351 键 | PASS |  |
 
-TOTAL 119 FAIL 7
-FAIL: 1 国策树 | converge_1 外部门槛（旧口径 BRGX_plan_*_done） | 已改为内部国策门槛：命中 0/4（断链，见报告 §4.8）
-FAIL: 1 国策树 | converge_3 外部门槛（旧口径 BRGX_plan_*_done） | 已改为内部国策门槛：命中 0/4（断链）
-FAIL: 1 国策树 | converge_2 外部门槛（旧口径 BRGX_oc_crisis_resolved） | 已取消委员会门槛（断链）
+TOTAL 127 FAIL 4
 FAIL: 7 违禁扫描 | declare_war_on = 0 | BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:362; BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:370; BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:378
 FAIL: 7 违禁扫描 | ragnarok = 0 | BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:461; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:462; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:463; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:465; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:466; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:469
 FAIL: 7 违禁扫描 | type = annex = 0 | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48

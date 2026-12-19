@@ -11,6 +11,7 @@
     "tno_ordensstaat_ext/common/decisions/ordensstaat_ext_decisions.txt",
     "tno_ordensstaat_ext/common/decisions/categories/ordensstaat_ext_categories.txt",
     "tno_ordensstaat_ext/events/ordensstaat_ext_events.txt",
+    "tno_ordensstaat_ext/events/ordensstaat_ext_focus_events.txt",
     "BRGX_Global_Plan/descriptor.mod",
     "BRGX_Global_Plan/localisation/simp_chinese/zz_brgx_gp_l_simp_chinese.yml",
     "BRGX_Global_Plan/localisation/english/zz_brgx_gp_l_english.yml",
@@ -77,7 +78,7 @@
     "opinion": 7,
     "decision": 76,
     "decision_category": 13,
-    "event": 97,
+    "event": 130,
     "scripted_effect": 82,
     "scripted_trigger": 43
   },
@@ -158,14 +159,15 @@
     }
   ],
   "loc_key_counts": {
-    "english": 756,
-    "simp_chinese": 756
+    "english": 888,
+    "simp_chinese": 888
   },
   "loc_en_only": [],
   "loc_sc_only": [],
   "namespaces": {
     "tno_ordensstaat_ext": [
-      "ordensstaat_ext"
+      "ordensstaat_ext",
+      "ordensstaat_ext_ev"
     ],
     "BRGX_Global_Plan": [
       "BRGX_gp"

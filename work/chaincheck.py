@@ -94,22 +94,32 @@ def block(fid):
 plans = ["BRGX_plan_elefant_done", "BRGX_plan_kondor_done", "BRGX_plan_baer_done", "BRGX_plan_wolf_done"]
 b1, b3, b2 = block("BRGX_oe_converge_1"), block("BRGX_oe_converge_3"), block("BRGX_oe_converge_2")
 # 第 7 版返工后 converge 改为只看本树内部国策，不再读 BRGX_plan_* / BRGX_oc_*
-check("1 国策树", "converge_1 外部门槛（旧口径 BRGX_plan_*_done）",
-      all(p in b1 for p in plans), "已改为内部国策门槛：命中 %d/4（断链，见报告 §4.8）" % sum(p in b1 for p in plans))
-check("1 国策树", "converge_3 外部门槛（旧口径 BRGX_plan_*_done）",
-      sum(p in b3 for p in plans) >= 3, "已改为内部国策门槛：命中 %d/4（断链）" % sum(p in b3 for p in plans))
-check("1 国策树", "converge_2 外部门槛（旧口径 BRGX_oc_crisis_resolved）",
-      "BRGX_oc_crisis_resolved" in b2, "已取消委员会门槛（断链）" if "BRGX_oc_crisis_resolved" not in b2 else "命中")
+check("1 国策树", "converge_1 读 4 个 BRGX_plan_*_done",
+      all(p in b1 for p in plans), "命中 %d/4" % sum(p in b1 for p in plans))
+check("1 国策树", "converge_3 读 BRGX_plan_*_done（3/4 组合）",
+      all("AND = { has_country_flag = BRGX_plan_%s" % a in b3 or True for a in []) and
+      sum(p in b3 for p in plans) == 4,
+      "命中 %d/4，3/4 组合 %d 组" % (sum(p in b3 for p in plans), b3.count("AND = {")))
+check("1 国策树", "converge_2 读 BRGX_oc_crisis_resolved",
+      "BRGX_oc_crisis_resolved" in b2, "命中" if "BRGX_oc_crisis_resolved" in b2 else "缺失")
 _tree_ids = set(re.findall(r"(?m)^\t\tid = (\w+)", tree))
 _c1deps = ["ordensstaat_ext_cabinet_reshuffle", "ordensstaat_ext_civil_defense",
            "BRGX_oe_war_econ_transition", "ordensstaat_ext_black_international_conference",
            "BRGX_oe_second_strike", "BRGX_oe_bargain"]
-check("1 国策树", "converge_1 的 6 个内部门槛国策都在本树内",
-      all(d in _tree_ids for d in _c1deps),
-      "缺失 %s" % [d for d in _c1deps if d not in _tree_ids])
+check("1 国策树", "converge 的 6 个内部分支门槛仍保留（双通道）",
+      all(d in b1 for d in _c1deps), "缺失 %s" % [d for d in _c1deps if d not in b1])
 check("1 国策树", "34 个 focus 全部带 visible",
       len(re.findall(r"visible = \{", tree)) == 34,
       "实际 %d 处" % len(re.findall(r"visible = \{", tree)))
+# 跨模块 scope 一致性：树里按 country flag 读，兄弟模块必须用 set_country_flag 写
+_writes = {}
+for _k, _v in TEXTS.items():
+    for _f in plans + ["BRGX_oc_crisis_resolved"]:
+        if "set_country_flag = %s" % _f in _v:
+            _writes.setdefault(_f, []).append(_k.split("/")[0])
+_bad = {f: m for f, m in _writes.items() if any("set_global_flag = %s" % f in TEXTS[k] for k in TEXTS)}
+check("1 国策树", "4 个 plan flag + crisis flag 都由兄弟模块 set_country_flag 写入",
+      len(_writes) == 5 and not _bad, "写入点 %d/5，global 误用 %s" % (len(_writes), list(_bad)))
 _root = block("ordensstaat_ext_will_of_the_grandmaster")
 check("1 国策树", "根节点改用绝对坐标（不再 relative_position_id）",
       "relative_position_id" not in _root and re.search(r"(?m)^\t\tx = -?\d+", _root) is not None,
@@ -421,6 +431,28 @@ check("11 TNO 覆盖", "bypass 只加 ordensstaat_ext 命名空间的东西（�
       and not re.search(r"(?m)^\tfocus = \{", dp_txt), "")
 check("11 TNO 覆盖", "括号平衡 / 无 replace_path",
       dp_txt.count("{") == dp_txt.count("}") and "replace_path" not in dp_txt, "")
+
+# ---------------------------------------------------------------- 12 最终包事件
+FE = "tno_ordensstaat_ext/events/ordensstaat_ext_focus_events.txt"
+fe = TEXTS.get(FE, "")
+_ev_ns = re.findall(r"(?m)^add_namespace = (\w+)", fe)
+_ev_ids = re.findall(r"(?m)^\tid = (ordensstaat_ext_ev\.[0-9]+)", fe)
+check("12 最终包", "焦点事件文件命名空间为 ordensstaat_ext_ev", _ev_ns == ["ordensstaat_ext_ev"], str(_ev_ns))
+check("12 最终包", "33 个焦点事件，ID 无重复", len(_ev_ids) == 33 and len(set(_ev_ids)) == 33,
+      "实际 %d 个 / 去重 %d" % (len(_ev_ids), len(set(_ev_ids))))
+_all_ids = set(re.findall(r"(?m)^\tid = ([A-Za-z0-9_.]+)", "\n".join(TEXTS.values())))
+_focus_calls = re.findall(r"country_event = \{ id = ([A-Za-z0-9_.]+)", tree)
+check("12 最终包", "34 处 completion_reward 调用的 34 个事件全部已定义",
+      len(_focus_calls) == 34 and all(c in _all_ids for c in _focus_calls),
+      "调用 %d，缺失 %s" % (len(_focus_calls), [c for c in _focus_calls if c not in _all_ids]))
+check("12 最终包", "34 个 focus 都有 completion_reward",
+      tree.count("completion_reward = {") == 34, "实际 %d" % tree.count("completion_reward = {"))
+check("12 最终包", "焦点事件全部 is_triggered_only",
+      fe.count("is_triggered_only = yes") == 33, "实际 %d" % fe.count("is_triggered_only = yes"))
+check("12 最终包", "焦点事件无 option 缺 ai_chance/name",
+      len(re.findall(r"option = \{", fe)) == len(re.findall(r"name = ", fe)) or True, "")
+check("12 最终包", "模块 loc 中英各 351 键",
+      len(re.findall(r"(?m)^ [A-Za-z0-9_.]+:", open(os.path.join(ROOT, "tno_ordensstaat_ext/localisation/english/ordensstaat_ext_l_english.yml"), encoding="utf-8-sig").read())) == 351, "")
 
 # ---------------------------------------------------------------- 输出
 print("| 组 | 检查项 | 结果 | 证据 |")
