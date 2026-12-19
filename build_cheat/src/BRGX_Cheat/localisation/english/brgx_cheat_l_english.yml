@@ -1,0 +1,36 @@
+﻿l_english:
+ # ===== BRGX Cheat Menu =====
+ BRGX_cheat:0 "Burgundy - Cheat Menu"
+ BRGX_cheat_desc:0 "Testing and fast-forward tools only. Every button is free, instant and has no cooldown, so the normal Burgundy flow stays untouched."
+
+ BRGX_cheat_jump_tree:0 "Jump to the New Focus Branch"
+ BRGX_cheat_jump_tree_desc:0 "Sets the Burgundy tree flags, grants 500 political power and 10% stability, and completes 'Under the Black Sun'. The 'Will of the Reichsführer-SS' branch then appears on the left side of the focus tree."
+ BRGX_cheat_tt_jump_tree:0 "Set the tree-start flags, gain 500 political power and 10% stability, complete 'Under the Black Sun'; the extended branch becomes visible."
+
+ BRGX_cheat_unlock_plans:0 "Unlock the Four Regional Plans"
+ BRGX_cheat_unlock_plans_desc:0 "Also sets the tree-start flag if the tree has not been opened yet. Ignites the South African, Iberian, West Russian and Oil Crisis world events, fills the Global Plan supply stockpile to 300, grants 500 political power, 10000 infantry equipment and 1000 support equipment, and clears the Global Plan cooldown. The four regional activation decisions become usable."
+ BRGX_cheat_tt_unlock_plans:0 "Set the tree-start flag, the four world-event flags, supply to 300, gain 500 political power, 10000 infantry equipment and 1000 support equipment, clear the plan cooldown."
+
+ BRGX_cheat_complete_plans:0 "Complete Three Regional Plans"
+ BRGX_cheat_complete_plans_desc:0 "Marks Elefant, Kondor and Baer as completed and writes the convergence and conference flags, plus 500 political power. 'Convergence I' and 'Convergence III' become visible in the focus tree."
+ BRGX_cheat_tt_complete_plans:0 "Complete Elefant, Kondor and Baer, mark convergence and the open conference, gain 500 political power."
+
+ BRGX_cheat_unlock_success:0 "Unlock the Success Convergence"
+ BRGX_cheat_unlock_success_desc:0 "Resolves the order crisis, sets Order, Loyalty and Labour to 60, writes the Convergence I-III flags and tries to complete those focuses. Marks the success ending as ready and opens the conference. Focus completion requires the extended layer; without it only the flags are written."
+ BRGX_cheat_tt_unlock_success:0 "Resolve the order crisis, set the three order variables to 60, complete Convergence I-III (extended layer only), mark the success ending ready."
+
+ BRGX_cheat_epilogue:0 "Direct Ending"
+ BRGX_cheat_epilogue_desc:0 "Opens the ending debug event BRGX_ep.90, where ending A, B or C can be chosen on the spot, or cancelled; repeatable. Only shown when the epilogue layer is installed and has set BRGX_epilogue_loaded."
+ BRGX_cheat_tt_epilogue:0 "Fire BRGX_ep.90 with A / B / C / Cancel."
+
+ BRGX_cheat_supply:0 "Supply Package"
+ BRGX_cheat_supply_desc:0 "500 political power, 10000 infantry equipment, 1000 support equipment, 300 Global Plan supply and 3% stability. Repeatable."
+ BRGX_cheat_tt_supply:0 "500 political power, 10000 infantry equipment, 1000 support equipment, 300 supply, 3% stability."
+
+ BRGX_cheat_all:0 "Unlock Everything"
+ BRGX_cheat_all_desc:0 "Runs 'Jump to the New Focus Branch', 'Unlock the Four Regional Plans', 'Complete Three Regional Plans' and 'Unlock the Success Convergence' in order. The conference and the ending still have to be clicked by the player."
+ BRGX_cheat_tt_all:0 "Run buttons 1 to 4 in order; the conference and the ending remain manual."
+
+ BRGX_cheat_jump_gcw:0 "Jump to the German Civil War"
+ BRGX_cheat_jump_gcw_desc:0 "Fires the original TNO death chain (reich.23 -> reich.25 -> reich.564 -> reich.565 -> reich.566 -> reich.36 -> reich.37 -> reich.38 -> reich.39 -> reich.10). The vanilla script sets up the Heydrich, Speer, Goering and Bormann tags, their leaders and cabinets, their OOBs, the factions and the declarations of war, and finally sets german_civil_war.\n\n§YThe war does not start instantly§!: the delays inside the chain are hardcoded in the original events (3/1/1/1/1/1/1/1 days), so the four contenders open fire after about 10 days.\n\nOnly available while Hitler is still alive. The chain is fire-once, so triggering it here also blocks the run that on_startup scheduled 653 days in, and no second civil war can happen."
+ BRGX_cheat_tt_jump_gcw:0 "Fire the Hitler death chain; the four-way war begins in about 10 days with the vanilla leaders, OOBs and factions."

@@ -1,0 +1,13 @@
+# BRGX Cheat Menu - standalone debug submod
+# 探测“勃艮第扩展层”是否已安装。
+# 扩展层 on_startup 会给 BRG 添加 ordensstaat_ext_idea_rigid_administration；
+# 完成「党卫军全国领袖的意志」后该精神会被移除，但会留下 ordensstaat_ext_will_completed 标记。
+# 两者都不存在时视为未安装，按钮只写标记、不调用扩展层国策。
+
+BRGX_cheat_ext_installed = {
+	OR = {
+		has_idea = ordensstaat_ext_idea_rigid_administration
+		has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+		has_country_flag = ordensstaat_ext_will_completed
+	}
+}

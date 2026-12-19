@@ -1,0 +1,156 @@
+# BRGX Cheat Menu - standalone debug submod
+# 所有效果均以 BRG（勃艮第）为国家作用域。
+# 不改动 TNO 核心文件；只新增本国策/决议/效果。
+# 已用 core.zip（TNO 1.10.0c）核对：
+#   BRG_unter_der_schwarzen_sonne 为 shared_focus，存在
+#   complete_national_focus / set_global_flag / set_variable 写法与 core 一致
+#   四个世界事件标记均为 global flag；BRGX_plan_*_done 等为 country flag
+
+### 1. 跳到新国策分支
+BRGX_cheat_jump_tree_effect = {
+	custom_effect_tooltip = BRGX_cheat_tt_jump_tree
+	if = {
+		limit = {
+			NOT = { has_completed_focus = BRG_unter_der_schwarzen_sonne }
+			NOT = { has_country_flag = BRG_start_tree_complete }
+		}
+		complete_national_focus = BRG_unter_der_schwarzen_sonne
+	}
+	set_country_flag = BRG_start_tree
+	set_country_flag = BRG_start_tree_complete
+	add_political_power = 500
+	add_stability = 0.1
+}
+
+### 2. 解锁四个区域计划
+BRGX_cheat_unlock_plans_effect = {
+	custom_effect_tooltip = BRGX_cheat_tt_unlock_plans
+	# 全球计划分类要求“已开树”；未点按钮 1 时也补上，保证四个计划直接可用
+	set_country_flag = BRG_start_tree_complete
+	# 世界事件：global flag
+	set_global_flag = south_african_war_happening
+	set_global_flag = IBW_happening
+	set_global_flag = RUS_West_Russian_unification
+	set_global_flag = oil_crisis_foreshocks
+	# 全球计划补给变量
+	set_variable = { var = BRGX_gp_supplies value = 300 }
+	add_political_power = 500
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 10000 }
+	add_equipment_to_stockpile = { type = support_equipment amount = 1000 }
+	# 清除全球计划冷却（country flag）
+	clr_country_flag = BRGX_gp_cd_global
+}
+
+### 3. 直接完成三个区域计划
+BRGX_cheat_complete_plans_effect = {
+	custom_effect_tooltip = BRGX_cheat_tt_complete_plans
+	set_country_flag = BRGX_plan_elefant_done
+	set_country_flag = BRGX_plan_kondor_done
+	set_country_flag = BRGX_plan_baer_done
+	set_country_flag = BRGX_plan_converged
+	set_country_flag = BRGX_gp_conference_open
+	set_country_flag = BRGX_gp_converged_seen
+	# 与 Global Plan 的完成计数保持一致，避免月度检查重复弹事件
+	set_variable = { var = BRGX_gp_completed_count value = 3 }
+	if = {
+		limit = { has_country_flag = BRGX_plan_wolf_done }
+		set_variable = { var = BRGX_gp_completed_count value = 4 }
+	}
+	add_political_power = 500
+}
+
+### 4. 解锁成功汇流
+BRGX_cheat_unlock_success_effect = {
+	custom_effect_tooltip = BRGX_cheat_tt_unlock_success
+	set_country_flag = BRGX_oc_crisis_resolved
+	# 变量不存在时 set_variable 会直接创建
+	set_variable = { var = BRG_ord_ordnung value = 60 }
+	set_variable = { var = BRG_ord_treue value = 60 }
+	set_variable = { var = BRG_ord_arbeit value = 60 }
+	# 整合层标记（扩展层未安装时也能被后续内容读取）
+	set_country_flag = BRGX_oe_converge_1
+	set_country_flag = BRGX_oe_converge_2
+	set_country_flag = BRGX_oe_converge_3
+	# 仅在扩展层已安装时尝试完成国策，避免单独加载时报未知国策
+	if = {
+		limit = { BRGX_cheat_ext_installed = yes }
+		if = {
+			limit = { NOT = { has_completed_focus = BRGX_oe_converge_1 } }
+			complete_national_focus = BRGX_oe_converge_1
+		}
+		if = {
+			limit = { NOT = { has_completed_focus = BRGX_oe_converge_2 } }
+			complete_national_focus = BRGX_oe_converge_2
+		}
+		if = {
+			limit = { NOT = { has_completed_focus = BRGX_oe_converge_3 } }
+			complete_national_focus = BRGX_oe_converge_3
+		}
+	}
+	set_country_flag = BRGX_success_ready
+	set_country_flag = BRGX_gp_conference_open
+}
+
+### 5. 直接结局：BRGX_ep.90 自带 A/B/C/取消，可重复测试
+BRGX_cheat_epilogue_effect = {
+	custom_effect_tooltip = BRGX_cheat_tt_epilogue
+	if = {
+		limit = { has_country_flag = BRGX_epilogue_loaded }
+		country_event = { id = BRGX_ep.90 }
+	}
+}
+
+### 6. 补给包
+BRGX_cheat_supply_effect = {
+	custom_effect_tooltip = BRGX_cheat_tt_supply
+	add_political_power = 500
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 10000 }
+	add_equipment_to_stockpile = { type = support_equipment amount = 1000 }
+	# Global Plan 已初始化时累加并夹到上限；未安装时直接创建变量
+	if = {
+		limit = { has_country_flag = BRGX_gp_initialized }
+		add_to_variable = { var = BRGX_gp_supplies value = 300 }
+		clamp_variable = { var = BRGX_gp_supplies min = 0 max = 300 }
+	}
+	else = {
+		set_variable = { var = BRGX_gp_supplies value = 300 }
+	}
+	add_stability = 0.03
+}
+
+### 7. 一键全开：按 1 → 2 → 3 → 4 顺序执行
+BRGX_cheat_all_effect = {
+	custom_effect_tooltip = BRGX_cheat_tt_all
+	BRGX_cheat_jump_tree_effect = yes
+	BRGX_cheat_unlock_plans_effect = yes
+	BRGX_cheat_complete_plans_effect = yes
+	BRGX_cheat_unlock_success_effect = yes
+}
+
+### 8. 跳到德国内战
+# 走 TNO 1.10.0c 原版链，而不是直接调用 GER_GCW_begin：
+#   - 四家（HGR/SGR/GGR/BGR）的领袖与内阁由 reich.36–39 的 promote_character 建立，
+#     history/countries/HGR - Heydrichs Germany.txt 里只有 HGR_Generic_Vacant，
+#     直接调 GER_GCW_begin 会得到没有领袖的交战方。
+#   - reich.23 带 fire_only_once，手动触发后，游戏开局 on_startup 排定的
+#     653 天那次会被自动拦掉，不会出现第二次内战。
+#   - 链内延迟是写死在事件里的（3/1/1/1/1/1/1/1 天），不覆盖 TNO 事件就无法压缩，
+#     所以只把第一环用 days = 0 立刻派出，其余交给原版链。
+# 已核对：reich.23 → reich.25 → reich.564 → reich.565 → reich.566
+#        → reich.36 → reich.37 → reich.38 → reich.39 → reich.10
+#        reich.10 的选项调用 GER_GCW_begin（TNO_GER_Germany_GCW_scripted_effects.txt:172）
+BRGX_cheat_jump_gcw_effect = {
+	custom_effect_tooltip = BRGX_cheat_tt_jump_gcw
+	log = "[GetDateText]: [Root.GetName]: BRGX_cheat_jump_gcw_effect"
+	if = {
+		limit = {
+			country_exists = GER
+			NOT = { has_global_flag = german_civil_war }
+			NOT = { has_global_flag = hitler_dead }
+		}
+		GER = {
+			country_event = { id = reich.23 days = 0 }
+		}
+		set_global_flag = BRGX_cheat_gcw_chain_started
+	}
+}
