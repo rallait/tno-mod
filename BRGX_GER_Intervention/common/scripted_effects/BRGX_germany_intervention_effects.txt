@@ -286,6 +286,13 @@ BRGX_gcw_hgr_keepalive = {
 					GCW_hidden_debuff_3
 					GCW_too_late_TOO_LATE
 				}
+				# TNO's HGR_civil_war tree registers only the bypassed opener, so the
+				# whole Burgundian branch is unreachable. Swap in our copy while the
+				# line is active; it reloads itself if anything resets the tree.
+				if = {
+					limit = { NOT = { has_focus_tree = BRGX_HGR_civil_war } }
+					load_focus_tree = BRGX_HGR_civil_war
+				}
 			}
 			# TNO also destroys one to three HGR divisions and trims its equipment
 			# every week. Replace part of that loss so the line can actually fight.
@@ -306,6 +313,93 @@ BRGX_gcw_hgr_keepalive = {
 				}
 			}
 		}
+		if = {
+			limit = { NOT = { has_country_flag = BRGX_hgr_pact_neutralized } }
+			BRGX_gcw_break_anti_heydrich_pact = yes
+		}
+	}
+}
+
+##################################################
+### Anti-Heydrich pact ###
+##################################################
+
+# The pact is triggered from on_state_control_changed whenever HGR grows too
+# large: speer.16 -> bormann.8 -> goering.8, with AI acceptance hardcoded at 100.
+# It white-peaces Bormann, Speer and Göring, puts them in one faction and turns
+# them all on Heydrich.
+#
+# We never touch those events or the other three countries' vanilla behaviour.
+# While Burgundy backs Heydrich we set anti_heydrich_pact_chain_begins, which
+# the vanilla trigger already checks, and dismantle any pact that formed before
+# our commitment. Dismantling without restoring the wars would stall the GCW, so
+# the three are put back at war with each other exactly as TNO's own
+# GER_GCW_off_a_fucker does when a pact member dies.
+#
+# Executed in BRG scope.
+BRGX_gcw_break_anti_heydrich_pact = {
+	log = "[GetDateText]: [Root.GetName]: BRGX_gcw_break_anti_heydrich_pact"
+	set_global_flag = anti_heydrich_pact_chain_begins
+	set_country_flag = BRGX_hgr_pact_neutralized
+
+	if = {
+		limit = { has_global_flag = anti_heydrich_pact_formed }
+		if = {
+			limit = { country_exists = SGR }
+			SGR = { dismantle_faction = yes }
+		}
+		else_if = {
+			limit = { country_exists = BGR }
+			BGR = { dismantle_faction = yes }
+		}
+
+		if = {
+			limit = {
+				country_exists = SGR
+				country_exists = BGR
+				NOT = { BGR = { has_war_with = SGR } }
+			}
+			BGR = { declare_war_on = { target = SGR type = civil_war } }
+		}
+		if = {
+			limit = {
+				country_exists = SGR
+				country_exists = GGR
+				NOT = { GGR = { has_war_with = SGR } }
+			}
+			GGR = { declare_war_on = { target = SGR type = civil_war } }
+		}
+		if = {
+			limit = {
+				country_exists = BGR
+				country_exists = GGR
+				NOT = { GGR = { has_war_with = BGR } }
+			}
+			GGR = { declare_war_on = { target = BGR type = civil_war } }
+		}
+		clr_global_flag = anti_heydrich_pact_formed
+	}
+
+	if = {
+		limit = { country_exists = BGR }
+		BGR = {
+			remove_ideas = Anti_Heydrich_Pact
+			clr_country_flag = anti_heydrich_pact
+		}
+	}
+	if = {
+		limit = { country_exists = SGR }
+		SGR = {
+			remove_ideas = Anti_Heydrich_Pact
+			clr_country_flag = anti_heydrich_pact
+		}
+	}
+	if = {
+		limit = { country_exists = GGR }
+		GGR = {
+			remove_ideas = Anti_Heydrich_Pact
+			clr_country_flag = anti_heydrich_pact
+		}
 	}
 }
 
@@ -316,10 +410,16 @@ BRGX_gcw_hgr_keepalive = {
 # Executed in BRG scope.
 BRGX_gcw_hgr_decisive_support_apply = {
 	log = "[GetDateText]: [Root.GetName]: BRGX_gcw_hgr_decisive_support_apply"
+	BRGX_gcw_break_anti_heydrich_pact = yes
 	if = {
 		limit = { country_exists = HGR }
 		HGR = {
 			set_country_flag = BRGX_hgr_decisive_support_applied
+
+			if = {
+				limit = { NOT = { has_focus_tree = BRGX_HGR_civil_war } }
+				load_focus_tree = BRGX_HGR_civil_war
+			}
 
 			add_ideas = {
 				BRGX_hgr_ss_zeal

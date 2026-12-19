@@ -149,6 +149,22 @@ for f in deps["ideas"]:
     if "\t\t" + f + " = {" not in tno_all:
         errors.append(f"MISSING TNO idea {f}")
 
+# 8b. focus trees
+mod_trees = set()
+for p in glob.glob(MOD + "/common/national_focus/*.txt"):
+    body = strip_comments(read(p))
+    for m in re.finditer(r"^\s*focus_tree = \{\s*\n\s*id = ([A-Za-z0-9_]+)", body, re.M):
+        mod_trees.add(m.group(1))
+    for m in re.finditer(r"^\tshared_focus = ([A-Za-z0-9_]+)$", body, re.M):
+        if ("id = " + m.group(1)) not in tno_all:
+            errors.append(f"UNKNOWN shared_focus {m.group(1)}")
+for t in mod_trees:
+    if re.search(r"^\tid = " + re.escape(t) + r"$", tno_all, re.M):
+        errors.append(f"COLLIDE focus_tree with TNO: {t}")
+for t in set(re.findall(r"load_focus_tree = ([A-Za-z0-9_]+)", mod_all)):
+    if t not in mod_trees and ("id = " + t) not in tno_all:
+        errors.append(f"UNKNOWN load_focus_tree {t}")
+
 # 9. gfx references
 gfx = ""
 for p in glob.glob(TNO + "/interface/**/*.gfx", recursive=True):

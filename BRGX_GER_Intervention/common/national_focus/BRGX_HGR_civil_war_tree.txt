@@ -1,0 +1,106 @@
+### BRGX - German Civil War Intervention ###
+### Heydrich civil-war focus tree, v1.2 ###
+###
+### TNO 1.10.0c ships the Burgundian branch as shared_focus entries in
+### common/national_focus/TNO_Germany_Heydrich_Shared.txt, but HGR_civil_war
+### (common/national_focus/TNO_Germany_Base.txt, lines 262-270) only registers
+### HGR_burgerkrieg. The branch is therefore dead content and AI Heydrich has
+### no focus growth at all during the civil war.
+###
+### This tree re-registers the original 80 shared focuses, rooted at
+### HGR_burgerkrieg, and is loaded onto HGR only while Burgundy backs him
+### (BRGX_hgr_decisive_support or BRGX_hgr_official_support). No TNO file is
+### overwritten and the other three contenders keep the vanilla tree.
+
+focus_tree = {
+	id = BRGX_HGR_civil_war
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = HGR
+		}
+	}
+	default = no
+	shared_focus = HGR_burgerkrieg
+	shared_focus = HGR_burgundische_SS
+	shared_focus = HGR_a_helping_hand
+	shared_focus = HGR_advisor_staff
+	shared_focus = HGR_combined_formations
+	shared_focus = HGR_burgundian_leaders
+	shared_focus = HGR_burgundian_knowledge
+	shared_focus = HGR_arms_drives
+	shared_focus = HGR_arms_pipeline
+	shared_focus = HGR_hallo_dietsland
+	shared_focus = HGR_anti_partisanship
+	shared_focus = HGR_for_the_true_fuhrer
+	shared_focus = HGR_rally_on_heydrich
+	shared_focus = HGR_only_for_germany
+	shared_focus = HGR_deutsch_SS
+	shared_focus = HGR_lesser_allies
+	shared_focus = HGR_purity
+	shared_focus = HGR_define_german
+	shared_focus = HGR_volunteer_divisions
+	shared_focus = HGR_fight_for_whats_right
+	shared_focus = HGR_for_a_stronger_germany
+	shared_focus = HGR_for_a_pure_germany
+	shared_focus = HGR_loot_pipeline
+	shared_focus = HGR_whats_yours_is_ours
+	shared_focus = HGR_Waffen_SS
+	shared_focus = HGR_all_the_sons_of_the_reich
+	shared_focus = HGR_recruitment_overdrive
+	shared_focus = HGR_friends_in_bohemia
+	shared_focus = HGR_over_the_mountains_high
+	shared_focus = HGR_allies_in_ostland
+	shared_focus = HGR_the_porous_border
+	shared_focus = HGR_deutsch_warriors_union
+	shared_focus = HGR_purity_where_we_can_find_it
+	shared_focus = HGR_a_dark_wave
+	shared_focus = HGR_the_swarm
+	shared_focus = HGR_pushed_on_knifepoint
+	shared_focus = HGR_the_commissariat
+	shared_focus = HGR_the_watchmen
+	shared_focus = HGR_who_watches_the_watchmen
+	shared_focus = HGR_for_the_dark_master
+	shared_focus = HGR_appease_himmler
+	shared_focus = HGR_stronger_together
+	shared_focus = HGR_struggle_for_support
+	shared_focus = HGR_last_minute_support
+	shared_focus = HGR_call_on_degrelle
+	shared_focus = HGR_rally_the_supporters
+	shared_focus = HGR_storm_brigades
+	shared_focus = HGR_the_SS_blitz
+	shared_focus = HGR_dark_armor
+	shared_focus = HGR_black_sun_rising
+	shared_focus = HGR_shy_from_the_light
+	shared_focus = HGR_close_the_blinds
+	shared_focus = HGR_we_must_outlast
+	shared_focus = HGR_do_or_die_brigades
+	shared_focus = HGR_military_preference
+	shared_focus = HGR_sons_of_the_SS
+	shared_focus = HGR_the_black_sisters
+	shared_focus = HGR_purity_in_the_reich_forevermore
+	shared_focus = HGR_restrict_the_militias
+	shared_focus = HGR_encourage_recruitment
+	shared_focus = HGR_penal_brigades
+	shared_focus = HGR_the_core
+	shared_focus = HGR_fight_for_survival
+	shared_focus = HGR_victory_or_death
+	shared_focus = HGR_under_the_fist
+	shared_focus = HGR_stretch_our_support
+	shared_focus = HGR_in_it_together
+	shared_focus = HGR_do_it_for_us
+	shared_focus = HGR_do_it_for_you
+	shared_focus = HGR_do_it_for_germany
+	shared_focus = HGR_three_thousand_spartans
+	shared_focus = HGR_recall_the_native_SS
+	shared_focus = HGR_national_brigades
+	shared_focus = HGR_liberation_brigades
+	shared_focus = HGR_anywhere_we_can_find_them
+	shared_focus = HGR_anywhere_we_can_arm_them
+	shared_focus = HGR_hold_it_together
+	shared_focus = HGR_walled_camps
+	shared_focus = HGR_no_way_in
+	shared_focus = HGR_no_way_out
+
+}

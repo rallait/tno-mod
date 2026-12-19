@@ -88,7 +88,9 @@ ideas = {
 				ai_focus_aggressive_factor = 0.15
 				# TNO's own GER_HGR_civil_war_offense hands HGR surrender_limit = 0.30,
 				# so Heydrich capitulates far earlier than the other contenders.
-				surrender_limit = -0.15
+				# -0.20 here plus -0.15 in the wartime economy spirit gives -0.35 net,
+				# which is 0.05 better than the other three rather than 0.15 worse.
+				surrender_limit = -0.20
 			}
 		}
 
@@ -125,6 +127,7 @@ ideas = {
 				fuel_gain_factor = 0.15
 				fuel_capacity_factor = 0.10
 				command_power_gain = 0.15
+				surrender_limit = -0.15
 			}
 		}
 	}

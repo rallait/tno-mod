@@ -1,5 +1,5 @@
 name="BRGX - German Civil War Intervention"
-version="1.1.0"
+version="1.2.0"
 tags={
 	"Gameplay"
 	"Alternative History"
