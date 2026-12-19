@@ -371,3 +371,10 @@
  ordensstaat_ext_ev.33.desc:0 "The last crate is sealed, numbered, registered, shelved and locked. §YThe Grandmaster signs across the seal, then orders the key melted down§!. The metal is cast into a paperweight, which sits on his desk holding down a blank progress chart.\n\nThe secretary asks whether a reopening procedure should be kept on file. The answer: the procedure is in article seven, and article seven was sealed with the rest.\n\nThe cost: the state still owns the plans. It no longer owns the procedure that starts them. From today it is an ordinary, difficult neighbour — at least in the version prepared for foreign consumption."
  ordensstaat_ext_ev.33.a:0 "Seal it; no reopening"
  ordensstaat_ext_ev.33.b:0 "Seal it, but keep a spare key"
+
+ # ===== Debug: focus tree self-check =====
+ ordensstaat_ext_debug_tree_info:0 "Debug: Check Focus Tree Loading"
+ ordensstaat_ext_debug_tree_info_desc:0 "Writes a log line and fires an information event. If the event fires, this mod's events folder has loaded; if the tree is still missing, the problem lies in common/national_focus loading or tree structure."
+ ordensstaat_ext.930.title:0 "Focus Tree Self-Check"
+ ordensstaat_ext.930.desc:0 "Target tree: §Ytno_burgundy_main§! (the same ID as TNO's tree). The expansion should contain §Y34§! focuses: the root 'The Will of the Grandmaster' at (2,4), branches A–E from y=4 to y=10, and the convergence section on the right.\n\nIf you can see this event, this mod's event files loaded. If the expansion branch is still missing, check: 1) this mod is loaded after TNO; 2) you are not on an old save (focus trees only reload on a new campaign); 3) logs/error.log for anything mentioning tno_burgundy."
+ ordensstaat_ext.930.a:0 "Understood."
