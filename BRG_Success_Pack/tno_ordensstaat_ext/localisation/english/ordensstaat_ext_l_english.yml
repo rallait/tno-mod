@@ -176,6 +176,8 @@
  ordensstaat_ext_nuclear_desc:0 "Enrichment, testing, and deterrence."
 
  # ===== Decisions =====
+ ordensstaat_ext_debug_unlock_branch:0 "Debug: Open the Extended Branch"
+ ordensstaat_ext_debug_unlock_branch_desc:0 "Sets BRG_start_tree and BRG_start_tree_complete so the extended branch appears immediately. If the branch still does not show after this, the fault is in the tree structure or load order, not in the unlock conditions."
  ordensstaat_ext_ss_inspection:0 "SS Inspection"
  ordensstaat_ext_ss_inspection_desc:0 "Inspectors move into every bureau with unsigned notebooks. After 30 days stability rises by 2%. They change nothing; they simply teach everyone to speak in shorter sentences."
  ordensstaat_ext_bureaucratic_purge:0 "Bureaucratic Purge"

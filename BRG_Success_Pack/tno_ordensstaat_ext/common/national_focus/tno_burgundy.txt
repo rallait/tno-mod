@@ -25,18 +25,20 @@ focus_tree = {
 	focus = {
 		id = ordensstaat_ext_will_of_the_grandmaster
 		icon = GFX_focus_BRG_heil_himmler
-		relative_position_id = BRG_unter_der_schwarzen_sonne
-		offset = { x = 31 y = 0 }
+		x = 37
+		y = -5
 		cost = 5
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
+				has_country_flag = BRG_start_tree
 				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		available = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
+				has_country_flag = BRG_start_tree
 				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
@@ -44,6 +46,7 @@ focus_tree = {
 			add_political_power = 25
 			add_stability = 0.02
 			set_country_flag = ordensstaat_ext_will_completed
+			set_country_flag = ordensstaat_ext_legacy_ops_bypassed
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -58,7 +61,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
@@ -80,7 +84,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_knights_codex }
@@ -98,7 +103,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_ss_oversight }
@@ -117,7 +123,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_succession_law }
@@ -136,7 +143,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_youth_education }
@@ -154,7 +162,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_black_sun_propaganda }
@@ -174,7 +183,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
@@ -193,7 +203,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_ss_expansion }
@@ -230,7 +241,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_ss_expansion }
@@ -255,7 +267,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_border_fortification }
@@ -275,7 +288,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_general_mobilization }
@@ -295,7 +309,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
@@ -313,7 +328,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_autarky }
@@ -338,7 +354,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_wallonian_industry }
@@ -356,7 +373,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_forced_labor }
@@ -378,7 +396,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_rationing }
@@ -400,7 +419,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
@@ -419,7 +439,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_ss_foreign_branches }
@@ -441,7 +462,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_ss_foreign_branches }
@@ -469,7 +491,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_low_countries }
@@ -489,7 +512,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_nordic_contacts }
@@ -509,7 +533,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
@@ -534,7 +559,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = ordensstaat_ext_nuclear_team }
@@ -553,7 +579,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = BRGX_oe_atom_threshold }
@@ -572,7 +599,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = BRGX_oe_atom_threshold }
@@ -591,15 +619,31 @@ focus_tree = {
 		offset = { x = 26 y = 0 }
 		cost = 7
 		visible = {
-			OR = {
-				has_country_flag = BRGX_plan_elefant_done
-				has_country_flag = BRGX_plan_kondor_done
-				has_country_flag = BRGX_plan_baer_done
-				has_country_flag = BRGX_plan_wolf_done
+			AND = {
+				OR = {
+					has_country_flag = BRG_start_tree_complete
+					has_country_flag = BRG_start_tree
+					has_completed_focus = BRG_unter_der_schwarzen_sonne
+				}
+				OR = {
+					has_completed_focus = ordensstaat_ext_cabinet_reshuffle
+					has_completed_focus = ordensstaat_ext_civil_defense
+					has_completed_focus = BRGX_oe_war_econ_transition
+					has_completed_focus = ordensstaat_ext_black_international_conference
+					has_completed_focus = BRGX_oe_second_strike
+					has_completed_focus = BRGX_oe_bargain
+				}
 			}
+		}
+		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
+		available = {
 			OR = {
-				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_completed_focus = ordensstaat_ext_cabinet_reshuffle
+				has_completed_focus = ordensstaat_ext_civil_defense
+				has_completed_focus = BRGX_oe_war_econ_transition
+				has_completed_focus = ordensstaat_ext_black_international_conference
+				has_completed_focus = BRGX_oe_second_strike
+				has_completed_focus = BRGX_oe_bargain
 			}
 		}
 		completion_reward = {
@@ -616,16 +660,13 @@ focus_tree = {
 		offset = { x = 0 y = 1 }
 		cost = 7
 		visible = {
-			has_country_flag = BRGX_oc_crisis_resolved
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = BRGX_oe_converge_1 }
-		available = {
-			has_country_flag = BRGX_oc_crisis_resolved
-		}
 		completion_reward = {
 			add_political_power = 50
 			add_stability = 0.02
@@ -641,25 +682,12 @@ focus_tree = {
 		cost = 8
 		visible = {
 			OR = {
-				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_baer_done }
-				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_wolf_done }
-				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_baer_done has_country_flag = BRGX_plan_wolf_done }
-				AND = { has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_baer_done has_country_flag = BRGX_plan_wolf_done }
-			}
-			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = BRGX_oe_converge_2 }
-		available = {
-			OR = {
-				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_baer_done }
-				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_wolf_done }
-				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_baer_done has_country_flag = BRGX_plan_wolf_done }
-				AND = { has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_baer_done has_country_flag = BRGX_plan_wolf_done }
-			}
-		}
 		completion_reward = {
 			add_political_power = 75
 			add_stability = 0.03
@@ -676,7 +704,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = BRGX_oe_converge_3 }
@@ -696,7 +725,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = BRGX_oe_converge_3 }
@@ -716,7 +746,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = BRGX_oe_charter }
@@ -736,7 +767,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = BRGX_oe_amnesty }
@@ -755,7 +787,8 @@ focus_tree = {
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
-				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+				has_country_flag = BRG_start_tree
+				has_completed_focus = BRG_unter_der_schwarzen_sonne
 			}
 		}
 		prerequisite = { focus = BRGX_oe_archive }

@@ -176,6 +176,8 @@
  ordensstaat_ext_nuclear_desc:0 "浓缩、试验与威慑。"
 
  # ===== 决议 =====
+ ordensstaat_ext_debug_unlock_branch:0 "开挂：打开扩展分支"
+ ordensstaat_ext_debug_unlock_branch_desc:0 "强制设置 BRG_start_tree 与 BRG_start_tree_complete，让扩展国策分支立刻出现。如果点了它分支仍然不显示，问题在树结构或加载顺序，而不在解锁条件。"
  ordensstaat_ext_ss_inspection:0 "党卫军巡查"
  ordensstaat_ext_ss_inspection_desc:0 "监察官带着不署名的笔记本进驻各局。30 天后稳定度 +2%——他们什么都没改，只是让所有人把话说短了。"
  ordensstaat_ext_bureaucratic_purge:0 "官僚整肃"

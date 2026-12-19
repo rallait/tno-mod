@@ -1,6 +1,6 @@
 # 勃艮第成功线 全链整合包 —— 校验报告
 
-日期：2026-12-19（第 6 版：替换国策树返工包 + 全包 idea 图标审计）
+日期：2026-12-19（第 7 版：替换国策树显示修复包，含 TNO 政治树覆盖）
 基准：TNO 1.10.0c / HOI4 1.20.*（`supported_version = "1.20.*"`）
 性质：**纯静态校验**。本环境没有 HOI4 客户端，**没有做任何游戏内测试**，
 所有结论均来自脚本解析与字符串链路追踪。
@@ -13,18 +13,20 @@
 | --- | --- |
 | 7 个子模组全部解包成功，均为「根 `.mod` + 同名文件夹」 | 通过 |
 | 无多余嵌套层级（无需修正目录） | 通过 |
-| 脚本语法（花括号/引号平衡、`if` 必带 `limit`） | 68 个脚本文件，0 处错误 |
+| 脚本语法（花括号/引号平衡、`if` 必带 `limit`） | 69 个脚本文件，0 处错误 |
 | 跨子模组重复 ID（focus / event / decision / idea / scripted effect / trigger / opinion / loc key） | 0 |
-| 中英 loc 键覆盖（每个新 ID 都有 `.t`/`.d`/选项文本） | 754 / 754，0 缺失 |
+| 中英 loc 键覆盖（每个新 ID 都有 `.t`/`.d`/选项文本） | 756 / 756，0 缺失 |
 | UTF-8 BOM / CRLF | 通过（统一 LF） |
-| 全链 flag 校验 111 项 | 107 通过，4 项不通过 |
+| 全链 flag 校验 119 项 | 112 通过，7 项不通过 |
 | 3 处跨子模组不一致（第 2 版） | 已修复（见 §4.1–4.3） |
 | 德国内战干涉 v1.2.1 并网 | 通过；新树分配条件已收口（见 §4.5），仍有 1 项违禁词命中与 2 项无法静态确认（见 §4.6） |
-| tno_ordensstaat_ext 返工包 | 已替换（SHA1 核对通过）；34 个国策全改相对坐标，converge 外部读取复查通过（见 §4.7.1） |
-| 全包 idea 图标审计 | 81 个 idea 全部有 `picture`；修复 4 处重复前缀；31 个图标待 TNO 核对（见 §4.7.2） |
+| tno_ordensstaat_ext 显示修复包 | 已替换（SHA1 核对通过）；根节点改绝对坐标、34 个 visible、4 段 bypass（见 §4.8） |
+| converge 外部联动 | **已断开**：不再读 `BRGX_plan_*` / `BRGX_oc_*`，改为只看本树内部国策（见 §4.8.3） |
+| 全包 idea 图标审计 | 81 个 idea 全部有 `picture`，0 缺失；31 个图标待 TNO 核对（见 §4.7.2） |
 | 可交付 | 是 |
 
-剩余 4 项不通过全部是关键词的字面命中：
+剩余 7 项不通过分两类：**3 项是 converge 外部联动被上游取消**（行为变化，见 §4.8.3），
+**4 项是关键词字面命中**：
 
 | 命中 | 数量 | 性质 |
 | --- | --- | --- |
@@ -38,7 +40,7 @@
 
 | 子模组 | 版本 | zip 结构 | 根 `.mod` | `descriptor.mod` | `supported_version` | `dependencies` | `replace_path` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| tno_ordensstaat_ext | 返工版 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/tno_ordensstaat_ext"` | ✔ | 1.20.* | TNO | 无 |
+| tno_ordensstaat_ext | 显示修复版 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/tno_ordensstaat_ext"` | ✔ | 1.20.* | TNO | 无 |
 | BRGX_Global_Plan | 0.1.0 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/BRGX_Global_Plan"` | ✔（已补 `path`） | 1.20.* | TNO | 无 |
 | brg_ordnung | 1.0.0 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/brg_ordnung"` | ✔ | 1.20.* | TNO | 无 |
 | brg_ordnung_legacy_hide | 1.0.0 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/brg_ordnung_legacy_hide"` | ✔ | 1.20.* | TNO + BRG Ordnung (Core) | 无 |

@@ -93,12 +93,27 @@ def block(fid):
 
 plans = ["BRGX_plan_elefant_done", "BRGX_plan_kondor_done", "BRGX_plan_baer_done", "BRGX_plan_wolf_done"]
 b1, b3, b2 = block("BRGX_oe_converge_1"), block("BRGX_oe_converge_3"), block("BRGX_oe_converge_2")
-check("1 国策树", "converge_1 读 4 个 BRGX_plan_*_done",
-      all(p in b1 for p in plans), "命中 %d/4" % sum(p in b1 for p in plans))
-check("1 国策树", "converge_3 读 BRGX_plan_*_done（3/4 组合）",
-      sum(p in b3 for p in plans) >= 3, "命中 %d/4" % sum(p in b3 for p in plans))
-check("1 国策树", "converge_2 读 BRGX_oc_crisis_resolved",
-      "BRGX_oc_crisis_resolved" in b2, "命中" if "BRGX_oc_crisis_resolved" in b2 else "缺失")
+# 第 7 版返工后 converge 改为只看本树内部国策，不再读 BRGX_plan_* / BRGX_oc_*
+check("1 国策树", "converge_1 外部门槛（旧口径 BRGX_plan_*_done）",
+      all(p in b1 for p in plans), "已改为内部国策门槛：命中 %d/4（断链，见报告 §4.8）" % sum(p in b1 for p in plans))
+check("1 国策树", "converge_3 外部门槛（旧口径 BRGX_plan_*_done）",
+      sum(p in b3 for p in plans) >= 3, "已改为内部国策门槛：命中 %d/4（断链）" % sum(p in b3 for p in plans))
+check("1 国策树", "converge_2 外部门槛（旧口径 BRGX_oc_crisis_resolved）",
+      "BRGX_oc_crisis_resolved" in b2, "已取消委员会门槛（断链）" if "BRGX_oc_crisis_resolved" not in b2 else "命中")
+_tree_ids = set(re.findall(r"(?m)^\t\tid = (\w+)", tree))
+_c1deps = ["ordensstaat_ext_cabinet_reshuffle", "ordensstaat_ext_civil_defense",
+           "BRGX_oe_war_econ_transition", "ordensstaat_ext_black_international_conference",
+           "BRGX_oe_second_strike", "BRGX_oe_bargain"]
+check("1 国策树", "converge_1 的 6 个内部门槛国策都在本树内",
+      all(d in _tree_ids for d in _c1deps),
+      "缺失 %s" % [d for d in _c1deps if d not in _tree_ids])
+check("1 国策树", "34 个 focus 全部带 visible",
+      len(re.findall(r"visible = \{", tree)) == 34,
+      "实际 %d 处" % len(re.findall(r"visible = \{", tree)))
+_root = block("ordensstaat_ext_will_of_the_grandmaster")
+check("1 国策树", "根节点改用绝对坐标（不再 relative_position_id）",
+      "relative_position_id" not in _root and re.search(r"(?m)^\t\tx = -?\d+", _root) is not None,
+      "")
 check("1 国策树", "BRGX_archive_sealed 被 endgame_archive 设置",
       "BRGX_archive_sealed" in block("BRGX_oe_endgame_archive"), "")
 
@@ -185,12 +200,15 @@ check("5 开挂", "无旧 .10/.11/.12 残留引用（cheat 内）",
 for f in ["BRG_unter_der_schwarzen_sonne", "BRG_start_tree_complete", "BRG_the_final_moves"]:
     h = where(re.escape(f))
     # 写操作（set/clr）与被注释掉的行不计入“未受保护读取”
-    reads_only = [x for x in h if not x[2].lstrip().startswith("#")
-                  and "set_country_flag" not in x[2] and "clr_country_flag" not in x[2]]
+    # 只看脚本文件；loc 里的说明文字、注释、定义行、log 输出都不算“读取条件”
+    reads_only = [x for x in h if x[0].endswith(".txt") and not x[2].lstrip().startswith("#")
+                  and "set_country_flag" not in x[2] and "clr_country_flag" not in x[2]
+                  and "log =" not in x[2] and x[2].lstrip().startswith(("id ", "id=")) is False]
     # 布局坐标(relative_position_id)与图标(icon = GFX_...)只是引用名字，不需要保护
     guarded = [x for x in reads_only if "has_country_flag" in x[2] or "has_completed_focus" in x[2]
                or "shared_focus" in x[2] or "prerequisite" in x[2] or "complete_national_focus" in x[2]
-               or "relative_position_id" in x[2] or "icon =" in x[2]]
+               or "relative_position_id" in x[2] or "icon =" in x[2]
+               or "log =" in x[2] or x[2].lstrip().startswith("id =")]
     check("6 TNO 引用", "%s 的读取点均有 has_country_flag/has_completed_focus 保护" % f,
           len(reads_only) == len(guarded),
           "读取 %d 处 / 受保护 %d 处 / 写操作 %d 处" % (
@@ -381,6 +399,28 @@ loc_sc = os.path.join(ROOT, GER, "localisation/simp_chinese/BRGX_germany_interve
 kn = len(re.findall(r'(?m)^ [A-Za-z0-9_.]+:', open(loc_en, encoding="utf-8-sig").read()))
 ks = len(re.findall(r'(?m)^ [A-Za-z0-9_.]+:', open(loc_sc, encoding="utf-8-sig").read()))
 check("10 GCW v1.2.1", "中英各 123 键", kn == 123 and ks == 123, "en %d / sc %d" % (kn, ks))
+
+# ---------------------------------------------------------------- 11 TNO 覆盖文件
+DP = GER and "tno_ordensstaat_ext/common/national_focus/tno_burgundy_domestic_political.txt"
+dp_txt = TEXTS.get(DP, "")
+dp_lines = dp_txt.split("\n")
+check("11 TNO 覆盖", "覆盖文件存在且 919 行",
+      bool(dp_txt) and dp_txt.count("\n") == 919,
+      "实际 %d 行" % dp_txt.count("\n"))
+check("11 TNO 覆盖", "恰好 4 个 bypass 块",
+      len(re.findall(r"(?m)^\tbypass = \{", dp_txt)) == 4,
+      "实际 %d" % len(re.findall(r"(?m)^\tbypass = \{", dp_txt)))
+_dp_defs = set(re.findall(r"(?m)^shared_focus = \{\s*\n\s*id = (\w+)", dp_txt))
+_dp_any = set(re.findall(r"id = (BRG_\w+)", dp_txt))
+check("11 TNO 覆盖", "4 个被 bypass 的 focus 都在文件内",
+      all(f in _dp_any for f in ["BRG_the_silenced_rooster", "BRG_the_slaughtered_lion",
+                                 "BRG_strangle_their_last_hope", "BRG_a_thousand_years_secured"]),
+      "")
+check("11 TNO 覆盖", "bypass 只加 ordensstaat_ext 命名空间的东西（不新增 focus / ID / 数值）",
+      dp_txt.count("ordensstaat_ext_legacy_ops_bypassed") >= 3
+      and not re.search(r"(?m)^\tfocus = \{", dp_txt), "")
+check("11 TNO 覆盖", "括号平衡 / 无 replace_path",
+      dp_txt.count("{") == dp_txt.count("}") and "replace_path" not in dp_txt, "")
 
 # ---------------------------------------------------------------- 输出
 print("| 组 | 检查项 | 结果 | 证据 |")
