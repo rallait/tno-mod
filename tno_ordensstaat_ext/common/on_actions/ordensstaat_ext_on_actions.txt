@@ -1,11 +1,13 @@
 on_actions = {
 	# 开局给勃艮第加上“僵化行政”负面精神，供“骑士团法典”国策移除
+	# 同时关闭 TNO 旧调查机制的强制 GUI 提示（调查板本身保留，玩家仍可主动打开）
 	on_startup = {
 		effect = {
 			if = {
 				limit = { exists = BRG }
 				BRG = {
 					add_ideas = ordensstaat_ext_idea_rigid_administration
+					set_country_flag = ordensstaat_ext_legacy_gui_off
 				}
 			}
 		}

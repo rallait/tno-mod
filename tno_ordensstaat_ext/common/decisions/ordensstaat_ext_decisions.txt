@@ -1,4 +1,22 @@
 ordensstaat_ext_internal = {
+	# 开挂：强制解锁扩展国策分支。若点了这个仍看不到新树，问题在树结构/加载顺序，而不是解锁条件。
+	ordensstaat_ext_debug_unlock_branch = {
+		cost = 0
+		visible = { original_tag = BRG }
+		available = {
+			OR = {
+				NOT = { has_country_flag = BRG_start_tree }
+				NOT = { has_country_flag = BRG_start_tree_complete }
+			}
+		}
+		complete_effect = {
+			set_country_flag = BRG_start_tree
+			set_country_flag = BRG_start_tree_complete
+			set_country_flag = ordensstaat_ext_legacy_ops_bypassed
+			TNO_BRG_domestic_tree_swap = yes
+		}
+	}
+
 	ordensstaat_ext_ss_inspection = {
 		cost = 25
 		days_remove = 30
