@@ -1,0 +1,281 @@
+{
+  "ideas": 81,
+  "missing": [],
+  "rows": [
+    {
+      "picture": "BRG_army",
+      "count": 6,
+      "modules": [
+        "BRGX_GER_Intervention",
+        "brg_ordnung",
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_bunker",
+      "count": 2,
+      "modules": [
+        "BRGX_GER_Intervention",
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_burgundian_education",
+      "count": 1,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_generic",
+      "count": 7,
+      "modules": [
+        "BRGX_Epilogue",
+        "BRGX_Global_Plan",
+        "brg_ordnung",
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_government",
+      "count": 9,
+      "modules": [
+        "BRGX_Epilogue",
+        "BRGX_GER_Intervention",
+        "brg_ordnung",
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_industry",
+      "count": 5,
+      "modules": [
+        "BRGX_GER_Intervention",
+        "brg_ordnung",
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_iron_fist",
+      "count": 4,
+      "modules": [
+        "BRGX_Epilogue",
+        "brg_ordnung"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_nuclear",
+      "count": 5,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_purge_the_rot",
+      "count": 3,
+      "modules": [
+        "brg_ordnung"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_rigorous_spartanism",
+      "count": 2,
+      "modules": [
+        "brg_ordnung"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_the_bunkers",
+      "count": 3,
+      "modules": [
+        "brg_ordnung",
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_the_burgundian_abwehr",
+      "count": 2,
+      "modules": [
+        "brg_ordnung",
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_the_shadow_economy",
+      "count": 1,
+      "modules": [
+        "BRGX_GER_Intervention"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_the_shadow_state",
+      "count": 5,
+      "modules": [
+        "brg_ordnung",
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "BRG_the_three_realms",
+      "count": 4,
+      "modules": [
+        "BRGX_Epilogue",
+        "brg_ordnung",
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_attache",
+      "count": 2,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_breakneck_industrialization",
+      "count": 1,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_broken_supply_lines",
+      "count": 2,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_bureaucracy_purged",
+      "count": 1,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_economic_control",
+      "count": 2,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_fired_officials",
+      "count": 1,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_german_advisors",
+      "count": 1,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_intelligence_leaks",
+      "count": 1,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_international_diplomacy",
+      "count": 3,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_ministry_reorganizations",
+      "count": 1,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_ministry_strengthened",
+      "count": 1,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_planned_economy",
+      "count": 1,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_scales",
+      "count": 1,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_social_rights_3",
+      "count": 1,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_token_soldiers",
+      "count": 1,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    },
+    {
+      "picture": "generic_wheels_of_labor",
+      "count": 2,
+      "modules": [
+        "tno_ordensstaat_ext"
+      ],
+      "own": false
+    }
+  ],
+  "own_gfx": [],
+  "by_mod": {
+    "tno_ordensstaat_ext": 43,
+    "BRGX_Global_Plan": 4,
+    "brg_ordnung": 23,
+    "BRGX_Epilogue": 4,
+    "BRGX_GER_Intervention": 7,
+    "brg_ordnung_legacy_hide": 0,
+    "BRGX_Cheat": 0
+  }
+}

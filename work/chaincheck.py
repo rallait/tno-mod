@@ -187,8 +187,10 @@ for f in ["BRG_unter_der_schwarzen_sonne", "BRG_start_tree_complete", "BRG_the_f
     # 写操作（set/clr）与被注释掉的行不计入“未受保护读取”
     reads_only = [x for x in h if not x[2].lstrip().startswith("#")
                   and "set_country_flag" not in x[2] and "clr_country_flag" not in x[2]]
+    # 布局坐标(relative_position_id)与图标(icon = GFX_...)只是引用名字，不需要保护
     guarded = [x for x in reads_only if "has_country_flag" in x[2] or "has_completed_focus" in x[2]
-               or "shared_focus" in x[2] or "prerequisite" in x[2] or "complete_national_focus" in x[2]]
+               or "shared_focus" in x[2] or "prerequisite" in x[2] or "complete_national_focus" in x[2]
+               or "relative_position_id" in x[2] or "icon =" in x[2]]
     check("6 TNO 引用", "%s 的读取点均有 has_country_flag/has_completed_focus 保护" % f,
           len(reads_only) == len(guarded),
           "读取 %d 处 / 受保护 %d 处 / 写操作 %d 处" % (

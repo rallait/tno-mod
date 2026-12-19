@@ -1,13 +1,13 @@
 | 组 | 检查项 | 结果 | 证据 |
 | --- | --- | --- | --- |
-| 1 国策树 | focus BRGX_oe_converge_1 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:459 |
-| 1 国策树 | focus BRGX_oe_converge_2 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:481 |
-| 1 国策树 | focus BRGX_oe_converge_3 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:502 |
-| 1 国策树 | focus BRGX_oe_charter 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:565 |
-| 1 国策树 | focus BRGX_oe_recognition 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:580 |
-| 1 国策树 | focus BRGX_oe_amnesty 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:595 |
-| 1 国策树 | focus BRGX_oe_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:610 |
-| 1 国策树 | focus BRGX_oe_endgame_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:625 |
+| 1 国策树 | focus BRGX_oe_converge_1 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:588 |
+| 1 国策树 | focus BRGX_oe_converge_2 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:613 |
+| 1 国策树 | focus BRGX_oe_converge_3 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:637 |
+| 1 国策树 | focus BRGX_oe_charter 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:671 |
+| 1 国策树 | focus BRGX_oe_recognition 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:691 |
+| 1 国策树 | focus BRGX_oe_amnesty 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:711 |
+| 1 国策树 | focus BRGX_oe_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:731 |
+| 1 国策树 | focus BRGX_oe_endgame_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:750 |
 | 1 国策树 | converge_1 读 4 个 BRGX_plan_*_done | PASS | 命中 4/4 |
 | 1 国策树 | converge_3 读 BRGX_plan_*_done（3/4 组合） | PASS | 命中 4/4 |
 | 1 国策树 | converge_2 读 BRGX_oc_crisis_resolved | PASS | 命中 |
@@ -58,8 +58,8 @@
 | 5 开挂 | 按钮写入 BRGX_oe_converge_2 与上游一致 | PASS |  |
 | 5 开挂 | 按钮写入 BRGX_oe_converge_3 与上游一致 | PASS |  |
 | 5 开挂 | 无旧 .10/.11/.12 残留引用（cheat 内） | PASS | cheat 内命中 0 |
-| 6 TNO 引用 | BRG_unter_der_schwarzen_sonne 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 6 处 / 受保护 6 处 / 写操作 1 处 |
-| 6 TNO 引用 | BRG_start_tree_complete 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 4 处 / 受保护 4 处 / 写操作 3 处 |
+| 6 TNO 引用 | BRG_unter_der_schwarzen_sonne 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 8 处 / 受保护 8 处 / 写操作 1 处 |
+| 6 TNO 引用 | BRG_start_tree_complete 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 37 处 / 受保护 37 处 / 写操作 3 处 |
 | 6 TNO 引用 | BRG_the_final_moves 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 0 处 / 受保护 0 处 / 写操作 0 处 |
 | 7 违禁扫描 | end_game = 0 | PASS | 0 命中 |
 | 7 违禁扫描 | declare_war_on = 0 | **FAIL** | BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:362; BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:370; BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:378 |

@@ -6,7 +6,7 @@ ideas = {
 		BRGX_gp_admin_elefant = {
 			allowed = { always = yes }
 			allowed_civil_war = { always = yes }
-			picture = GFX_idea_BRG_generic
+			picture = BRG_generic
 			modifier = {
 				political_power_gain = -0.03
 				consumer_goods_factor = 0.01
@@ -15,7 +15,7 @@ ideas = {
 		BRGX_gp_admin_kondor = {
 			allowed = { always = yes }
 			allowed_civil_war = { always = yes }
-			picture = GFX_idea_BRG_generic
+			picture = BRG_generic
 			modifier = {
 				political_power_gain = -0.03
 				consumer_goods_factor = 0.01
@@ -24,7 +24,7 @@ ideas = {
 		BRGX_gp_admin_baer = {
 			allowed = { always = yes }
 			allowed_civil_war = { always = yes }
-			picture = GFX_idea_BRG_generic
+			picture = BRG_generic
 			modifier = {
 				political_power_gain = -0.04
 				consumer_goods_factor = 0.015
@@ -33,7 +33,7 @@ ideas = {
 		BRGX_gp_admin_wolf = {
 			allowed = { always = yes }
 			allowed_civil_war = { always = yes }
-			picture = GFX_idea_BRG_generic
+			picture = BRG_generic
 			modifier = {
 				political_power_gain = -0.04
 				consumer_goods_factor = 0.015

@@ -18,16 +18,16 @@ focus_tree = {
 
 	# ==========================================================
 	# 子模组扩展：大团长之下（34 个国策）
-	# 独立区域，位于原树左侧，不遮挡任何 TNO 原有国策
+	# 位于 TNO 勃艮第原树右侧空区，A-E 分支纵向排开，F 为收束与封存
+	# 全部节点以 relative_position_id 锚定，开局不显示
 	# ==========================================================
-
-	# 起点：大团长的意志（2 天）
+	# 起点：大团长的意志（35 天）
 	focus = {
 		id = ordensstaat_ext_will_of_the_grandmaster
 		icon = GFX_focus_BRG_heil_himmler
-		x = -40
-		y = 0
-		cost = 0.2857
+		relative_position_id = BRG_unter_der_schwarzen_sonne
+		offset = { x = 31 y = 0 }
+		cost = 5
 		visible = {
 			OR = {
 				has_country_flag = BRG_start_tree_complete
@@ -51,10 +51,16 @@ focus_tree = {
 	# ===== A 内政 =====
 	focus = {
 		id = ordensstaat_ext_knights_codex
-		icon = GFX_focus_generic_constitution
-		x = -50
-		y = 1
-		cost = 1.0
+		icon = GFX_focus_BRG_the_burgundian_system
+		relative_position_id = ordensstaat_ext_will_of_the_grandmaster
+		offset = { x = 0 y = 1 }
+		cost = 5
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
 		completion_reward = {
 			if = {
@@ -65,26 +71,36 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_ss_oversight
-		icon = GFX_focus_generic_espionage
-		x = -50
-		y = 2
-		cost = 1.0
+		icon = GFX_focus_BRG_a_mole_in_every_headquarters
+		relative_position_id = ordensstaat_ext_knights_codex
+		offset = { x = 0 y = 1 }
+		cost = 5
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_knights_codex }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_ss_oversight
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_succession_law
-		icon = GFX_focus_generic_call_the_council_to_order
-		x = -50
-		y = 3
-		cost = 1.5
+		icon = GFX_focus_BRG_absolute_loyalty
+		relative_position_id = ordensstaat_ext_ss_oversight
+		offset = { x = 0 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_ss_oversight }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_succession_secured
@@ -92,13 +108,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_youth_education
-		icon = GFX_focus_generic_education_reform
-		x = -50
-		y = 4
-		cost = 1.5
+		icon = GFX_focus_BRG_bildungsprogramm
+		relative_position_id = ordensstaat_ext_succession_law
+		offset = { x = 0 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_succession_law }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_youth_education
@@ -106,26 +127,36 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_black_sun_propaganda
-		icon = GFX_focus_generic_broadcast_propaganda
-		x = -50
-		y = 5
-		cost = 1.0
+		icon = GFX_focus_BRG_unter_der_schwarzen_sonne
+		relative_position_id = ordensstaat_ext_youth_education
+		offset = { x = 0 y = 1 }
+		cost = 5
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_youth_education }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_black_sun_propaganda
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_cabinet_reshuffle
-		icon = GFX_focus_generic_administration
-		x = -50
-		y = 6
-		cost = 1.5
+		icon = GFX_focus_BRG_the_burgundian_diet
+		relative_position_id = ordensstaat_ext_black_sun_propaganda
+		offset = { x = 0 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_black_sun_propaganda }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_expanded_cabinet
@@ -136,10 +167,16 @@ focus_tree = {
 	# ===== B 军事 =====
 	focus = {
 		id = ordensstaat_ext_ss_expansion
-		icon = GFX_focus_generic_new_model_army
-		x = -45
-		y = 1
-		cost = 1.5
+		icon = GFX_focus_BRG_the_spartan_phalanx
+		relative_position_id = ordensstaat_ext_will_of_the_grandmaster
+		offset = { x = 5 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
 		completion_reward = {
 			add_army_experience = 25
@@ -147,13 +184,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 2 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_border_fortification
 		icon = GFX_focus_generic_fortify_the_border
-		x = -45
-		y = 2
-		cost = 2.0
+		relative_position_id = ordensstaat_ext_ss_expansion
+		offset = { x = 0 y = 1 }
+		cost = 7
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_ss_expansion }
 		mutually_exclusive = { focus = ordensstaat_ext_panzer_lehr }
 		completion_reward = {
@@ -179,13 +221,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 2 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_panzer_lehr
-		icon = GFX_focus_generic_tank_warfare
-		x = -45
-		y = 2
-		cost = 2.0
+		icon = GFX_focus_BRG_standardized_equipment
+		relative_position_id = ordensstaat_ext_ss_expansion
+		offset = { x = 2 y = 1 }
+		cost = 7
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_ss_expansion }
 		mutually_exclusive = { focus = ordensstaat_ext_border_fortification }
 		completion_reward = {
@@ -199,13 +246,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 2 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_general_mobilization
-		icon = GFX_focus_generic_army_officers
-		x = -45
-		y = 4
-		cost = 1.5
+		icon = GFX_focus_generic_ramp_up_military_production
+		relative_position_id = ordensstaat_ext_border_fortification
+		offset = { x = 1 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_border_fortification }
 		prerequisite = { focus = ordensstaat_ext_panzer_lehr }
 		completion_reward = {
@@ -214,13 +266,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 2 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_civil_defense
 		icon = GFX_focus_generic_change_law_enforcement
-		x = -45
-		y = 5
-		cost = 1.5
+		relative_position_id = ordensstaat_ext_general_mobilization
+		offset = { x = 0 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_general_mobilization }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_civil_defense
@@ -231,23 +288,34 @@ focus_tree = {
 	# ===== C 战争经济 =====
 	focus = {
 		id = ordensstaat_ext_autarky
-		icon = GFX_focus_generic_a_streamlined_economy
-		x = -40
-		y = 1
-		cost = 1.5
+		icon = GFX_focus_generic_an_economy_for_the_modern_age
+		relative_position_id = ordensstaat_ext_will_of_the_grandmaster
+		offset = { x = 10 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_autarky
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_wallonian_industry
-		icon = GFX_focus_generic_industry
-		x = -40
-		y = 2
-		cost = 2.0
+		icon = GFX_focus_BRG_seine_industrial_complex
+		relative_position_id = ordensstaat_ext_autarky
+		offset = { x = 0 y = 1 }
+		cost = 7
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_autarky }
 		completion_reward = {
 			34 = {
@@ -261,26 +329,36 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_forced_labor
 		icon = GFX_focus_generic_change_law_labor
-		x = -40
-		y = 3
-		cost = 1.5
+		relative_position_id = ordensstaat_ext_wallonian_industry
+		offset = { x = 0 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_wallonian_industry }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_forced_labor
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_rationing
-		icon = GFX_focus_generic_change_law_welfare
-		x = -40
-		y = 4
-		cost = 1.0
+		icon = GFX_focus_BRG_tighten_the_belts
+		relative_position_id = ordensstaat_ext_forced_labor
+		offset = { x = 0 y = 1 }
+		cost = 5
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_forced_labor }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_rationing_permanent
@@ -291,13 +369,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = BRGX_oe_war_econ_transition
 		icon = GFX_focus_generic_economic_opportunity
-		x = -40
-		y = 5
-		cost = 2.0
+		relative_position_id = ordensstaat_ext_rationing
+		offset = { x = 0 y = 1 }
+		cost = 8
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_rationing }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_war_econ_transition
@@ -310,10 +393,16 @@ focus_tree = {
 	# ===== D 黑色国际 =====
 	focus = {
 		id = ordensstaat_ext_ss_foreign_branches
-		icon = GFX_focus_generic_establish_secret_service
-		x = -35
-		y = 1
-		cost = 1.0
+		icon = GFX_focus_generic_espionage
+		relative_position_id = ordensstaat_ext_will_of_the_grandmaster
+		offset = { x = 15 y = 1 }
+		cost = 5
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
 		completion_reward = {
 			set_country_flag = ordensstaat_ext_black_international_unlocked
@@ -321,13 +410,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_low_countries
 		icon = GFX_focus_generic_diplomacy_political
-		x = -35
-		y = 2
-		cost = 2.0
+		relative_position_id = ordensstaat_ext_ss_foreign_branches
+		offset = { x = 0 y = 1 }
+		cost = 8
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_ss_foreign_branches }
 		mutually_exclusive = { focus = ordensstaat_ext_french_ties }
 		available = {
@@ -338,13 +432,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 2 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_french_ties
-		icon = GFX_focus_generic_liberty_handshake
-		x = -35
-		y = 2
-		cost = 1.0
+		icon = GFX_focus_BRG_our_friends_the_french
+		relative_position_id = ordensstaat_ext_ss_foreign_branches
+		offset = { x = 2 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_ss_foreign_branches }
 		mutually_exclusive = { focus = ordensstaat_ext_low_countries }
 		completion_reward = {
@@ -361,13 +460,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 2 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_nordic_contacts
 		icon = GFX_focus_generic_diplomacy_trade
-		x = -35
-		y = 4
-		cost = 1.0
+		relative_position_id = ordensstaat_ext_low_countries
+		offset = { x = 1 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_low_countries }
 		prerequisite = { focus = ordensstaat_ext_french_ties }
 		completion_reward = {
@@ -376,13 +480,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 2 }
 	}
-
 	focus = {
 		id = ordensstaat_ext_black_international_conference
 		icon = GFX_focus_generic_international_diplomacy
-		x = -35
-		y = 5
-		cost = 3.0
+		relative_position_id = ordensstaat_ext_nordic_contacts
+		offset = { x = 0 y = 1 }
+		cost = 10
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_nordic_contacts }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_black_international_conference
@@ -390,13 +499,19 @@ focus_tree = {
 		ai_will_do = { factor = 2 }
 	}
 
-	# ===== E 核（只做威慑与筹码，不提供发射能力） =====
+	# ===== E 核（威慑与筹码，不提供发射能力） =====
 	focus = {
 		id = ordensstaat_ext_nuclear_team
 		icon = GFX_focus_generic_invest_in_nuclear
-		x = -30
-		y = 1
-		cost = 2.0
+		relative_position_id = ordensstaat_ext_will_of_the_grandmaster
+		offset = { x = 20 y = 1 }
+		cost = 7
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
 		completion_reward = {
 			add_tech_bonus = {
@@ -410,13 +525,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 2 }
 	}
-
 	focus = {
 		id = BRGX_oe_atom_threshold
 		icon = GFX_focus_generic_the_nuclear_option
-		x = -30
-		y = 2
-		cost = 2.0
+		relative_position_id = ordensstaat_ext_nuclear_team
+		offset = { x = 0 y = 1 }
+		cost = 7
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = ordensstaat_ext_nuclear_team }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_deterrence
@@ -424,13 +544,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 2 }
 	}
-
 	focus = {
 		id = BRGX_oe_second_strike
 		icon = GFX_focus_generic_nuclear_power
-		x = -30
-		y = 3
-		cost = 2.5
+		relative_position_id = BRGX_oe_atom_threshold
+		offset = { x = 0 y = 1 }
+		cost = 8
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = BRGX_oe_atom_threshold }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_second_strike
@@ -438,13 +563,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 2 }
 	}
-
 	focus = {
 		id = BRGX_oe_bargain
 		icon = GFX_focus_generic_shady_deal
-		x = -30
-		y = 4
-		cost = 2.0
+		relative_position_id = BRGX_oe_atom_threshold
+		offset = { x = 2 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = BRGX_oe_atom_threshold }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_nuclear_bargain
@@ -454,19 +584,22 @@ focus_tree = {
 	}
 
 	# ===== F 收束与封存（成功结局组） =====
-	# converge_1：永不锁定，任一全球计划完成后可见
 	focus = {
 		id = BRGX_oe_converge_1
 		icon = GFX_focus_generic_unite_the_people
-		x = -25
-		y = 1
-		cost = 2.0
+		relative_position_id = ordensstaat_ext_will_of_the_grandmaster
+		offset = { x = 26 y = 0 }
+		cost = 7
 		visible = {
 			OR = {
 				has_country_flag = BRGX_plan_elefant_done
 				has_country_flag = BRGX_plan_kondor_done
 				has_country_flag = BRGX_plan_baer_done
 				has_country_flag = BRGX_plan_wolf_done
+			}
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
 			}
 		}
 		completion_reward = {
@@ -476,17 +609,20 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = BRGX_oe_converge_2
 		icon = GFX_focus_generic_fight_for_stability
-		x = -25
-		y = 2
-		cost = 2.0
-		prerequisite = { focus = BRGX_oe_converge_1 }
+		relative_position_id = BRGX_oe_converge_1
+		offset = { x = 0 y = 1 }
+		cost = 7
 		visible = {
 			has_country_flag = BRGX_oc_crisis_resolved
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
 		}
+		prerequisite = { focus = BRGX_oe_converge_1 }
 		available = {
 			has_country_flag = BRGX_oc_crisis_resolved
 		}
@@ -497,60 +633,31 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = BRGX_oe_converge_3
 		icon = GFX_focus_generic_victory_parade
-		x = -25
-		y = 3
-		cost = 2.5
-		prerequisite = { focus = BRGX_oe_converge_2 }
+		relative_position_id = BRGX_oe_converge_2
+		offset = { x = 0 y = 1 }
+		cost = 8
 		visible = {
 			OR = {
-				AND = {
-					has_country_flag = BRGX_plan_elefant_done
-					has_country_flag = BRGX_plan_kondor_done
-					has_country_flag = BRGX_plan_baer_done
-				}
-				AND = {
-					has_country_flag = BRGX_plan_elefant_done
-					has_country_flag = BRGX_plan_kondor_done
-					has_country_flag = BRGX_plan_wolf_done
-				}
-				AND = {
-					has_country_flag = BRGX_plan_elefant_done
-					has_country_flag = BRGX_plan_baer_done
-					has_country_flag = BRGX_plan_wolf_done
-				}
-				AND = {
-					has_country_flag = BRGX_plan_kondor_done
-					has_country_flag = BRGX_plan_baer_done
-					has_country_flag = BRGX_plan_wolf_done
-				}
+				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_baer_done }
+				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_wolf_done }
+				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_baer_done has_country_flag = BRGX_plan_wolf_done }
+				AND = { has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_baer_done has_country_flag = BRGX_plan_wolf_done }
+			}
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
 			}
 		}
+		prerequisite = { focus = BRGX_oe_converge_2 }
 		available = {
 			OR = {
-				AND = {
-					has_country_flag = BRGX_plan_elefant_done
-					has_country_flag = BRGX_plan_kondor_done
-					has_country_flag = BRGX_plan_baer_done
-				}
-				AND = {
-					has_country_flag = BRGX_plan_elefant_done
-					has_country_flag = BRGX_plan_kondor_done
-					has_country_flag = BRGX_plan_wolf_done
-				}
-				AND = {
-					has_country_flag = BRGX_plan_elefant_done
-					has_country_flag = BRGX_plan_baer_done
-					has_country_flag = BRGX_plan_wolf_done
-				}
-				AND = {
-					has_country_flag = BRGX_plan_kondor_done
-					has_country_flag = BRGX_plan_baer_done
-					has_country_flag = BRGX_plan_wolf_done
-				}
+				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_baer_done }
+				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_wolf_done }
+				AND = { has_country_flag = BRGX_plan_elefant_done has_country_flag = BRGX_plan_baer_done has_country_flag = BRGX_plan_wolf_done }
+				AND = { has_country_flag = BRGX_plan_kondor_done has_country_flag = BRGX_plan_baer_done has_country_flag = BRGX_plan_wolf_done }
 			}
 		}
 		completion_reward = {
@@ -560,13 +667,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = BRGX_oe_charter
 		icon = GFX_focus_generic_conservative_constitution
-		x = -25
-		y = 4
-		cost = 3.0
+		relative_position_id = BRGX_oe_converge_3
+		offset = { x = 0 y = 1 }
+		cost = 8
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = BRGX_oe_converge_3 }
 		mutually_exclusive = { focus = BRGX_oe_recognition }
 		completion_reward = {
@@ -575,13 +687,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = BRGX_oe_recognition
 		icon = GFX_focus_generic_diplomacy_peace
-		x = -22
-		y = 4
-		cost = 3.0
+		relative_position_id = BRGX_oe_converge_3
+		offset = { x = 2 y = 1 }
+		cost = 8
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = BRGX_oe_converge_3 }
 		mutually_exclusive = { focus = BRGX_oe_charter }
 		completion_reward = {
@@ -590,13 +707,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = BRGX_oe_amnesty
 		icon = GFX_focus_generic_change_law_welfare
-		x = -25
-		y = 5
-		cost = 2.0
+		relative_position_id = BRGX_oe_charter
+		offset = { x = 1 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = BRGX_oe_charter }
 		prerequisite = { focus = BRGX_oe_recognition }
 		completion_reward = {
@@ -605,13 +727,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
 	focus = {
 		id = BRGX_oe_archive
 		icon = GFX_focus_generic_paperwork_2
-		x = -25
-		y = 6
-		cost = 2.0
+		relative_position_id = BRGX_oe_amnesty
+		offset = { x = 0 y = 1 }
+		cost = 6
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = BRGX_oe_amnesty }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_archive
@@ -619,14 +746,18 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
-
-	# 最终预案组的收尾：封存，不再提供任何发射能力
 	focus = {
 		id = BRGX_oe_endgame_archive
-		icon = GFX_focus_generic_secret_meetings
-		x = -25
-		y = 7
-		cost = 3.0
+		icon = GFX_focus_BRG_the_ordensstaats_future
+		relative_position_id = BRGX_oe_archive
+		offset = { x = 0 y = 1 }
+		cost = 10
+		visible = {
+			OR = {
+				has_country_flag = BRG_start_tree_complete
+				has_completed_focus = ordensstaat_ext_will_of_the_grandmaster
+			}
+		}
 		prerequisite = { focus = BRGX_oe_archive }
 		completion_reward = {
 			set_country_flag = BRGX_archive_sealed

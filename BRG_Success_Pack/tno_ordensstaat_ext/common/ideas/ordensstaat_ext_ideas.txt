@@ -2,6 +2,7 @@ ideas = {
 	country = {
 		# 旧官僚体系的僵化（由扩展国策树启用决议添加，法典国策移除）
 		ordensstaat_ext_idea_rigid_administration = {
+			picture = BRG_generic
 			modifier = {
 				political_power_factor = -0.10
 				stability_factor = -0.03
@@ -10,18 +11,21 @@ ideas = {
 
 		# A 内政
 		ordensstaat_ext_idea_knights_codex = {
+			picture = BRG_government
 			modifier = {
 				stability_factor = 0.05
 			}
 		}
 
 		ordensstaat_ext_idea_ss_oversight = {
+			picture = BRG_the_shadow_state
 			modifier = {
 				political_power_factor = 0.10
 			}
 		}
 
 		ordensstaat_ext_idea_succession_secured = {
+			picture = BRG_government
 			modifier = {
 				stability_factor = 0.05
 				political_power_factor = 0.03
@@ -29,6 +33,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_youth_education = {
+			picture = BRG_burgundian_education
 			modifier = {
 				conscription_factor = 0.02
 				stability_factor = 0.01
@@ -36,12 +41,14 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_black_sun_propaganda = {
+			picture = BRG_the_shadow_state
 			modifier = {
 				war_support_factor = 0.05
 			}
 		}
 
 		ordensstaat_ext_idea_expanded_cabinet = {
+			picture = BRG_government
 			modifier = {
 				political_power_factor = 0.05
 				political_advisor_cost_factor = -0.15
@@ -50,6 +57,7 @@ ideas = {
 
 		# B 军事
 		ordensstaat_ext_idea_ss_expansion = {
+			picture = BRG_army
 			modifier = {
 				special_forces_cap = 0.05
 				training_time_factor = -0.10
@@ -57,6 +65,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_fortification_program = {
+			picture = BRG_bunker
 			modifier = {
 				construction_speed = 0.05
 				stability_factor = 0.02
@@ -64,12 +73,14 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_panzer_lehr = {
+			picture = BRG_army
 			modifier = {
 				research_speed_factor = 0.05
 			}
 		}
 
 		ordensstaat_ext_idea_mobilization = {
+			picture = generic_token_soldiers
 			modifier = {
 				conscription_factor = 0.05
 				war_support_factor = 0.03
@@ -77,6 +88,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_civil_defense = {
+			picture = BRG_the_bunkers
 			modifier = {
 				industry_air_damage_factor = -0.25
 				stability_factor = 0.03
@@ -85,6 +97,7 @@ ideas = {
 
 		# C 战争经济
 		ordensstaat_ext_idea_autarky = {
+			picture = generic_planned_economy
 			modifier = {
 				consumer_goods_factor = -0.03
 				construction_speed = 0.03
@@ -92,12 +105,14 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_wallonian_industry = {
+			picture = BRG_industry
 			modifier = {
 				construction_speed = 0.05
 			}
 		}
 
 		ordensstaat_ext_idea_forced_labor = {
+			picture = generic_wheels_of_labor
 			modifier = {
 				construction_speed = 0.10
 				stability_factor = -0.03
@@ -105,12 +120,14 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_rationing_permanent = {
+			picture = generic_economic_control
 			modifier = {
 				consumer_goods_factor = -0.05
 			}
 		}
 
 		ordensstaat_ext_idea_rationing_unrest = {
+			picture = generic_broken_supply_lines
 			modifier = {
 				stability_factor = -0.02
 			}
@@ -118,18 +135,21 @@ ideas = {
 
 		# D 黑色国际
 		ordensstaat_ext_idea_black_international = {
+			picture = BRG_the_burgundian_abwehr
 			modifier = {
 				political_power_factor = 0.03
 			}
 		}
 
 		ordensstaat_ext_idea_french_ties = {
+			picture = generic_international_diplomacy
 			modifier = {
 				opinion_gain_monthly_factor = 0.25
 			}
 		}
 
 		ordensstaat_ext_idea_nordic_contacts = {
+			picture = generic_attache
 			modifier = {
 				opinion_gain_monthly_factor = 0.10
 				political_power_factor = 0.02
@@ -137,6 +157,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_black_international_conference = {
+			picture = generic_international_diplomacy
 			modifier = {
 				improve_relations_maintain_cost_factor = -0.25
 				justify_war_goal_time = -0.10
@@ -146,12 +167,14 @@ ideas = {
 
 		# E 核
 		ordensstaat_ext_idea_nuclear_team = {
+			picture = BRG_nuclear
 			modifier = {
 				research_speed_factor = 0.05
 			}
 		}
 
 		ordensstaat_ext_idea_deterrence = {
+			picture = BRG_nuclear
 			modifier = {
 				enemy_justify_war_goal_time = 0.25
 				war_support_factor = 0.03
@@ -160,6 +183,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_second_strike = {
+			picture = BRG_nuclear
 			modifier = {
 				enemy_justify_war_goal_time = 0.15
 				stability_factor = 0.02
@@ -167,6 +191,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_nuclear_bargain = {
+			picture = generic_scales
 			modifier = {
 				political_power_factor = 0.03
 				improve_relations_maintain_cost_factor = -0.10
@@ -175,6 +200,7 @@ ideas = {
 
 		# F 收束与封存
 		ordensstaat_ext_idea_war_econ_transition = {
+			picture = generic_breakneck_industrialization
 			modifier = {
 				consumer_goods_factor = -0.03
 				construction_speed = 0.03
@@ -183,6 +209,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_charter = {
+			picture = BRG_government
 			modifier = {
 				stability_factor = 0.04
 				political_power_factor = 0.03
@@ -190,6 +217,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_recognition = {
+			picture = generic_international_diplomacy
 			modifier = {
 				opinion_gain_monthly_factor = 0.15
 				political_power_factor = 0.02
@@ -197,6 +225,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_amnesty = {
+			picture = generic_social_rights_3
 			modifier = {
 				stability_factor = 0.05
 				war_support_factor = -0.02
@@ -204,6 +233,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_archive = {
+			picture = generic_ministry_reorganizations
 			modifier = {
 				research_speed_factor = 0.03
 				political_power_factor = 0.02
@@ -212,6 +242,7 @@ ideas = {
 
 		# 事件与决议精神
 		ordensstaat_ext_idea_black_sun = {
+			picture = BRG_the_shadow_state
 			modifier = {
 				political_power_factor = 0.05
 				stability_factor = -0.03
@@ -219,6 +250,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_grandmaster_triumph = {
+			picture = BRG_the_three_realms
 			modifier = {
 				political_power_factor = 0.05
 				stability_factor = 0.05
@@ -226,6 +258,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_aftermath = {
+			picture = generic_broken_supply_lines
 			modifier = {
 				political_power_factor = -0.05
 				stability_factor = -0.02
@@ -233,6 +266,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_german_pressure = {
+			picture = generic_german_advisors
 			modifier = {
 				political_power_factor = -0.10
 				stability_factor = -0.02
@@ -240,24 +274,28 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_bureaucratic_purge_bonus = {
+			picture = generic_bureaucracy_purged
 			modifier = {
 				political_power_factor = 0.10
 			}
 		}
 
 		ordensstaat_ext_idea_bureaucratic_purge_penalty = {
+			picture = generic_fired_officials
 			modifier = {
 				conscription_factor = -0.01
 			}
 		}
 
 		ordensstaat_ext_idea_speech_bonus = {
+			picture = generic_ministry_strengthened
 			modifier = {
 				war_support_factor = 0.03
 			}
 		}
 
 		ordensstaat_ext_idea_labor_quota = {
+			picture = generic_wheels_of_labor
 			modifier = {
 				construction_speed = 0.10
 				stability_factor = -0.02
@@ -265,6 +303,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_rationing_tight = {
+			picture = generic_economic_control
 			modifier = {
 				industrial_capacity_factory = 0.05
 				stability_factor = -0.03
@@ -272,6 +311,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_nuclear_deterrence = {
+			picture = BRG_nuclear
 			modifier = {
 				war_support_factor = 0.05
 				stability_factor = 0.03
@@ -280,6 +320,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_deterrence_declaration = {
+			picture = BRG_nuclear
 			modifier = {
 				war_support_factor = 0.02
 				enemy_justify_war_goal_time = 0.15
@@ -287,6 +328,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_black_international_overreach = {
+			picture = generic_intelligence_leaks
 			modifier = {
 				political_power_factor = -0.05
 				stability_factor = -0.02
@@ -294,6 +336,7 @@ ideas = {
 		}
 
 		ordensstaat_ext_idea_belgian_cooperation = {
+			picture = generic_attache
 			modifier = {
 				political_power_factor = 0.05
 				stability_factor = 0.02

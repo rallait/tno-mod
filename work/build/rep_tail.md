@@ -223,13 +223,140 @@ HGR 第 1 级 `visible` 里有 5 条判据（`can_intervene`、`country_exists`�
 以上两项均为子模组对 TNO 的内部依赖，整合环境无法验证，只记录 + 写进 README。
 树分配那项已在本版修好，不再列为风险。
 
+### 4.7 国策树返工包 + 全包 idea 图标审计（第 6 版新增）
+
+#### 4.7.1 tno_ordensstaat_ext 返工包替换
+
+| 检查 | 结果 |
+| --- | --- |
+| 包来源核对 | 31,511 B，SHA1 `ff1fd79ffaedbfe70b00d67951d21ffaac8f2b31`，与交付声明一致 |
+| 结构 | 根 `.mod` + 同名文件夹，无嵌套；`descriptor.mod` 已含 `path`；`supported_version = 1.20.*`；`dependencies` 只写 TNO |
+| 替换方式 | 旧目录整份删除、新目录整份替换，未与旧包混用 |
+| 变化文件 | 4 个：`ordensstaat_ext_ideas.txt`、`tno_burgundy.txt`、中英 loc 各一 |
+| CRLF | 新包的 `tno_burgundy.txt` 带回 769 个 CRLF，已按本包口径统一为 LF |
+| 国策数 | 34 个，与返工前一致；`focus_tree` id 仍是 `tno_burgundy_main`，树头仍是 17 行 |
+
+**坐标与 visible 重写后的外部依赖复查**
+
+返工后 34 个国策**全部改用 `relative_position_id` 定位**，不再写绝对 `x/y`，因此：
+
+- 绝对坐标重复：0 处（因为没有绝对坐标了）；
+- 34 个 `relative_position_id` 目标里，33 个指向本树内部，唯一一个指向树外的是根节点
+  `ordensstaat_ext_will_of_the_grandmaster → BRG_unter_der_schwarzen_sonne`，
+  而 `BRG_unter_der_schwarzen_sonne` 在同一棵树第 11 行已作为 `shared_focus` 注册，
+  所以锚点有效，不存在悬空引用。
+
+**converge 链的外部 flag 读取（重点复查项）**
+
+| 检查 | 结果 | 证据 |
+| --- | --- | --- |
+| `BRGX_oe_converge_1` 仍读 4 个 `BRGX_plan_*_done` | 通过 | 4/4 命中，`tno_burgundy.txt:588` |
+| `BRGX_oe_converge_2` 仍读 `BRGX_oc_crisis_resolved` | 通过 | 命中，`:613` |
+| `BRGX_oe_converge_3` 仍读 `BRGX_plan_*_done` | 通过 | 4/4 命中，`:637` |
+| `BRGX_oe_endgame_archive` 仍设 `BRGX_archive_sealed` | 通过 | `:750` |
+| 8 个收束焦点全部存在 | 通过 | converge_1/2/3、charter、recognition、amnesty、archive、endgame_archive |
+| `BRG_unter_der_schwarzen_sonne` 引用 | 通过 | 8 处全部为受保护读取 / 布局锚点 / 图标名，无裸读 |
+| `BRG_start_tree_complete` 引用 | 通过 | 37 处全部包在 `has_country_flag` 内（返工后从 4 处增至 37 处） |
+
+结论：树的位置和 `visible` 重写没有破坏任何对 `BRGX_plan_*` / `BRGX_oc_*` / `BRGX_archive_sealed`
+的外部读取。
+
+#### 4.7.2 全包 idea 图标审计
+
+统计口径：扫 `common/ideas/*.txt` 里所有 idea 块，取 `picture`；本包自带的 `*.gfx`
+里的 `name = "..."` 作为自有精灵集合。
+
+| 项 | 结果 |
+| --- | --- |
+| idea 总数 | 81 |
+| 缺 `picture` 的 idea | **0** |
+| 本包自带 gfx 精灵 | **0 个**（本包不含 `interface/*.gfx`，全部图标都依赖 TNO） |
+| 不同图标名 | 31 个 |
+
+分模块：
+
+| 模块 | idea 数 | 不同图标数 |
+| --- | --- | --- |
+| tno_ordensstaat_ext | 43 | 27 |
+| BRGX_Global_Plan | 4 | 1 |
+| brg_ordnung | 23 | 11 |
+| BRGX_Epilogue | 4 | 4 |
+| BRGX_GER_Intervention | 7 | 5 |
+| BRGX_Cheat | 0 | — |
+
+> 注：需求里估的 `brg_ordnung 11 个` 是「11 个不同图标」，实际 idea 块是 23 个
+> （11 个精神 + 12 个档位/临时精神），其余模块数字与需求一致。
+
+**修掉的 1 处真实图标缺陷**
+
+`BRGX_Global_Plan` 的 4 个 idea 原本写的是 `picture = GFX_idea_BRG_generic`。
+HOI4 的 idea `picture` 填的是**不带 `GFX_idea_` 前缀**的精灵名（游戏会自动补前缀），
+本包其余 77 个 idea 也全部是裸名。这 4 处会解析成 `GFX_idea_GFX_idea_BRG_generic`，
+游戏内表现为空白图标。
+
+| 文件 | 原值 | 改为 | 依据 |
+| --- | --- | --- | --- |
+| `BRGX_Global_Plan/common/ideas/zz_brgx_gp_ideas.txt`（4 处） | `GFX_idea_BRG_generic` | `BRG_generic` | 与 `brg_ordnung` 已在用的 `BRG_generic` 一致，也与全包 idea 命名口径一致 |
+
+**图标对照表（31 个）**
+
+| picture | 用了几次 | 用在哪些模块 | 来源 |
+| --- | --- | --- | --- |
+| `BRG_army` | 6 | GCW/OC/OE | TNO（待核对） |
+| `BRG_bunker` | 2 | GCW/OE | TNO（待核对） |
+| `BRG_burgundian_education` | 1 | OE | TNO（待核对） |
+| `BRG_generic` | 7 | EP/GP/OC/OE | TNO（待核对） |
+| `BRG_government` | 9 | EP/GCW/OC/OE | TNO（待核对） |
+| `BRG_industry` | 5 | GCW/OC/OE | TNO（待核对） |
+| `BRG_iron_fist` | 4 | EP/OC | TNO（待核对） |
+| `BRG_nuclear` | 5 | OE | TNO（待核对） |
+| `BRG_purge_the_rot` | 3 | OC | TNO（待核对） |
+| `BRG_rigorous_spartanism` | 2 | OC | TNO（待核对） |
+| `BRG_the_bunkers` | 3 | OC/OE | TNO（待核对） |
+| `BRG_the_burgundian_abwehr` | 2 | OC/OE | TNO（待核对） |
+| `BRG_the_shadow_economy` | 1 | GCW | TNO（待核对） |
+| `BRG_the_shadow_state` | 5 | OC/OE | TNO（待核对） |
+| `BRG_the_three_realms` | 4 | EP/OC/OE | TNO（待核对） |
+| `generic_attache` | 2 | OE | TNO（待核对） |
+| `generic_breakneck_industrialization` | 1 | OE | TNO（待核对） |
+| `generic_broken_supply_lines` | 2 | OE | TNO（待核对） |
+| `generic_bureaucracy_purged` | 1 | OE | TNO（待核对） |
+| `generic_economic_control` | 2 | OE | TNO（待核对） |
+| `generic_fired_officials` | 1 | OE | TNO（待核对） |
+| `generic_german_advisors` | 1 | OE | TNO（待核对） |
+| `generic_intelligence_leaks` | 1 | OE | TNO（待核对） |
+| `generic_international_diplomacy` | 3 | OE | TNO（待核对） |
+| `generic_ministry_reorganizations` | 1 | OE | TNO（待核对） |
+| `generic_ministry_strengthened` | 1 | OE | TNO（待核对） |
+| `generic_planned_economy` | 1 | OE | TNO（待核对） |
+| `generic_scales` | 1 | OE | TNO（待核对） |
+| `generic_social_rights_3` | 1 | OE | TNO（待核对） |
+| `generic_token_soldiers` | 1 | OE | TNO（待核对） |
+| `generic_wheels_of_labor` | 2 | OE | TNO（待核对） |
+
+**关于「TNO 或我们自己的 gfx 是否存在」**
+
+- 「我们自己的 gfx」：本包不含任何 `interface/*.gfx`，自有精灵数为 0，因此所有 31 个
+  图标都必须由 TNO 提供。
+- 「TNO 的 gfx」：**本环境没有 TNO 源码 / gfx 目录，无法枚举精灵名**，所以无法逐条
+  证明这 31 个名字在 TNO 1.10.0c 里存在。能确认的只有：
+  1. 31 个名字全部是裸名（无 `GFX_idea_` 前缀），符合 HOI4 语法；
+  2. 全部落在 TNO 的两套命名体系内：`BRG_*`（勃艮第国家精神）与 `generic_*`（TNO 通用
+     精神），没有拼写异常的自造名；
+  3. 同一个名字被 2~9 个 idea 跨模块复用，说明是稳定存在的公共图标而非临时命名。
+- 存在性判定请以 GCW 子模组任务的 TNO 源码核对为准。进游戏看 `error.log` 里的
+  `Unknown picture` / 精神面板空白即可暴露缺失项。
+
+
+---
+
 ## 5. 相对原始子模组做过的全部改动
 
-包内共 75 个文件：原有 61 个里改了 **12 个**；德国内战干涉 13 个文件里改了 **2 个**
-（`descriptor.mod` 补 `path` + 版本号升到 1.2.1；`BRGX_HGR_civil_war_tree.txt` 的 `country` 块加条件），
-其余 11 个与上游 v1.2.0 原始 zip 字节完全一致（逐文件 SHA256 比对）。
+包内模块目录共 68 个文件 + 7 个根 `.mod`。相对各子模组的原始 zip，本包亲手改过 **15 个文件**
+（8 个逻辑、7 个格式）；另有 `tno_ordensstaat_ext` 整包由上游返工包替换（其中 4 个文件内容是
+上游提供，本包只把 `tno_burgundy.txt` 的换行归一为 LF）。其余文件与上游逐字节一致（SHA256 比对）。
 
-### 5.1 游戏逻辑改动（7 个文件）
+### 5.1 游戏逻辑改动（8 个文件）
 
 | 文件 | 修复 |
 | --- | --- |
@@ -240,6 +367,7 @@ HGR 第 1 级 `visible` 里有 5 条判据（`can_intervene`、`country_exists`�
 | `BRGX_Epilogue/common/decisions/BRGX_ep_decisions.txt` | 4.2 会议决议改为 `ready OR open` |
 | `BRGX_Global_Plan/events/zz_brgx_gp_events.txt` | 4.2 `BRGX_gp.900` 增加永久 `BRGX_gp_conference_ready` |
 | `BRGX_GER_Intervention/common/national_focus/BRGX_HGR_civil_war_tree.txt` | v1.2.1：`country` 块加「勃艮第支持海德里希」条件，避免无条件匹配 HGR 抢走 TNO 原树 |
+| `BRGX_Global_Plan/common/ideas/zz_brgx_gp_ideas.txt` | 4 处 `picture = GFX_idea_BRG_generic` 改为 `BRG_generic`，去掉重复前缀（见 §4.7.2） |
 
 ### 5.2 格式改动（7 个文件，不含任何逻辑）
 
@@ -247,7 +375,7 @@ HGR 第 1 级 `visible` 里有 5 条判据（`can_intervene`、`country_exists`�
 | --- | --- | --- |
 | `BRGX_Cheat/localisation/english/brgx_cheat_l_english.yml` | CRLF → LF | 32 个 CRLF → 0 |
 | `BRGX_Cheat/localisation/simp_chinese/brgx_cheat_l_simp_chinese.yml` | CRLF → LF | 32 个 CRLF → 0 |
-| `tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt` | CRLF → LF | 638 个 CRLF → 0 |
+| `tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt` | CRLF → LF | 769 个 CRLF → 0（返工包再次带回 CRLF，第 6 版重新归一） |
 | `BRGX_Global_Plan/descriptor.mod` | 补 `path="mod/BRGX_Global_Plan"` | 无 → 有 |
 | `BRGX_Epilogue/descriptor.mod` | 补 `path="mod/BRGX_Epilogue"` | 无 → 有 |
 | `BRGX_Cheat/descriptor.mod` | 补 `path="mod/BRGX_Cheat"` | 无 → 有 |
@@ -297,7 +425,11 @@ scripted_triggers / **national_focus** / **on_actions** / **ai_strategy** 中的
 13. **v1.2.0 反同盟**：反海德里希同盟成立后再点支持，同盟是否解散、三方是否重新
     互相开战、内战是否继续推进而不卡死。
 14. **v1.2.0 投降阈值**：支持海德里希后他的投降进度条是否明显比另外三方耐打。
-15. **loc 显示**：确认没有原始键名直接显示在界面上（除 §3.2 提到的 3 个 tech bonus）。
+15. **国策树返工后的布局**：34 个新国策是否都在树右侧正确排开、没有被 TNO 原节点压住
+    （返工后全部用 `relative_position_id`，布局错误只影响观感，不影响触发）。
+16. **idea 图标**：81 个精神是否都有图标、没有空白格；`error.log` 搜 `Unknown picture`。
+    重点看 `BRGX_Global_Plan` 的 4 个计划精神（本版刚改过前缀）。
+17. **loc 显示**：确认没有原始键名直接显示在界面上（除 §3.2 提到的 3 个 tech bonus）。
 
 ---
 
@@ -320,5 +452,6 @@ zip 大小与 SHA256 见交付消息（无法写进 zip 自身）。
 | --- | --- | --- |
 | `validate.py` | 括号/引号平衡、ID 抽取与跨模组重复检测、loc 覆盖、BOM/CRLF、`if` 带 `limit` | 68 文件 0 错误，0 重复，0 loc 缺失 |
 | `chaincheck.py` | 按需求逐项判定 flag/ID 链路（含 §4 三处修复的回归断言、§4.5 新模块兼容性断言） | 111 项，107 通过，4 项字面命中 |
+| `idea_audit.py` | 逐个 idea 抽 `picture`、统计图标复用、比对自有 gfx | 81 个 idea / 0 缺图标 / 31 个图标 |
 
 运行方式：`timeout 180 python3 chaincheck.py <包目录>`。

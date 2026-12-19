@@ -1,6 +1,6 @@
 # 勃艮第成功线 全链整合包 —— 校验报告
 
-日期：2026-12-19（第 5 版，德国内战干涉 v1.2.1：修正国策树分配条件）
+日期：2026-12-19（第 6 版：替换国策树返工包 + 全包 idea 图标审计）
 基准：TNO 1.10.0c / HOI4 1.20.*（`supported_version = "1.20.*"`）
 性质：**纯静态校验**。本环境没有 HOI4 客户端，**没有做任何游戏内测试**，
 所有结论均来自脚本解析与字符串链路追踪。
@@ -20,6 +20,8 @@
 | 全链 flag 校验 111 项 | 107 通过，4 项不通过 |
 | 3 处跨子模组不一致（第 2 版） | 已修复（见 §4.1–4.3） |
 | 德国内战干涉 v1.2.1 并网 | 通过；新树分配条件已收口（见 §4.5），仍有 1 项违禁词命中与 2 项无法静态确认（见 §4.6） |
+| tno_ordensstaat_ext 返工包 | 已替换（SHA1 核对通过）；34 个国策全改相对坐标，converge 外部读取复查通过（见 §4.7.1） |
+| 全包 idea 图标审计 | 81 个 idea 全部有 `picture`；修复 4 处重复前缀；31 个图标待 TNO 核对（见 §4.7.2） |
 | 可交付 | 是 |
 
 剩余 4 项不通过全部是关键词的字面命中：
@@ -36,7 +38,7 @@
 
 | 子模组 | 版本 | zip 结构 | 根 `.mod` | `descriptor.mod` | `supported_version` | `dependencies` | `replace_path` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| tno_ordensstaat_ext | 1.0.0 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/tno_ordensstaat_ext"` | ✔ | 1.20.* | TNO | 无 |
+| tno_ordensstaat_ext | 返工版 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/tno_ordensstaat_ext"` | ✔ | 1.20.* | TNO | 无 |
 | BRGX_Global_Plan | 0.1.0 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/BRGX_Global_Plan"` | ✔（已补 `path`） | 1.20.* | TNO | 无 |
 | brg_ordnung | 1.0.0 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/brg_ordnung"` | ✔ | 1.20.* | TNO | 无 |
 | brg_ordnung_legacy_hide | 1.0.0 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/brg_ordnung_legacy_hide"` | ✔ | 1.20.* | TNO + BRG Ordnung (Core) | 无 |
