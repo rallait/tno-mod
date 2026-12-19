@@ -1,5 +1,5 @@
 ### BRGX - German Civil War Intervention ###
-### Heydrich civil-war focus tree, v1.2 ###
+### Heydrich civil-war focus tree, v1.3 ###
 ###
 ### TNO 1.10.0c ships the Burgundian branch as shared_focus entries in
 ### common/national_focus/TNO_Germany_Heydrich_Shared.txt, but HGR_civil_war
@@ -102,5 +102,116 @@ focus_tree = {
 	shared_focus = HGR_walled_camps
 	shared_focus = HGR_no_way_in
 	shared_focus = HGR_no_way_out
+
+	##################################################
+	### Burgundian support nodes (v1.3) ###
+	##################################################
+	### Three additions that carry the Burgundian commitment into the tree as
+	### actual focus growth. Coordinates are absolute and sit in free cells of
+	### the original 80-node layout (which spans x 1-17, y 0-16):
+	###   (2,2) free - only (4,2), (8,2), (10,2) are used on that row
+	###   (6,2) free - same row
+	###   (6,10) free - only (4,10), (8,10), (10,10), (15,10) are used
+	##################################################
+
+	focus = {
+		id = BRGX_HGR_burgundian_arsenal
+		icon = GFX_focus_BRG_guns_and_arms
+		cost = 2.00
+		prerequisite = {
+			focus = HGR_a_helping_hand
+		}
+		x = 6
+		y = 2
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus BRGX_HGR_burgundian_arsenal"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 15000
+				producer = HGR
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 800
+				producer = HGR
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment
+				amount = 500
+				producer = HGR
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 800
+				producer = HGR
+			}
+			if = {
+				limit = { country_exists = BRG }
+				BRG = { country_event = { id = BRGX_gcw.25 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = BRGX_HGR_ss_volunteer_corps
+		icon = GFX_focus_HGR_burgundian_ss
+		cost = 2.00
+		prerequisite = {
+			focus = HGR_burgundische_SS
+		}
+		x = 2
+		y = 2
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus BRGX_HGR_ss_volunteer_corps"
+			# Both templates ship with HGR's own OOB (history/units/HGR.txt).
+			if = {
+				limit = { num_of_controlled_states > 0 }
+				random_owned_controlled_state = {
+					prioritize = { 28 }
+					create_unit = {
+						division = "name = \"Burgundische SS-Freiwillige\" division_template = \"Schutzstaffel-Infanterie\" start_experience_factor = 0.4 start_equipment_factor = 0.8"
+						owner = HGR
+						count = 3
+					}
+				}
+				random_owned_controlled_state = {
+					prioritize = { 28 }
+					create_unit = {
+						division = "name = \"Burgundische Panzer-Division\" division_template = \"Burgundische Panzer-Division\" start_experience_factor = 0.4 start_equipment_factor = 0.8"
+						owner = HGR
+					}
+				}
+			}
+			add_manpower = 5000
+			if = {
+				limit = { country_exists = BRG }
+				BRG = { country_event = { id = BRGX_gcw.26 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = BRGX_HGR_total_war_directive
+		icon = GFX_focus_BRG_der_schattenkrieg
+		cost = 2.00
+		prerequisite = {
+			focus = HGR_struggle_for_support
+		}
+		x = 6
+		y = 10
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus BRGX_HGR_total_war_directive"
+			add_political_power = 200
+			add_war_support = 0.10
+			# Weekly manpower comes from a spirit rather than HGR_heydrich_weekly_volunteers,
+			# because that variable is only read by the German-SS dynamic modifier and
+			# would do nothing on the Burgundian or Waffen-SS branch.
+			add_ideas = BRGX_hgr_total_war_levy
+			if = {
+				limit = { country_exists = BRG }
+				BRG = { country_event = { id = BRGX_gcw.27 days = 1 } }
+			}
+		}
+	}
 
 }

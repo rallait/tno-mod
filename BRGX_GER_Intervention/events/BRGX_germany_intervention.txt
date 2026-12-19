@@ -405,6 +405,52 @@ country_event = {
 }
 
 ##################################################
+### Heydrich focus completions (v1.3) ###
+##################################################
+
+country_event = {
+	id = BRGX_gcw.25
+	title = BRGX_gcw.25.t
+	desc = BRGX_gcw.25.d
+	picture = GFX_report_event_BRG_event16
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.25.a
+	}
+}
+
+country_event = {
+	id = BRGX_gcw.26
+	title = BRGX_gcw.26.t
+	desc = BRGX_gcw.26.d
+	picture = GFX_report_event_BRG_event16
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.26.a
+	}
+}
+
+country_event = {
+	id = BRGX_gcw.27
+	title = BRGX_gcw.27.t
+	desc = BRGX_gcw.27.d
+	picture = GFX_report_event_BRG_event3
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BRGX_gcw.27.a
+	}
+}
+
+##################################################
 ### Hidden watcher - polls the civil war every 30 days ###
 ##################################################
 
@@ -417,6 +463,20 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
+		# v1.3 diagnostic: which tree does HGR actually have? Check these two
+		# flags in the console if the focus branch looks empty in game.
+		if = {
+			limit = { country_exists = HGR }
+			if = {
+				limit = { HGR = { has_focus_tree = BRGX_HGR_civil_war } }
+				set_country_flag = BRGX_dbg_tree_ok
+				clr_country_flag = BRGX_dbg_tree_missing
+			}
+			else = {
+				set_country_flag = BRGX_dbg_tree_missing
+				clr_country_flag = BRGX_dbg_tree_ok
+			}
+		}
 		if = {
 			limit = {
 				NOT = { has_country_flag = BRGX_gcw_resolved }

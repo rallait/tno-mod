@@ -35,6 +35,8 @@ BRGX_germany_intervention_category = {
 			set_country_flag = BRGX_gcw_backed_hgr
 			set_country_flag = BRGX_gcw_hgr_stage1
 			BRGX_gcw_fund_hgr = yes
+			# Do not wait for the weekly tick: open Heydrich's dormant focus branch now.
+			BRGX_gcw_hgr_swap_tree = yes
 			country_event = { id = BRGX_gcw.90 days = 30 }
 			country_event = { id = BRGX_gcw.10 days = 1 }
 		}

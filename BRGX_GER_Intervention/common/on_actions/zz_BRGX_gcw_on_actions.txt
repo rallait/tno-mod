@@ -1,5 +1,5 @@
 ### BRGX - German Civil War Intervention ###
-### Weekly upkeep for the Heydrich line. ###
+### Weekly upkeep for the Heydrich line, v1.3 ###
 ###
 ### TNO's own on_weekly_GER (common/on_actions/TNO_Reich_on_actions.txt) runs
 ### GCW_war_balancing_script_main, which piles GCW_hidden_debuff_1/2/3 and finally
@@ -7,46 +7,47 @@
 ### HGR divisions and cuts its equipment every week. That is what makes Burgundian
 ### aid to Heydrich fail by design.
 ###
-### This file is named zz_ so that it is loaded after the two TNO on_actions files:
-### we clean the nerfs up in the same weekly tick and pay a supply trickle instead.
-### The other three contenders are never touched.
+### v1.3 moves this hook from on_weekly_GER to on_weekly_BRG. Burgundy exists for
+### the whole war, whereas GER can be overrun or annexed by a contender, which
+### would silently stop the cleanup and the focus tree swap. The file keeps its
+### zz_ prefix so that it loads after TNO's own on_actions files and undoes the
+### nerfs in the same weekly tick. The other three contenders are never touched.
 
 on_actions = {
-	on_weekly_GER = {
+	on_weekly_BRG = {
 		effect = {
 			if = {
 				limit = {
 					has_global_flag = german_civil_war
 					NOT = { has_global_flag = german_civil_war_end }
-					country_exists = BRG
 					country_exists = HGR
 				}
-				BRG = {
-					# Original TNO channel: The Call to Arms plus at least the first
-					# advisor level is the point of no return for Heydrich.
-					if = {
-						limit = {
-							NOT = { has_country_flag = BRGX_hgr_official_support }
-							is_ai = no
-							has_completed_focus = BRG_the_call_to_arms
+				# Original TNO channel: The Call to Arms plus at least the first
+				# advisor level is the point of no return for Heydrich.
+				if = {
+					limit = {
+						NOT = { has_country_flag = BRGX_hgr_official_support }
+						is_ai = no
+						has_completed_focus = BRG_the_call_to_arms
+						OR = {
+							has_country_flag = BRG_GCW_advisor_level_1_flag
+							has_country_flag = BRG_GCW_advisor_level_2_flag
+							has_country_flag = BRG_GCW_advisor_level_3_flag
+						}
+						NOT = {
 							OR = {
-								has_country_flag = BRG_GCW_advisor_level_1_flag
-								has_country_flag = BRG_GCW_advisor_level_2_flag
-								has_country_flag = BRG_GCW_advisor_level_3_flag
-							}
-							NOT = {
-								OR = {
-									has_country_flag = BRGX_gcw_backed_bgr
-									has_country_flag = BRGX_gcw_backed_ggr
-									has_country_flag = BRGX_gcw_backed_sgr
-								}
+								has_country_flag = BRGX_gcw_backed_bgr
+								has_country_flag = BRGX_gcw_backed_ggr
+								has_country_flag = BRGX_gcw_backed_sgr
 							}
 						}
-						set_country_flag = BRGX_hgr_official_support
-						country_event = { id = BRGX_gcw.24 days = 1 }
 					}
-					BRGX_gcw_hgr_keepalive = yes
+					log = "[GetDateText]: [Root.GetName]: BRGX_hgr_official_support - the TNO SS channel is live"
+					set_country_flag = BRGX_hgr_official_support
+					BRGX_gcw_hgr_official_backing_apply = yes
+					country_event = { id = BRGX_gcw.24 days = 1 }
 				}
+				BRGX_gcw_hgr_keepalive = yes
 			}
 		}
 	}

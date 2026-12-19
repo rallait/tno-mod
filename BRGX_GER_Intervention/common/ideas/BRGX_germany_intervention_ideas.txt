@@ -127,7 +127,44 @@ ideas = {
 				fuel_gain_factor = 0.15
 				fuel_capacity_factor = 0.10
 				command_power_gain = 0.15
+				# v1.3: Heydrich has to push a 238-cost focus tree, so give him
+				# the political power to actually do it.
+				political_power_gain = 0.15
 				surrender_limit = -0.15
+			}
+		}
+
+		# v1.3: given through the original TNO SS channel, where no decisive
+		# package is available, so that the swapped-in focus tree is usable there.
+		BRGX_hgr_official_backing = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = BRG_army
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.10
+				war_support_factor = 0.05
+				conscription_factor = 0.03
+			}
+		}
+
+		# v1.3: reward of BRGX_HGR_total_war_directive. Kept as a spirit so the
+		# manpower trickle works on every branch, not just the German-SS one.
+		BRGX_hgr_total_war_levy = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = BRG_industry
+			removal_cost = -1
+			modifier = {
+				weekly_manpower = 500
 			}
 		}
 	}

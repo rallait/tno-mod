@@ -188,6 +188,54 @@ for blk in re.findall(r"(?:add_equipment_to_stockpile|send_equipment) = \{([^}]*
         if e not in equip:
             errors.append(f"UNKNOWN equipment type {e}")
 
+# 10b. Heydrich focus tree (v1.3)
+tree_p = MOD + "/common/national_focus/BRGX_HGR_civil_war_tree.txt"
+tree = strip_comments(read(tree_p))
+tno_shared = read(TNO + "/common/national_focus/TNO_Germany_Heydrich_Shared.txt")
+shared_ids, shared_coords = set(), {}
+for b in re.findall(r"^shared_focus = \{\n(.*?)\n\}", tno_shared, re.M | re.S):
+    m = re.search(r"^\tid = (\w+)", b, re.M)
+    if not m:
+        continue
+    fid = m.group(1)
+    shared_ids.add(fid)
+    x = re.search(r"^\tx = (\d+)", b, re.M)
+    y = re.search(r"^\ty = (\d+)", b, re.M)
+    if x and y:
+        shared_coords[(int(x.group(1)), int(y.group(1)))] = fid
+if not shared_ids:
+    errors.append("could not parse TNO shared focuses")
+for ref in set(re.findall(r"^\tshared_focus = (\w+)", tree, re.M)):
+    if ref not in shared_ids:
+        errors.append(f"UNKNOWN shared_focus {ref} in BRGX tree")
+our_focus = {}
+for b in re.findall(r"\tfocus = \{\n(.*?)\n\t\}", tree, re.S):
+    m = re.search(r"^\t\tid = (\w+)", b, re.M)
+    x = re.search(r"^\t\tx = (\d+)", b, re.M)
+    y = re.search(r"^\t\ty = (\d+)", b, re.M)
+    if not (m and x and y):
+        errors.append("malformed focus block in BRGX tree")
+        continue
+    our_focus[m.group(1)] = (int(x.group(1)), int(y.group(1)), re.findall(r"focus = (\w+)", b))
+for fid, (x, y, pre) in our_focus.items():
+    if not fid.startswith("BRGX_HGR_"):
+        errors.append(f"focus {fid} does not use the BRGX_HGR_ prefix")
+    for p in pre:
+        if p not in shared_ids and p not in our_focus:
+            errors.append(f"focus {fid} has unknown prerequisite {p}")
+    if (x, y) in shared_coords:
+        errors.append(f"focus {fid} overlaps TNO focus {shared_coords[(x, y)]} at {x},{y}")
+    for other, (ox, oy, _) in our_focus.items():
+        if other != fid and (ox, oy) == (x, y):
+            errors.append(f"focus {fid} overlaps our focus {other} at {x},{y}")
+focus_loc_keys = set()
+for fid in our_focus:
+    focus_loc_keys.add(fid)
+    focus_loc_keys.add(fid + "_desc")
+for t in re.findall(r"^\tfocus_tree = \{\n\tid = (\w+)", tree, re.M):
+    if t in tno_shared or ("id = " + t) in read(TNO + "/common/national_focus/TNO_Germany_Base.txt"):
+        errors.append(f"focus_tree id {t} collides with TNO")
+
 # 11. localisation coverage
 loc = {}
 for lang, p in (("en", MOD + "/localisation/english/BRGX_germany_intervention_l_english.yml"),
@@ -198,6 +246,7 @@ if loc["en"] != loc["zh"]:
     errors.append("LOC mismatch en-only=%s zh-only=%s" % (loc["en"] - loc["zh"], loc["zh"] - loc["en"]))
 
 needed = set()
+needed.update(focus_loc_keys)
 for d in decisions:
     needed.add(d); needed.add(d + "_desc")
 for i in ideas:
