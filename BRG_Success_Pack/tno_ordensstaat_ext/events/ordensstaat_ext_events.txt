@@ -296,3 +296,15 @@ country_event = {
 	is_triggered_only = yes
 	immediate = { clr_country_flag = ordensstaat_ext_cd_deterrence_declaration }
 }
+
+# ===== 调试：确认国策树加载状态 =====
+country_event = {
+	id = ordensstaat_ext.930
+	title = ordensstaat_ext.930.title
+	desc = ordensstaat_ext.930.desc
+	is_triggered_only = yes
+
+	option = {
+		name = ordensstaat_ext.930.a
+	}
+}

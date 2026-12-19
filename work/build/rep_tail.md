@@ -10,14 +10,14 @@
 | 类别 | 数量 | 跨模组重复 |
 | --- | --- | --- |
 | focus | 34 | 0 |
-| event（country + news） | 130 | 0 |
+| event（country + news） | 131 | 0 |
 | decision | 75 | 0 |
 | decision category | 13 | 0 |
 | idea | 81 | 0 |
 | scripted effect | 82 | 0 |
 | scripted trigger | 43 | 0 |
 | opinion modifier | 7 | 0 |
-| loc key（中/英各 888） | 888 | 0 |
+| loc key（中/英各 893） | 893 | 0 |
 
 命名空间互不重叠：`ordensstaat_ext` / `BRGX_gp` / `BRG_ordnung` + `BRGX_oc` / `BRGX_ep` /
 `BRGX_gcw`。`BRGX_Cheat` 与 `brg_ordnung_legacy_hide` 不新增命名空间（前者只加决议与
@@ -27,11 +27,11 @@
 
 | 检查 | 结果 |
 | --- | --- |
-| 英文 loc 键数 / 中文 loc 键数 | 888 / 888 |
+| 英文 loc 键数 / 中文 loc 键数 | 893 / 893 |
 | 仅英文有、中文缺 | 0 |
 | 仅中文有、英文缺 | 0 |
 | 每个 focus 有 `id` + `id_desc` | 34/34 ✔ |
-| 每个 event 有 title + desc + 每个 option 的 name | 130/130 ✔ |
+| 每个 event 有 title + desc + 每个 option 的 name | 131/131 ✔ |
 | 每个 decision 有 `id` + `id_desc` | 75/75 ✔ |
 | 每个 idea 有 `id` | 81/81 ✔ |
 | 每个 decision category 有 `id` | 13/13 ✔ |
@@ -481,6 +481,33 @@ HOI4 的 idea `picture` 填的是**不带 `GFX_idea_` 前缀**的精灵名（游
 
 ---
 
+### 4.8.5 最终修复包（第 9 版）：根节点改为 tag 判定、坐标整体下移
+
+| 检查 | 结果 |
+| --- | --- |
+| 包来源 | 56,361 B，SHA1 `b764e1742f24adde3ca2b99843ebe825c02ed1a4`，与声明一致 |
+| 根节点 `visible` | `visible = { tag = BRG }` —— 勃艮第必定可见（开局灰色未解锁），子节点随根可见性 |
+| 根节点 `available` | 三条件 `OR`：`BRG_start_tree_complete` / `BRG_start_tree` / `has_completed_focus = BRG_unter_der_schwarzen_sonne` 各 1 处 |
+| 根节点坐标 | 绝对 `x=2, y=4` |
+| 全树坐标 | 34/34 可解析（1 个绝对 + 33 个相对），x 范围 **2..30**，y 范围 **4..10**，**0 处重叠** |
+| 与 TNO 原树重叠 | TNO 原树 x -5..31、y -5..3；本树 y 从 4 起，**纵向完全分离** |
+| `tno_burgundy.txt` 编码 | 无 BOM、无 CRLF（原包 729 处 CRLF 已统一为 LF） |
+| focus / shared_focus | 34 个 focus、7 条 shared_focus |
+| 事件 | 33 个焦点事件（`ordensstaat_ext_ev`）+ 诊断事件 `ordensstaat_ext.930`；全包 131 个事件 |
+| 挂载 | 34 处 `completion_reward` ↔ 34 处 `country_event`，全部可解析 |
+| 模块 loc | 中英各 **356** 键；全包 893 / 893，双向 0 缺失 |
+| 调试决议 | 2 条：`ordensstaat_ext_debug_unlock_branch`、`ordensstaat_ext_debug_tree_info`（后者弹 `.930` 并写 log） |
+
+与上一版（§4.8.4）的差异：
+
+- 根节点从「绝对坐标 + 三条件 `visible`」改为「`tag = BRG` 的 `visible` + 三条件
+  `available`」。可见性判定和可点性判定分离了——开局就能看见这块区域（灰色），
+  不会出现「完全不知道有这棵树」的情况。
+- 坐标整体从 y=-5 一带下移到 y 4~10，与 TNO 原树纵向分离，这是本版修的重点。
+- 新增诊断事件 `.930` 与配套决议，用于定位「树没加载」还是「条件没满足」。
+
+---
+
 ## 5. 相对原始子模组做过的全部改动
 
 包内模块目录共 70 个文件 + 7 个根 `.mod`。相对各子模组的原始 zip，本包亲手改过 **15 个文件**
@@ -569,6 +596,9 @@ scripted_triggers / **national_focus** / **on_actions** / **ai_strategy** 中的
     `unknown effect`（它调用了 TNO 的 `TNO_BRG_domestic_tree_swap`）。
 19b. **焦点事件**：点完 33 个新国策后是否各弹一个事件（1 天后），正文/选项/效果是否正常，
     有没有空白或原始键名；事件里的 `desc` 用了 4 方分支标题的需要对应政府形态。
+19d. **树的位置与可见性**：进游戏确认这块区域在 TNO 原树**下方**、不与原节点重叠；
+    开局（未完成黑太阳）时能看见但国策是灰的；点「诊断当前国策树」看 `.930` 事件
+    报的是不是 `tno_burgundy_main` + 34 个扩展国策。
 19c. **converge 双通道**：只做区域计划不点支线，汇流 I 是否出现；只点支线不做计划，
     汇流 I/II 是否出现但汇流 III 始终不出现（这是设计如此，不是 bug）。
 20. **loc 显示**：确认没有原始键名直接显示在界面上（除 §3.2 提到的 3 个 tech bonus）。
@@ -593,7 +623,7 @@ zip 大小与 SHA256 见交付消息（无法写进 zip 自身）。
 | 脚本 | 作用 | 本次结果 |
 | --- | --- | --- |
 | `validate.py` | 括号/引号平衡、ID 抽取与跨模组重复检测、loc 覆盖、BOM/CRLF、`if` 带 `limit` | 70 文件 0 错误，0 重复，0 loc 缺失 |
-| `chaincheck.py` | 按需求逐项判定 flag/ID 链路（含 §4 三处修复的回归断言、§4.5 新模块兼容性断言） | 127 项，123 通过，4 项不通过（全部为关键词字面命中） |
+| `chaincheck.py` | 按需求逐项判定 flag/ID 链路（含 §4 三处修复的回归断言、§4.5 新模块兼容性断言） | 134 项，130 通过，4 项不通过（全部为关键词字面命中） |
 | `idea_audit.py` | 逐个 idea 抽 `picture`、统计图标复用、比对自有 gfx | 81 个 idea / 0 缺图标 / 31 个图标 |
 
 运行方式：`timeout 180 python3 chaincheck.py <包目录>`。

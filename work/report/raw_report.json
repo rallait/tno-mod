@@ -76,9 +76,9 @@
     "idea": 81,
     "focus": 34,
     "opinion": 7,
-    "decision": 76,
+    "decision": 77,
     "decision_category": 13,
-    "event": 130,
+    "event": 131,
     "scripted_effect": 82,
     "scripted_trigger": 43
   },
@@ -159,8 +159,8 @@
     }
   ],
   "loc_key_counts": {
-    "english": 888,
-    "simp_chinese": 888
+    "english": 893,
+    "simp_chinese": 893
   },
   "loc_en_only": [],
   "loc_sc_only": [],

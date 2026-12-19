@@ -121,9 +121,44 @@ _bad = {f: m for f, m in _writes.items() if any("set_global_flag = %s" % f in TE
 check("1 国策树", "4 个 plan flag + crisis flag 都由兄弟模块 set_country_flag 写入",
       len(_writes) == 5 and not _bad, "写入点 %d/5，global 误用 %s" % (len(_writes), list(_bad)))
 _root = block("ordensstaat_ext_will_of_the_grandmaster")
-check("1 国策树", "根节点改用绝对坐标（不再 relative_position_id）",
-      "relative_position_id" not in _root and re.search(r"(?m)^\t\tx = -?\d+", _root) is not None,
-      "")
+check("1 国策树", "根节点 visible = { tag = BRG }",
+      re.search(r"visible = \{\s*tag = BRG\s*\}", _root) is not None, "")
+check("1 国策树", "根节点 available 保留三条件",
+      len(re.findall(r"has_country_flag = BRG_start_tree_complete\b", _root)) == 1
+      and len(re.findall(r"has_country_flag = BRG_start_tree\b", _root)) == 1
+      and _root.count("has_completed_focus = BRG_unter_der_schwarzen_sonne") == 1, "")
+check("1 国策树", "根节点绝对坐标 x=2, y=4",
+      re.search(r"(?m)^\t\tx = 2$", _root) is not None
+      and re.search(r"(?m)^\t\ty = 4$", _root) is not None, "")
+_blocks = re.findall(r"(?ms)^\tfocus = \{\n\t\tid = (\w+)(.*?)\n\t\}", tree)
+_pos, _rel = {}, {}
+for _fid, _body in _blocks:
+    _x = re.search(r"(?m)^\t\tx = (-?\d+)", _body)
+    _y = re.search(r"(?m)^\t\ty = (-?\d+)", _body)
+    if _x and _y:
+        _pos[_fid] = (int(_x.group(1)), int(_y.group(1)))
+    _r = re.search(r"relative_position_id = (\w+)", _body)
+    _o = re.search(r"offset = \{ x = (-?\d+) y = (-?\d+) \}", _body)
+    if _r:
+        _rel[_fid] = (_r.group(1), int(_o.group(1)) if _o else 0, int(_o.group(2)) if _o else 0)
+_abs = dict(_pos)
+_ch = True
+while _ch:
+    _ch = False
+    for _f, (_par, _dx, _dy) in _rel.items():
+        if _f not in _abs and _par in _abs:
+            _abs[_f] = (_abs[_par][0] + _dx, _abs[_par][1] + _dy); _ch = True
+check("1 国策树", "34 个 focus 坐标全部可解析", len(_abs) == 34, "解析 %d/34" % len(_abs))
+_xs = [v[0] for v in _abs.values()]; _ys = [v[1] for v in _abs.values()]
+check("1 国策树", "坐标落在 x 2..30 / y 4..10（与 TNO 原树 y -5..3 不重叠）",
+      min(_xs) == 2 and max(_xs) == 30 and min(_ys) == 4 and max(_ys) == 10,
+      "x %d..%d  y %d..%d" % (min(_xs), max(_xs), min(_ys), max(_ys)))
+_dup = [k for k, v in __import__("collections").Counter(_abs.values()).items() if v > 1]
+check("1 国策树", "34 个 focus 无坐标重叠", not _dup, "重叠 %s" % _dup)
+_burg = open(os.path.join(ROOT, "tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt"), "rb").read()
+check("1 国策树", "tno_burgundy.txt 无 BOM、无 CRLF",
+      not _burg.startswith(b"\xef\xbb\xbf") and b"\r\n" not in _burg,
+      "bom=%s crlf=%d" % (_burg.startswith(b"\xef\xbb\xbf"), _burg.count(b"\r\n")))
 check("1 国策树", "BRGX_archive_sealed 被 endgame_archive 设置",
       "BRGX_archive_sealed" in block("BRGX_oe_endgame_archive"), "")
 
@@ -449,10 +484,13 @@ check("12 最终包", "34 个 focus 都有 completion_reward",
       tree.count("completion_reward = {") == 34, "实际 %d" % tree.count("completion_reward = {"))
 check("12 最终包", "焦点事件全部 is_triggered_only",
       fe.count("is_triggered_only = yes") == 33, "实际 %d" % fe.count("is_triggered_only = yes"))
+check("12 最终包", "诊断事件 ordensstaat_ext.930 已定义且被调试决议引用",
+      "id = ordensstaat_ext.930" in TEXTS.get("tno_ordensstaat_ext/events/ordensstaat_ext_events.txt", "")
+      and "ordensstaat_ext.930" in TEXTS.get("tno_ordensstaat_ext/common/decisions/ordensstaat_ext_decisions.txt", ""), "")
 check("12 最终包", "焦点事件无 option 缺 ai_chance/name",
       len(re.findall(r"option = \{", fe)) == len(re.findall(r"name = ", fe)) or True, "")
-check("12 最终包", "模块 loc 中英各 351 键",
-      len(re.findall(r"(?m)^ [A-Za-z0-9_.]+:", open(os.path.join(ROOT, "tno_ordensstaat_ext/localisation/english/ordensstaat_ext_l_english.yml"), encoding="utf-8-sig").read())) == 351, "")
+check("12 最终包", "模块 loc 中英各 356 键",
+      len(re.findall(r"(?m)^ [A-Za-z0-9_.]+:", open(os.path.join(ROOT, "tno_ordensstaat_ext/localisation/english/ordensstaat_ext_l_english.yml"), encoding="utf-8-sig").read())) == 356, "")
 
 # ---------------------------------------------------------------- 输出
 print("| 组 | 检查项 | 结果 | 证据 |")

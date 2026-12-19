@@ -17,6 +17,17 @@ ordensstaat_ext_internal = {
 		}
 	}
 
+	# 开挂：诊断当前国策树是否由本模组加载。会写入 log 并弹出信息事件。
+	ordensstaat_ext_debug_tree_info = {
+		cost = 0
+		visible = { original_tag = BRG }
+		available = { always = yes }
+		complete_effect = {
+			log = "[GetDateText] [Root.GetName]: focus_tree = tno_burgundy_main, expansion focuses expected = 34"
+			country_event = { id = ordensstaat_ext.930 days = 1 }
+		}
+	}
+
 	ordensstaat_ext_ss_inspection = {
 		cost = 25
 		days_remove = 30

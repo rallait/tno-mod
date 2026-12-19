@@ -371,3 +371,10 @@
  ordensstaat_ext_ev.33.desc:0 "最后一箱文件贴上封条：编号、登记、入库、上锁。§Y大团长在封条上签了名，然后要求把钥匙熔掉§!。熔掉的钥匙被铸成一枚镇纸，放在他桌上，压着一份空白的进度表。\n\n秘书问是否要留一份开封程序。回答是：程序在第七条，第七条已随文件一并封存。\n\n代价：这个国家仍然拥有那些计划，只是不再拥有启动它们的程序。从今天起，它只是一个普通的、难缠的邻国——至少在对外的说法里是这样。"
  ordensstaat_ext_ev.33.a:0 "封存，不再开封"
  ordensstaat_ext_ev.33.b:0 "封存，但留一把备用钥匙"
+
+ # ===== 调试：国策树自检 =====
+ ordensstaat_ext_debug_tree_info:0 "开挂：检查国策树加载"
+ ordensstaat_ext_debug_tree_info_desc:0 "写入一条日志并弹出信息事件。事件能弹出，说明本模组的 events/ 已加载；如果国策树仍看不到，问题在 common/national_focus 的加载或树结构。"
+ ordensstaat_ext.930.title:0 "国策树自检"
+ ordensstaat_ext.930.desc:0 "目标树：§Ytno_burgundy_main§!（与 TNO 原树同 ID）。扩展段应有 §Y34§! 个国策：根节点「大团长的意志」在坐标 (2,4)，A–E 五条支线在 y=4–10，收束段在右侧。\n\n如果你能看到本事件，说明本模组的事件文件已加载；若看不到扩展分支，请检查：1）本模组是否排在 TNO 之后；2）是否在用旧存档（国策树只在开新档时重新加载）；3）logs/error.log 中是否有 tno_burgundy 相关报错。"
+ ordensstaat_ext.930.a:0 "知道了。"

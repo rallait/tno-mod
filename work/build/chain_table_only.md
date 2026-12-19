@@ -1,20 +1,26 @@
 | 组 | 检查项 | 结果 | 证据 |
 | --- | --- | --- | --- |
-| 1 国策树 | focus BRGX_oe_converge_1 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:641 |
-| 1 国策树 | focus BRGX_oe_converge_2 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:691 |
-| 1 国策树 | focus BRGX_oe_converge_3 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:719 |
-| 1 国策树 | focus BRGX_oe_charter 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:757 |
-| 1 国策树 | focus BRGX_oe_recognition 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:779 |
-| 1 国策树 | focus BRGX_oe_amnesty 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:801 |
-| 1 国策树 | focus BRGX_oe_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:823 |
-| 1 国策树 | focus BRGX_oe_endgame_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:844 |
+| 1 国策树 | focus BRGX_oe_converge_1 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:537 |
+| 1 国策树 | focus BRGX_oe_converge_2 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:583 |
+| 1 国策树 | focus BRGX_oe_converge_3 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:607 |
+| 1 国策树 | focus BRGX_oe_charter 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:641 |
+| 1 国策树 | focus BRGX_oe_recognition 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:659 |
+| 1 国策树 | focus BRGX_oe_amnesty 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:677 |
+| 1 国策树 | focus BRGX_oe_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:695 |
+| 1 国策树 | focus BRGX_oe_endgame_archive 存在 | PASS | tno_ordensstaat_ext/common/national_focus/tno_burgundy.txt:712 |
 | 1 国策树 | converge_1 读 4 个 BRGX_plan_*_done | PASS | 命中 4/4 |
 | 1 国策树 | converge_3 读 BRGX_plan_*_done（3/4 组合） | PASS | 命中 4/4，3/4 组合 9 组 |
 | 1 国策树 | converge_2 读 BRGX_oc_crisis_resolved | PASS | 命中 |
 | 1 国策树 | converge 的 6 个内部分支门槛仍保留（双通道） | PASS | 缺失 [] |
 | 1 国策树 | 34 个 focus 全部带 visible | PASS | 实际 34 处 |
 | 1 国策树 | 4 个 plan flag + crisis flag 都由兄弟模块 set_country_flag 写入 | PASS | 写入点 5/5，global 误用 [] |
-| 1 国策树 | 根节点改用绝对坐标（不再 relative_position_id） | PASS |  |
+| 1 国策树 | 根节点 visible = { tag = BRG } | PASS |  |
+| 1 国策树 | 根节点 available 保留三条件 | PASS |  |
+| 1 国策树 | 根节点绝对坐标 x=2, y=4 | PASS |  |
+| 1 国策树 | 34 个 focus 坐标全部可解析 | PASS | 解析 34/34 |
+| 1 国策树 | 坐标落在 x 2..30 / y 4..10（与 TNO 原树 y -5..3 不重叠） | PASS | x 2..30  y 4..10 |
+| 1 国策树 | 34 个 focus 无坐标重叠 | PASS | 重叠 [] |
+| 1 国策树 | tno_burgundy.txt 无 BOM、无 CRLF | PASS | bom=False crlf=0 |
 | 1 国策树 | BRGX_archive_sealed 被 endgame_archive 设置 | PASS |  |
 | 2 全球计划 | BRGX_plan_elefant_done 由 final 决议设置 | PASS | BRGX_Global_Plan/common/decisions/zz_brgx_gp_elefant.txt:174 |
 | 2 全球计划 | BRGX_plan_kondor_done 由 final 决议设置 | PASS | BRGX_Global_Plan/common/decisions/zz_brgx_gp_kondor.txt:178 |
@@ -62,8 +68,8 @@
 | 5 开挂 | 按钮写入 BRGX_oe_converge_2 与上游一致 | PASS |  |
 | 5 开挂 | 按钮写入 BRGX_oe_converge_3 与上游一致 | PASS |  |
 | 5 开挂 | 无旧 .10/.11/.12 残留引用（cheat 内） | PASS | cheat 内命中 0 |
-| 6 TNO 引用 | BRG_unter_der_schwarzen_sonne 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 40 处 / 受保护 40 处 / 写操作 1 处 |
-| 6 TNO 引用 | BRG_start_tree_complete 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 39 处 / 受保护 39 处 / 写操作 6 处 |
+| 6 TNO 引用 | BRG_unter_der_schwarzen_sonne 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 6 处 / 受保护 6 处 / 写操作 1 处 |
+| 6 TNO 引用 | BRG_start_tree_complete 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 5 处 / 受保护 5 处 / 写操作 6 处 |
 | 6 TNO 引用 | BRG_the_final_moves 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 6 处 / 受保护 6 处 / 写操作 2 处 |
 | 7 违禁扫描 | end_game = 0 | PASS | 0 命中 |
 | 7 违禁扫描 | declare_war_on = 0 | **FAIL** | BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:362; BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:370; BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:378 |
@@ -125,5 +131,6 @@
 | 12 最终包 | 34 处 completion_reward 调用的 34 个事件全部已定义 | PASS | 调用 34，缺失 [] |
 | 12 最终包 | 34 个 focus 都有 completion_reward | PASS | 实际 34 |
 | 12 最终包 | 焦点事件全部 is_triggered_only | PASS | 实际 33 |
+| 12 最终包 | 诊断事件 ordensstaat_ext.930 已定义且被调试决议引用 | PASS |  |
 | 12 最终包 | 焦点事件无 option 缺 ai_chance/name | PASS |  |
-| 12 最终包 | 模块 loc 中英各 351 键 | PASS |  |
+| 12 最终包 | 模块 loc 中英各 356 键 | PASS |  |
