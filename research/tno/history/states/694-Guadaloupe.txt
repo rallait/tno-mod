@@ -1,0 +1,32 @@
+state = { #Population Done
+	id = 694
+	name = "STATE_694"
+	manpower = 302156
+
+	state_category = small_island
+
+	history = {
+		owner = FWI
+		add_core_of = FWI
+		add_claim_by = FFR
+		add_claim_by = FRS
+		#add_core_of = GUD
+		victory_points = { 9377 2 }
+		buildings = {
+			infrastructure = 3
+			barracks = 1
+			offices = 1
+			air_base = 4
+			thermoelectric_plant = 1
+			radar_station = 3
+			air_base = 1
+			9377 = {
+				naval_base = 2
+			}
+		}
+	}
+
+	provinces = {
+		9377
+	}
+}

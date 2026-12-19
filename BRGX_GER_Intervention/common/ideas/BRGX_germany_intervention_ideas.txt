@@ -1,0 +1,131 @@
+### BRGX - German Civil War Intervention ###
+### National spirits and foreign volunteer idea ###
+
+ideas = {
+	country = {
+
+		BRGX_germany_intervention_triumph = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			picture = BRG_government
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.05
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		BRGX_germany_intervention_salvage = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			picture = BRG_the_shadow_economy
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.03
+				political_power_gain = -0.03
+			}
+		}
+
+		BRGX_germany_intervention_humiliation = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			picture = BRG_bunker
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.06
+				war_support_factor = -0.03
+				political_power_gain = -0.05
+			}
+		}
+
+		# Added to the German faction that Burgundy backs.
+		BRGX_gcw_burgundian_volunteers = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = BRG_army
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.02
+				planning_speed = 0.03
+				conscription_factor = 0.01
+			}
+		}
+
+		# Decisive support package for Heydrich - three spirits, all added together.
+		BRGX_hgr_ss_zeal = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = BRG_army
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.15
+				army_defence_factor = 0.10
+				army_org_factor = 0.10
+				army_morale_factor = 0.10
+				planning_speed = 0.15
+				war_support_factor = 0.10
+				ai_focus_aggressive_factor = 0.15
+				# TNO's own GER_HGR_civil_war_offense hands HGR surrender_limit = 0.30,
+				# so Heydrich capitulates far earlier than the other contenders.
+				surrender_limit = -0.15
+			}
+		}
+
+		BRGX_hgr_burgundian_lifeline = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = BRG_industry
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_factory_max_efficiency_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.20
+				consumer_goods_use_modifier = -0.05
+			}
+		}
+
+		BRGX_hgr_wartime_economy = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = BRG_government
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = 0.10
+				conscription_factor = 0.05
+				fuel_gain_factor = 0.15
+				fuel_capacity_factor = 0.10
+				command_power_gain = 0.15
+			}
+		}
+	}
+}

@@ -1,0 +1,74 @@
+ideas = {
+	country = {
+		FML_peaceful_island_sea_war = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea FML_peaceful_island_sea_war" }
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = FML_A_Peaceful_Island_In_A_Sea_Of_War
+			modifier = {
+				stability_factor = 0.05
+				production_speed_buildings_factor = 0.1
+				inflation_rate_modifier = -0.02
+				misc_income_modifier = 0.05
+			}
+		}
+
+		FML_american_boogeyman = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea FML_american_boogeyman" }
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = FML_American_Boogeyman
+			modifier = {
+			    war_support_factor = -0.1
+				production_factory_efficiency_gain_factor = -0.15
+				conscription_factor = -0.25
+			}
+		}
+		#######Azores ideas
+		FML_american_interests = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea FML_american_interests" }
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = FML_American_Interests
+			modifier = {
+				consumer_goods_use_modifier = -0.1
+				gdp_growth_modifier = 0.5
+				training_time_factor = -0.1
+				command_power_gain = -0.05
+			}
+		}
+
+		FML_little_piece_paradise = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea FML_little_piece_paradise" }
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = FML_Little_Piece_of_Paradise
+			modifier = {
+				stability_factor = 0.1
+				industry_free_repair_factor = 0.15
+				production_speed_infrastructure_factor = 0.1
+				monthly_population = 0.05
+			}
+		}
+	}
+}

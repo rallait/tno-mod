@@ -1,0 +1,19 @@
+### BRGX - German Civil War Intervention ###
+### Opinion modifiers ###
+
+opinion_modifiers = {
+	BRGX_germany_backed = {
+		value = 25
+		months = 36
+	}
+
+	BRGX_germany_grateful = {
+		value = 60
+		months = 60
+	}
+
+	BRGX_germany_resentful = {
+		value = -30
+		months = 36
+	}
+}

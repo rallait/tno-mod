@@ -1,0 +1,376 @@
+### BRGX - German Civil War Intervention ###
+### Player-only decisions. AI never takes them (ai_will_do = 0). ###
+
+BRGX_germany_intervention_category = {
+
+	##################################################
+	### Heydrich line (only if the TNO SS channel is closed) ###
+	##################################################
+
+	BRGX_gcw_back_hgr_1 = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = HGR
+			NOT = { has_country_flag = BRGX_gcw_side_locked }
+			NOT = { has_country_flag = BRGX_gcw_hgr_stage1 }
+			NOT = { has_completed_focus = BRG_the_call_to_arms }
+			NOT = { has_country_flag = BRG_GCW_advisor_level_1_flag }
+			NOT = { has_country_flag = BRG_GCW_advisor_level_2_flag }
+			NOT = { has_country_flag = BRG_GCW_advisor_level_3_flag }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_gcw_side_locked }
+			has_equipment = { infantry_equipment > 1999 }
+		}
+		fire_only_once = yes
+		days_remove = 30
+		cost = 75
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_back_hgr_1"
+			set_country_flag = BRGX_gcw_side_locked
+			set_country_flag = BRGX_gcw_backed_hgr
+			set_country_flag = BRGX_gcw_hgr_stage1
+			BRGX_gcw_fund_hgr = yes
+			country_event = { id = BRGX_gcw.90 days = 30 }
+			country_event = { id = BRGX_gcw.10 days = 1 }
+		}
+	}
+
+	BRGX_gcw_back_hgr_2 = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = HGR
+			has_country_flag = BRGX_gcw_hgr_stage1
+			NOT = { has_country_flag = BRGX_gcw_hgr_stage2 }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_gcw_hgr_stage2 }
+		}
+		fire_only_once = yes
+		days_remove = 45
+		cost = 100
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_back_hgr_2"
+			set_country_flag = BRGX_gcw_hgr_stage2
+			BRGX_gcw_volunteers_hgr = yes
+			country_event = { id = BRGX_gcw.11 days = 1 }
+		}
+	}
+
+	BRGX_gcw_back_hgr_3 = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = HGR
+			has_country_flag = BRGX_gcw_hgr_stage2
+			NOT = { has_country_flag = BRGX_gcw_hgr_stage3 }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_gcw_hgr_stage3 }
+			has_equipment = { infantry_equipment > 2999 }
+		}
+		fire_only_once = yes
+		days_remove = 60
+		cost = 150
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_back_hgr_3"
+			set_country_flag = BRGX_gcw_hgr_stage3
+			BRGX_gcw_decisive_hgr = yes
+			country_event = { id = BRGX_gcw.12 days = 1 }
+		}
+	}
+
+	##################################################
+	### Heydrich - decisive support (after all three stages) ###
+	##################################################
+
+	BRGX_gcw_hgr_decisive_support = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = HGR
+			has_country_flag = BRGX_gcw_hgr_stage3
+			NOT = { has_country_flag = BRGX_hgr_decisive_support }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_hgr_decisive_support }
+			has_equipment = { infantry_equipment > 4999 }
+			HGR = { has_war = yes }
+		}
+		fire_only_once = yes
+		days_remove = 45
+		cost = 200
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_hgr_decisive_support"
+			set_country_flag = BRGX_hgr_decisive_support
+			BRGX_gcw_hgr_decisive_support_apply = yes
+			country_event = { id = BRGX_gcw.22 days = 1 }
+		}
+	}
+
+	##################################################
+	### Bormann line ###
+	##################################################
+
+	BRGX_gcw_back_bgr_1 = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = BGR
+			NOT = { has_country_flag = BRGX_gcw_side_locked }
+			NOT = { has_country_flag = BRGX_gcw_bgr_stage1 }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_gcw_side_locked }
+			has_equipment = { infantry_equipment > 1999 }
+		}
+		fire_only_once = yes
+		days_remove = 30
+		cost = 75
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_back_bgr_1"
+			set_country_flag = BRGX_gcw_side_locked
+			set_country_flag = BRGX_gcw_backed_bgr
+			set_country_flag = BRGX_gcw_bgr_stage1
+			BRGX_gcw_fund_bgr = yes
+			country_event = { id = BRGX_gcw.90 days = 30 }
+			country_event = { id = BRGX_gcw.13 days = 1 }
+		}
+	}
+
+	BRGX_gcw_back_bgr_2 = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = BGR
+			has_country_flag = BRGX_gcw_bgr_stage1
+			NOT = { has_country_flag = BRGX_gcw_bgr_stage2 }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_gcw_bgr_stage2 }
+		}
+		fire_only_once = yes
+		days_remove = 45
+		cost = 100
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_back_bgr_2"
+			set_country_flag = BRGX_gcw_bgr_stage2
+			BRGX_gcw_volunteers_bgr = yes
+			country_event = { id = BRGX_gcw.14 days = 1 }
+		}
+	}
+
+	BRGX_gcw_back_bgr_3 = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = BGR
+			has_country_flag = BRGX_gcw_bgr_stage2
+			NOT = { has_country_flag = BRGX_gcw_bgr_stage3 }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_gcw_bgr_stage3 }
+			has_equipment = { infantry_equipment > 2999 }
+		}
+		fire_only_once = yes
+		days_remove = 60
+		cost = 150
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_back_bgr_3"
+			set_country_flag = BRGX_gcw_bgr_stage3
+			BRGX_gcw_decisive_bgr = yes
+			country_event = { id = BRGX_gcw.15 days = 1 }
+		}
+	}
+
+	##################################################
+	### Göring line ###
+	##################################################
+
+	BRGX_gcw_back_ggr_1 = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = GGR
+			NOT = { has_country_flag = BRGX_gcw_side_locked }
+			NOT = { has_country_flag = BRGX_gcw_ggr_stage1 }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_gcw_side_locked }
+			has_equipment = { infantry_equipment > 1999 }
+		}
+		fire_only_once = yes
+		days_remove = 30
+		cost = 75
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_back_ggr_1"
+			set_country_flag = BRGX_gcw_side_locked
+			set_country_flag = BRGX_gcw_backed_ggr
+			set_country_flag = BRGX_gcw_ggr_stage1
+			BRGX_gcw_fund_ggr = yes
+			country_event = { id = BRGX_gcw.90 days = 30 }
+			country_event = { id = BRGX_gcw.16 days = 1 }
+		}
+	}
+
+	BRGX_gcw_back_ggr_2 = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = GGR
+			has_country_flag = BRGX_gcw_ggr_stage1
+			NOT = { has_country_flag = BRGX_gcw_ggr_stage2 }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_gcw_ggr_stage2 }
+		}
+		fire_only_once = yes
+		days_remove = 45
+		cost = 100
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_back_ggr_2"
+			set_country_flag = BRGX_gcw_ggr_stage2
+			BRGX_gcw_volunteers_ggr = yes
+			country_event = { id = BRGX_gcw.17 days = 1 }
+		}
+	}
+
+	BRGX_gcw_back_ggr_3 = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = GGR
+			has_country_flag = BRGX_gcw_ggr_stage2
+			NOT = { has_country_flag = BRGX_gcw_ggr_stage3 }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_gcw_ggr_stage3 }
+			has_equipment = { infantry_equipment > 2999 }
+		}
+		fire_only_once = yes
+		days_remove = 60
+		cost = 150
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_back_ggr_3"
+			set_country_flag = BRGX_gcw_ggr_stage3
+			BRGX_gcw_decisive_ggr = yes
+			country_event = { id = BRGX_gcw.18 days = 1 }
+		}
+	}
+
+	##################################################
+	### Speer line ###
+	##################################################
+
+	BRGX_gcw_back_sgr_1 = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = SGR
+			NOT = { has_country_flag = BRGX_gcw_side_locked }
+			NOT = { has_country_flag = BRGX_gcw_sgr_stage1 }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_gcw_side_locked }
+			has_equipment = { infantry_equipment > 1999 }
+		}
+		fire_only_once = yes
+		days_remove = 30
+		cost = 75
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_back_sgr_1"
+			set_country_flag = BRGX_gcw_side_locked
+			set_country_flag = BRGX_gcw_backed_sgr
+			set_country_flag = BRGX_gcw_sgr_stage1
+			BRGX_gcw_fund_sgr = yes
+			country_event = { id = BRGX_gcw.90 days = 30 }
+			country_event = { id = BRGX_gcw.19 days = 1 }
+		}
+	}
+
+	BRGX_gcw_back_sgr_2 = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = SGR
+			has_country_flag = BRGX_gcw_sgr_stage1
+			NOT = { has_country_flag = BRGX_gcw_sgr_stage2 }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_gcw_sgr_stage2 }
+		}
+		fire_only_once = yes
+		days_remove = 45
+		cost = 100
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_back_sgr_2"
+			set_country_flag = BRGX_gcw_sgr_stage2
+			BRGX_gcw_volunteers_sgr = yes
+			country_event = { id = BRGX_gcw.20 days = 1 }
+		}
+	}
+
+	BRGX_gcw_back_sgr_3 = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = SGR
+			has_country_flag = BRGX_gcw_sgr_stage2
+			NOT = { has_country_flag = BRGX_gcw_sgr_stage3 }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_gcw_sgr_stage3 }
+			has_equipment = { infantry_equipment > 2999 }
+		}
+		fire_only_once = yes
+		days_remove = 60
+		cost = 150
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_back_sgr_3"
+			set_country_flag = BRGX_gcw_sgr_stage3
+			BRGX_gcw_decisive_sgr = yes
+			country_event = { id = BRGX_gcw.21 days = 1 }
+		}
+	}
+}

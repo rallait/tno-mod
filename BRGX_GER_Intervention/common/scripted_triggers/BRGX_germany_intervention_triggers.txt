@@ -1,0 +1,37 @@
+### BRGX - German Civil War Intervention ###
+### Scripted triggers ###
+
+BRGX_gcw_can_intervene = {
+	has_global_flag = german_civil_war
+	NOT = {
+		has_global_flag = german_civil_war_end
+	}
+	NOT = {
+		has_country_flag = BRGX_gcw_resolved
+	}
+	NOT = {
+		has_country_flag = BRG_collapsed
+	}
+	NOT = {
+		has_country_flag = BRG_Revolted
+	}
+}
+
+BRGX_gcw_war_over = {
+	OR = {
+		has_global_flag = german_civil_war_end
+		NOT = {
+			has_global_flag = german_civil_war
+		}
+	}
+}
+
+### True if Burgundy has committed to Heydrich through either the module
+### (BRGX_hgr_decisive_support) or the original TNO SS channel
+### (BRGX_hgr_official_support). Evaluated in BRG scope.
+BRGX_gcw_hgr_support_active = {
+	OR = {
+		has_country_flag = BRGX_hgr_decisive_support
+		has_country_flag = BRGX_hgr_official_support
+	}
+}

@@ -1,0 +1,23 @@
+state = { #Population Done
+	id = 900
+	name = "STATE_900"
+	provinces = {
+		11106
+	}
+	manpower = 94066
+	state_category = tiny_island
+
+
+	history = {
+		owner = SVI
+		add_core_of = SVI
+		#add_core_of = GND
+		add_claim_by = ENG
+		buildings = {
+			infrastructure = 3
+			11106 = { naval_base = 1 }
+		}
+		victory_points = { 11106 1 }
+	}
+	buildings_max_level_factor = 1.000
+}

@@ -1,0 +1,786 @@
+scripted_gui = {
+	TNO_MEX_DW_Button = {
+		window_name = "TNO_MEX_DW_Button"
+		context_type = player_context
+		parent_window_token = politics_tab
+
+		visible = {
+			has_country_flag = TNO_MEX_DW_Available
+		}
+
+		effects = {
+			TNO_MEX_DW_Open_Button_click = {
+				if = {
+					limit = { NOT = { has_country_flag = MEX_DW_open } }
+					MEX_DW_clear_connection_streak_pools = yes
+					MEX_DW_prepare_connection_streak_pool_for_selection = yes
+					set_country_flag = MEX_DW_open
+					if = {
+						limit = { check_variable = { STRONGHOLD < 2 } }
+						MEX_initialize_new_DW = yes
+					}
+					if = {
+						limit = { check_variable = { MEX_DW_zoom_array^0 < 1 } }
+						set_variable = { MEX_DW_zoom_array^0 = 1 }
+					}
+					MEX_DW_refresh_fog_shader = yes
+				}
+				else_if = {
+					limit = { has_country_flag = MEX_DW_open }
+					clr_country_flag = MEX_DW_open
+				}
+
+				clr_country_flag = gui_alert_visible
+			}
+		}
+
+		triggers = {
+			gui_alert_visible = {
+				has_country_flag = gui_alert_visible
+			}
+		}
+	}
+
+	TNO_MEX_Dirty_War = {
+		context_type = player_context
+		window_name = "TNO_MEX_Dirty_War"
+
+		visible = {
+			has_country_flag = MEX_DW_open
+		}
+
+		effects = {
+			zoom_in_click = {
+				if = {
+					limit = {
+						check_variable = { MEX_DW_zoom_array^0 < 3 }
+					}
+					add_to_variable = { MEX_DW_zoom_array^0 = 1 }
+				}
+			}
+			zoom_out_click = {
+				if = {
+					limit = {
+						# Scale 0.75 (level 1) is now the maximum supported zoom.
+						check_variable = { MEX_DW_zoom_array^0 > 1 }
+					}
+					subtract_from_variable = { MEX_DW_zoom_array^0 = 1 }
+				}
+			}
+			close_button_click = {
+				clr_country_flag = MEX_DW_open
+			}
+			events_background_mission_list_btn_click = {
+				set_variable = { MEX_DW_ev_ac_click = 0 }
+				MEX_DW_filter_actions_or_events = yes
+			}
+			actions_background_mission_list_btn_click = {
+				set_variable = { MEX_DW_ev_ac_click = 1 }
+				MEX_DW_filter_actions_or_events = yes
+			}
+			recruit_unit_add_button_click = {
+				set_temp_variable = { modif_change = 10 }
+
+				DW_MEX_modify_recruitment_size = yes
+			}
+			recruit_unit_add_button_shift_click = {
+				set_temp_variable = { modif_change = 50 }
+				DW_MEX_modify_recruitment_size = yes
+			}
+			recruit_unit_subtract_button_click = {
+				set_temp_variable = { modif_change = -10 }
+
+				DW_MEX_modify_recruitment_size = yes
+			}
+			recruit_unit_subtract_button_shift_click = {
+				set_temp_variable = { modif_change = -50 }
+				DW_MEX_modify_recruitment_size = yes
+			}
+		}
+
+		dynamic_lists = {
+
+			action_log_gridbox = {
+				array = MEX_DW_action_log_times
+				change_scope = no
+				entry_container = TNO_MEX_Dirty_War_Action_Log_Entry
+				index = action_idx
+				value = display_date
+			}
+			event_log_gridbox = {
+				array = MEX_DW_event_log_times
+				change_scope = no
+				entry_container = TNO_MEX_Dirty_War_Event_Log_Entry
+				index = event_idx
+				value = display_date
+			}
+			node_unit_showcase_battle = {
+				array = MEX_DW_selected_location:Node_In_Battle
+				change_scope = no
+				entry_container = MEX_DW_Node_Is_In_Battle_Container
+
+			}
+			node_unit_showcase_units = {
+				array = MEX_DW_selected_location:Node_Not_Battle
+				change_scope = no
+				entry_container = MEX_DW_Node_Is_Not_In_Battle_Container
+			}
+			unit_showcase_gridbox = {
+				array = MEX_DW_selected_location:MEX_DW_node_units
+				change_scope = yes
+				entry_container = TNO_MEX_Dirty_War_Units_Entry
+				index = action_idx
+				value = display_unit
+			}
+			recruit_unit_gridbox = {
+				array = MEX_DW_recruit_unit_box
+				change_scope = no
+				entry_container = dw_recruit_units_container
+			}
+			node_info_tab_gridbox = {
+				array = MEX_DW_node_info_box
+				change_scope = no
+				entry_container = dw_node_info_tab_container
+			}
+			dw_gen_info_tab_gridbox = {
+				array = MEX_DW_gen_info_box
+				change_scope = no
+				entry_container = dw_dw_info_tab_container
+			}
+			dw_more_info_tab_gridbox = {
+				array = MEX_DW_more_info_box
+				change_scope = no
+				entry_container = dw_dw_gen_tab_container
+			}
+			dw_dfs_info_gridbox = {
+				array = MEX_DW_DFS_info_box
+				change_scope = no
+				entry_container = dw_dfs_dfs_tab_container
+			}
+			dw_node_info_pie_chart_gridbox = {
+				array = MEX_DW_is_city
+				change_scope = no
+				entry_container = dw_node_info_pie_chart
+			}
+			dw_node_info_town_factional_inf_gridbox = {
+				array = MEX_DW_is_town
+				change_scope = no
+				entry_container = dw_node_info_factions_chart
+			}
+			recruit_unit_required_arms_gridbox = {
+				array = equipment_required_name@var:MEX_DW_recruit_unit_button_array_value
+				change_scope = no
+				entry_container = dw_recruit_unit_text_box_container
+				value = eq_required_v
+				index = eq_required_i
+			}
+			dw_recruit_units_unit_gridbox = {
+				array = MEX_DW_recruitable_units_box
+				change_scope = no
+				entry_container = dw_recruit_units_unit_entry_container
+				value = unit_idx
+			}
+			dw_leftist_guerilla_gridbox = {
+				array = MEX_DW_leftist_guerilla_array
+				change_scope = no
+				entry_container = dw_leftist_guerilla_container
+				value = MEX_DW_leftist_guerilla_value
+				index = MEX_DW_leftist_guerilla_index
+			}
+			dw_government_forces_gridbox = {
+				array = MEX_DW_government_forces_array
+				change_scope = no
+				entry_container = dw_government_forces_container
+				value = MEX_DW_government_forces_value
+				index = MEX_DW_government_forces_index
+			}
+			leftist_guerilla_info_gridbox = {
+				array = MEX_DW_left_guerillas_found
+				change_scope = no
+				entry_container = dw_left_guerilla_found_grid_containerwindow
+				value = MEX_DW_guerillas_found_v
+			}
+			govn_guerilla_info_gridbox = {
+				array = MEX_DW_govn_guerillas_found
+				change_scope = no
+				entry_container = dw_govn_guerilla_found_grid_containerwindow
+				value = MEX_DW_guerillas_found_v
+			}
+			rightest_guerilla_info_gridbox = {
+				array = MEX_DW_right_guerillas_found
+				change_scope = no
+				entry_container = dw_right_guerilla_found_grid_containerwindow
+				value = MEX_DW_guerillas_found_v
+			}
+			dw_rightist_guerilla_gridbox = {
+				array = MEX_DW_rightist_guerilla_array
+				change_scope = no
+				entry_container = dw_rightist_guerilla_container
+				value = MEX_DW_rightist_guerilla_value
+				index = MEX_DW_rightist_guerilla_index
+			}
+			recruit_unit_button_gridbox = {
+				array = MEX_DW_recruit_unit_button_array
+				entry_container = dw_recruitment_tabs_gridbox_container
+				value = MEX_DW_recruit_unit_button_array_value
+				index = MEX_DW_recruit_unit_button_array_index
+			}
+			dw_node_city_faction_pie_chart = {
+				array = MEX_DW_ALL_GROUPS
+				change_scope = no
+				entry_container = dw_node_city_faction_slice_container
+				value = MEX_DW_ALL_GROUPS_v
+			}
+			dw_node_town_faction_chart = {
+				array = Factions_Influencing@var:MEX_DW_selected_location
+				change_scope = no
+				entry_container = dw_node_town_faction_slice_container
+				value = MEX_DW_GROUP_v
+			}
+			unit_in_battle_group1_unit_types = {
+				array = MEX_DW_selected_location:MEX_DW_First_Group_Unit_Types
+				change_scope = no
+				entry_container = dw_battle_group_1_unit_type_container
+				value = MEX_DW_UNIT_TYPE
+			}
+			unit_in_battle_group2_unit_types = {
+				array = MEX_DW_selected_location:MEX_DW_Second_Group_Unit_Types
+				change_scope = no
+				entry_container = dw_battle_group_2_unit_type_container
+				value = MEX_DW_UNIT_TYPE
+			}
+			dw_gen_info_allied_bonuses_gridbox_container = {
+				array = MEX_DW_Bonuses
+				change_scope = no
+				entry_container = dw_info_allied_bonuses_gridbox_entry
+				value = MEX_DW_BONUS_V
+			}
+			unit_in_battle_group1_active_bonuses = {
+				array = Active_Bonuses@var:MEX_DW_selected_location:MEX_DW_Battle_First_Group
+				change_scope = no
+				entry_container = dw_info_allied_bonuses_gridbox_entry
+				value = MEX_DW_BONUS_V
+			}
+			unit_in_battle_group2_active_bonuses = {
+				array = Active_Bonuses@var:MEX_DW_selected_location:MEX_DW_Battle_Second_Group
+				change_scope = no
+				entry_container = dw_info_allied_bonuses_gridbox_entry
+				value = MEX_DW_BONUS_V
+			}
+			dw_node_actions_gridbox = {
+				array = MEX_DW_sel_node_action
+				change_scope = no
+				entry_container = dw_node_action_grid_containerwindow
+				value = MEX_DW_NODE_ACTION_V
+			}
+		}
+
+		properties = {
+			dw_dfs_gallery_scene = { frame = MEX_DW_DFS_gallery_frame }
+			battle_progbar_leans = {
+				frame = MEX_DW_selected_location:MEX_DW_Battle_leans
+				image = "GFX_MEX_DW_Battle_Lean_Progbar_[MEX_DW_GET_BATTLE_LEAN_FACS]"
+			}
+			dw_bonus_img_outline = {
+				frame = Active_group@var:MEX_DW_BONUS_V
+			}
+			dw_bonus_img = {
+				image = "GFX_[?MEX_DW_BONUS_V.GetTokenKey]"
+			}
+			dw_node_battle_group_1_unit_type_img = {
+				image = "GFX_[?MEX_DW_UNIT_TYPE.GetTokenKey]_vsmall"
+			}
+			dw_node_battle_group_2_unit_type_img = {
+				image = "GFX_[?MEX_DW_UNIT_TYPE.GetTokenKey]_vsmall"
+			}
+			node_battle_group1_faction_icon = {
+				image = "[MEX_DW_Battle_Get_Faction_Allignment]"
+			}
+			node_battle_group2_faction_icon = {
+				image = "[MEX_DW_Battle_Get_Faction_Allignment_2]"
+			}
+			dw_unit_outline_entry = {
+				frame = is_unit_selected
+			}
+			recruit_unit_background = {
+				image = "GFX_[?MEX_DW_recruit_unit_button_array_value.GetTokenKey]_Recruitment_Background"
+			}
+			dw_node_town_faction_outline = {
+				image = "GFX_MEX_DW_[MEX_DW_Get_Factional_Allignment]_group_node"
+			}
+			faction_control_pie = {
+				image = "GFX_MEX_DW_control_pie"
+				frame = control_frame@var:MEX_DW_ALL_GROUPS_v
+			}
+			dw_unit_icon_entry = {
+				image = "GFX_[?MEX_DW_UNIT_TYPE.GetTokenKey]"
+			}
+			dw_unit_faction_icon = {
+				image = "GFX_[?MEX_DW_alliegance.GetTokenKey]"
+			}
+			faction_icon = {
+				image = "[MEX_DW_faction_icon]"
+			}
+			unit_identifier_icon = {
+				image = "[MEX_DW_Get_Unit_icon]"
+			}
+			inactive_leftist_guerrillas = {
+				frame = active_leftist_guerrillas
+			}
+			inactive_rightist_guerrillas = {
+				frame = active_rightist_guerrillas
+			}
+			DW_intensity_bar = {
+				frame = dw_intensity
+			}
+			DW_dfs_loyalty_bar = {
+				frame = MEX_DW_DFS_LOYALTY
+			}
+
+			node_intel_progbar = {
+				frame = MEX_DW_intel_animprog
+			}
+
+		}
+		effects = {
+			dw_unit_regiment_select_btn_click = {
+				if = {
+					limit = {
+						is_in_array = {
+							array = MEX.selected_regiments
+							value = display_unit
+						}
+					}
+					remove_from_array = {
+						array = MEX.selected_regiments
+						value = display_unit
+					}
+					set_variable = { is_unit_selected = 1 }
+					MEX = { MEX_DW_prepare_connection_streak_pool_for_selection = yes }
+				}
+				else_if = {
+					limit = {
+						NOT = { check_variable = { MEX_DW_NODES_TRAVELABLE = 0 } }
+						check_variable = { MEX_DW_alliegance = token:MEX_Faction_GOVERNMENT }
+					}
+					add_to_array = { MEX.selected_regiments = display_unit }
+					set_variable = { is_unit_selected = 2 }
+					MEX = { MEX_DW_prepare_connection_streak_pool_for_selection = yes }
+
+				}
+			}
+			recruit_unit_decrease_regiment_size_click = {
+				set_temp_variable = { modif_change = MEX_DW_Recruit_Click_Change }
+				multiply_temp_variable = { modif_change = -1 }
+				DW_MEX_modify_recruitment_size = yes
+				log = "CLICKED [?unit_idx]"
+			}
+			recruit_unit_increase_regiment_size_click = {
+				set_temp_variable = { modif_change = MEX_DW_Recruit_Click_Change }
+				DW_MEX_modify_recruitment_size = yes
+				log = "CLICKED [?unit_idx]"
+			}
+			action_log_desc_tooltip_click = {
+				log = "CLICKED [?action_idx] [?MEX_DW_action_log_targets^action_idx]"
+				set_variable = { MEX.MEX_DW_selected_location = MEX_DW_action_log_targets^action_idx }
+			}
+			DFS_info_button_click = {
+				MEX_DW_clear_all_top_arrs = yes
+				if = {
+					limit = {
+						check_variable = { MEX_DW_gen_info_box^num < 1 }
+					}
+					add_to_array = { MEX_DW_gen_info_box = 0 }
+				}
+
+
+			}
+			node_info_button_click = {
+				MEX_DW_clear_all_top_arrs = yes
+				if = {
+					limit = {
+						check_variable = { MEX_DW_node_info_box^num < 1 }
+					}
+					add_to_array = { MEX_DW_node_info_box = 0 }
+					MEX_DW_update_gui_elements = yes
+				}
+
+			}
+			dw_info_button_click = {
+				MEX_DW_clear_all_top_arrs = yes
+				if = {
+					limit = {
+						check_variable = { MEX_DW_more_info_box^num < 1 }
+					}
+					add_to_array = { MEX_DW_more_info_box = 0 }
+				}
+			}
+			dw_dfs_info_button_click = {
+				MEX_DW_DFS_gallery_open = yes
+				MEX_DW_clear_all_top_arrs = yes
+				if = {
+					limit = {
+						check_variable = { MEX_DW_DFS_info_box^num < 1 }
+					}
+					add_to_array = { MEX_DW_DFS_info_box = 0 }
+				}
+			}
+			dw_dfs_gallery_previous_click = { MEX_DW_DFS_gallery_previous = yes }
+			dw_dfs_gallery_next_click = { MEX_DW_DFS_gallery_next = yes }
+			dw_dfs_gallery_overview_click = { MEX_DW_DFS_gallery_overview = yes }
+			recruit_unit_button_click = {
+				MEX_DW_clear_all_top_arrs = yes
+				if = {
+					limit = {
+						check_variable = { MEX_DW_recruit_unit_box^num < 1 }
+					}
+					add_to_array = { MEX_DW_recruit_unit_box = 0 }
+				}
+
+
+			}
+			recruit_unit_button_thingy_click = {
+				MEX_DW_Recruit_Unit_Clear_Everything = yes
+			}
+		}
+		triggers = {
+			dw_bonus_img_click_enabled = {
+				check_variable = { Active_group@var:MEX_DW_BONUS_V > -1 }
+			}
+			dw_bonus_img_outline_click_enabled = {
+				check_variable = { Active_group@var:MEX_DW_BONUS_V > -1 }
+			}
+			recruit_unit_button_thingy_click_enabled = {
+				check_variable = { MEX_DW_Can_Recruit_Unit = 1 }
+			}
+			recruit_unit_background_visible = {
+				NOT = { check_variable = { MEX_DW_recruit_unit_button_array_value = 0 } }
+			}
+			recruit_unit_subtract_button_visible = {
+				NOT = { check_variable = { MEX_DW_recruit_unit_button_array_value = 0 } }
+			}
+			recruit_unit_add_button_visible = {
+				NOT = { check_variable = { MEX_DW_recruit_unit_button_array_value = 0 } }
+			}
+			recruit_unit_type_title_visible = {
+				NOT = { check_variable = { MEX_DW_recruit_unit_button_array_value = 0 } }
+			}
+			recruit_unit_cost_title_visible = {
+				NOT = { check_variable = { MEX_DW_recruit_unit_button_array_value = 0 } }
+			}
+
+			node_intel_progbar_click_enabled = {
+				check_variable = { intel_progbar_anim_update = 1 }
+			}
+			faction_control_pie_click_enabled = {
+				check_variable = { MEX_DW_control_pie_animation_update = 1 }
+			}
+			faction_control_pie_background_visible = {
+				check_variable = { MEX_DW_selected_location:MEX_DW_node_type = 1 }
+			}
+			faction_control_pie_visible = {
+				check_variable = { MEX_DW_selected_location:MEX_DW_node_type = 1 }
+				meta_trigger = {
+					text = {
+						check_variable = { MEX_DW_selected_location:[FAC_TOKEN]_control > 0 }
+					}
+					FAC_TOKEN = "[?MEX_DW_ALL_GROUPS_v.GetTokenKey]"
+				}
+			}
+			dw_node_town_faction_name_visible = {
+				NOT = { check_variable = { MEX_DW_GROUP_v = 3 } }
+			}
+			node_info_button_click_enabled = {
+				check_variable = { MEX_DW_selected_location > 0 }
+			}
+			recruit_unit_button_click_enabled = {
+				check_variable = { MEX_DW_selected_location > 0 }
+				check_variable = { MEX_DW_selected_location:Is_In_Battle = 0 }
+				var:MEX_DW_selected_location = {
+					MEX_dw_is_node_allegence_known = yes
+					check_variable = { MEX_DW_controller = token:MEX_Faction_GOVERNMENT }
+				}
+				all_of = {
+					array = MEX_DW_selected_location:MEX_DW_node_units
+					value = node_unit
+
+					set_temp_variable = { unit_fac = node_unit:MEX_DW_alliegance }
+					check_variable = { factional_allignment@var:unit_fac = 0 }
+				}
+
+			}
+			recruit_unit_gridbox_visible = {
+				check_variable = { MEX_DW_recruit_unit_box^num = 1 }
+			}
+			node_info_tab_gridbox_visible = {
+				check_variable = { MEX_DW_node_info_box^num = 1 }
+			}
+			dw_gen_info_tab_gridbox_visible = {
+				check_variable = { MEX_DW_gen_info_box^num = 1 }
+			}
+			dw_more_info_tab_gridbox_visible = {
+				check_variable = { MEX_DW_more_info_box^num = 1 }
+			}
+			dw_dfs_info_gridbox_visible = {
+				check_variable = { MEX_DW_DFS_info_box^num = 1 }
+			}
+			dw_dfs_gallery_name_0_click_enabled = {
+				check_variable = { MEX_DW_DFS_gallery_restart = 1 }
+			}
+			dw_dfs_gallery_name_1_click_enabled = {
+				check_variable = { MEX_DW_DFS_gallery_restart = 1 }
+			}
+			dw_dfs_gallery_name_2_click_enabled = {
+				check_variable = { MEX_DW_DFS_gallery_restart = 1 }
+			}
+			dw_dfs_gallery_scene_click_enabled = {
+				check_variable = { MEX_DW_DFS_gallery_restart = 1 }
+			}
+			dw_dfs_gallery_card_click_enabled = {
+				check_variable = { MEX_DW_DFS_gallery_description_restart = 1 }
+			}
+			dw_dfs_gallery_card_visible = {
+				check_variable = { MEX_DW_DFS_gallery_focused = 1 }
+			}
+			dw_dfs_gallery_previous_click_enabled = {
+				NOT = { check_variable = { MEX_DW_DFS_gallery_selected = 0 } }
+			}
+			dw_dfs_gallery_overview_click_enabled = {
+				check_variable = { MEX_DW_DFS_gallery_focused = 1 }
+			}
+			dw_dfs_gallery_next_click_enabled = {
+				NOT = { check_variable = { MEX_DW_DFS_gallery_selected = 2 } }
+			}
+			dw_node_info_pie_chart_gridbox_visible = {
+				check_variable = { MEX_DW_selected_location:MEX_DW_node_type = 1 }
+			}
+			dw_node_info_town_factional_inf_gridbox_visible = {
+				OR = {
+					check_variable = { MEX_DW_selected_location:MEX_DW_node_type = 0 }
+					check_variable = { MEX_DW_selected_location:MEX_DW_node_type = 2 }
+				}
+			}
+		}
+	}
+
+	TNO_MEX_Dirty_War_Draggable = {
+		window_name = "TNO_MEX_Dirty_War_Draggable"
+		context_type = player_context
+		parent_window_name = TNO_MEX_DW_Dirty_War_Draggable_Container
+
+		visible = {
+			always = yes
+		}
+
+
+		dynamic_lists = {
+			map_gridbox = {
+				array = MEX_DW_locations
+				change_scope = yes
+				entry_container = TNO_MEX_Dirty_War_Node
+				value = location_id
+			}
+		}
+
+		triggers = {
+			fog_map_click_enabled = {
+				check_variable = { MEX_DW_fog_shader_refresh = 1 }
+			}
+			node_connection_click_enabled = {
+				check_variable = { MEX_DW_connection_animation_update = 1 }
+			}
+			connection_travel_streak_0_click_enabled = { check_variable = { MEX_DW_connection_animation_update_0 = 1 } }
+			connection_travel_streak_1_click_enabled = { check_variable = { MEX_DW_connection_animation_update_1 = 1 } }
+			connection_travel_streak_2_click_enabled = { check_variable = { MEX_DW_connection_animation_update_2 = 1 } }
+			connection_travel_streak_3_click_enabled = { check_variable = { MEX_DW_connection_animation_update_3 = 1 } }
+			connection_travel_streak_4_click_enabled = { check_variable = { MEX_DW_connection_animation_update_4 = 1 } }
+			connection_travel_streak_5_click_enabled = { check_variable = { MEX_DW_connection_animation_update_5 = 1 } }
+			connection_travel_streak_6_click_enabled = { check_variable = { MEX_DW_connection_animation_update_6 = 1 } }
+			connection_travel_streak_7_click_enabled = { check_variable = { MEX_DW_connection_animation_update_7 = 1 } }
+			reticle_visible = {
+				check_variable = { MEX_DW_selected_location > 0 }
+			}
+			reticle_click_enabled = {
+				check_variable = { MEX_DW_reticle_animation_toggle = 1 }
+			}
+
+			unit_node_overlay_visible = {
+				check_variable = { MEX_DW_node_units^num > 0 }
+			}
+		}
+
+		properties = {
+			fog_map = {
+				frame = MEX_DW_fog_shader_frame
+			}
+
+			node_icon = {
+				x = MEX_DW_x
+				y = MEX_DW_y
+				image = "[MEX_DW_location_icon]"
+			}
+			unit_node_overlay = {
+				x = MEX_DW_x
+				y = MEX_DW_y
+			}
+			reticle = {
+				x = MEX_DW_selected_location:MEX_DW_x
+				y = MEX_DW_selected_location:MEX_DW_y
+			}
+
+		}
+
+		effects = {
+			node_icon_click = {
+				if = {
+					limit = { check_variable = { MEX.MEX_DW_selected_location = location_id } }
+					set_variable = { MEX.MEX_DW_selected_location = 0 }
+
+					MEX = {
+						if = {
+							limit = {
+								OR = {
+									check_variable = { MEX_DW_node_info_box^num > 0 }
+									check_variable = { MEX_DW_recruit_unit_box^num > 0 }
+								}
+
+							}
+							MEX_DW_clear_all_top_arrs = yes
+							add_to_array = { MEX_DW_gen_info_box = 0 }
+
+						}
+
+					}
+
+				} else = {
+					if = {
+						limit = {
+							OR = {
+								AND = {
+									is_in_array = {
+										array = MEX.MEX_DW_Regions_Focusing
+										value = MEX_DW_region
+									}
+									check_variable = { MEX.MEX_DW_Regions_Focusing^num > 0 }
+								}
+								check_variable = { MEX.MEX_DW_Regions_Focusing^num = 0 }
+							}
+						}
+						set_variable = { MEX.MEX_DW_selected_location = location_id }
+						MEX = {
+							add_to_variable = { MEX_DW_reticle_animation_toggle = 1 }
+							if = {
+								limit = { check_variable = { MEX_DW_reticle_animation_toggle > 1 } }
+								set_variable = { MEX_DW_reticle_animation_toggle = 0 }
+							}
+						}
+						if = {
+							limit = {
+								OR = {
+									NOT = { check_variable = { location_id:MEX_DW_controller = MEX_Faction_GOVERNMENT } }
+									NOT = { MEX_dw_is_node_allegence_known = yes }
+								}
+								MEX = {
+									OR = {
+										check_variable = { MEX_DW_recruit_unit_box^num > 0 }
+										check_variable = { MEX_DW_node_info_box^num > 0 }
+									}
+
+								}
+
+							}
+							MEX = {
+								MEX_DW_clear_all_top_arrs = yes
+								add_to_array = { MEX_DW_node_info_box = 0 }
+							}
+						}
+						for_each_loop = {
+							array = MEX.selected_regiments
+							value = units_clear_sel
+
+							set_variable = { units_clear_sel:is_unit_selected = 1 }
+
+						}
+						clear_array = MEX.selected_regiments
+						MEX = {
+							MEX_DW_update_gui_elements = yes
+						}
+					}
+				}
+			}
+			node_icon_shift_click = {
+				set_temp_variable = { node_From = MEX.MEX_DW_selected_location }
+				set_temp_variable = { node_To = location_id }
+				for_each_loop = {
+					array = MEX.selected_regiments
+					value = units_clear_sel
+
+					set_variable = { units_clear_sel:is_unit_selected = 1 }
+
+				}
+				MEX = {
+					MEX_DW_move_regiment = yes
+					clear_array = selected_regiments
+				}
+			}
+		}
+
+
+		properties = {
+			node_connection = {
+				x = MEX_DW_rendered_connections_diff_x^connection_idx
+				y = MEX_DW_rendered_connections_diff_y^connection_idx
+				frame = MEX_DW_rendered_connections_frame^connection_idx
+			}
+		}
+		dynamic_lists = {
+			connection_gridbox = {
+				array = MEX_DW_rendered_connections_start
+				entry_container = TNO_MEX_Dirty_War_Node_Connection
+				index = connection_idx
+			}
+		}
+		properties = {
+			connection_travel_streak_0 = { x = MEX_DW_connection_streak_x_0^connection_streak_idx_0 y = MEX_DW_connection_streak_y_0^connection_streak_idx_0 frame = MEX_DW_connection_streak_frame_0^connection_streak_idx_0 image = "GFX_[?MEX_DW_connection_streak_faction_0.GetTokenKey]_connection_travel_streak" }
+			connection_travel_streak_1 = { x = MEX_DW_connection_streak_x_1^connection_streak_idx_1 y = MEX_DW_connection_streak_y_1^connection_streak_idx_1 frame = MEX_DW_connection_streak_frame_1^connection_streak_idx_1 image = "GFX_[?MEX_DW_connection_streak_faction_1.GetTokenKey]_connection_travel_streak" }
+			connection_travel_streak_2 = { x = MEX_DW_connection_streak_x_2^connection_streak_idx_2 y = MEX_DW_connection_streak_y_2^connection_streak_idx_2 frame = MEX_DW_connection_streak_frame_2^connection_streak_idx_2 image = "GFX_[?MEX_DW_connection_streak_faction_2.GetTokenKey]_connection_travel_streak" }
+			connection_travel_streak_3 = { x = MEX_DW_connection_streak_x_3^connection_streak_idx_3 y = MEX_DW_connection_streak_y_3^connection_streak_idx_3 frame = MEX_DW_connection_streak_frame_3^connection_streak_idx_3 image = "GFX_[?MEX_DW_connection_streak_faction_3.GetTokenKey]_connection_travel_streak" }
+			connection_travel_streak_4 = { x = MEX_DW_connection_streak_x_4^connection_streak_idx_4 y = MEX_DW_connection_streak_y_4^connection_streak_idx_4 frame = MEX_DW_connection_streak_frame_4^connection_streak_idx_4 image = "GFX_[?MEX_DW_connection_streak_faction_4.GetTokenKey]_connection_travel_streak" }
+			connection_travel_streak_5 = { x = MEX_DW_connection_streak_x_5^connection_streak_idx_5 y = MEX_DW_connection_streak_y_5^connection_streak_idx_5 frame = MEX_DW_connection_streak_frame_5^connection_streak_idx_5 image = "GFX_[?MEX_DW_connection_streak_faction_5.GetTokenKey]_connection_travel_streak" }
+			connection_travel_streak_6 = { x = MEX_DW_connection_streak_x_6^connection_streak_idx_6 y = MEX_DW_connection_streak_y_6^connection_streak_idx_6 frame = MEX_DW_connection_streak_frame_6^connection_streak_idx_6 image = "GFX_[?MEX_DW_connection_streak_faction_6.GetTokenKey]_connection_travel_streak" }
+			connection_travel_streak_7 = { x = MEX_DW_connection_streak_x_7^connection_streak_idx_7 y = MEX_DW_connection_streak_y_7^connection_streak_idx_7 frame = MEX_DW_connection_streak_frame_7^connection_streak_idx_7 image = "GFX_[?MEX_DW_connection_streak_faction_7.GetTokenKey]_connection_travel_streak" }
+		}
+		dynamic_lists = {
+			connection_streak_gridbox_0 = { array = MEX_DW_connection_streak_x_0 entry_container = TNO_MEX_Dirty_War_Connection_Streak_0 index = connection_streak_idx_0 }
+			connection_streak_gridbox_1 = { array = MEX_DW_connection_streak_x_1 entry_container = TNO_MEX_Dirty_War_Connection_Streak_1 index = connection_streak_idx_1 }
+			connection_streak_gridbox_2 = { array = MEX_DW_connection_streak_x_2 entry_container = TNO_MEX_Dirty_War_Connection_Streak_2 index = connection_streak_idx_2 }
+			connection_streak_gridbox_3 = { array = MEX_DW_connection_streak_x_3 entry_container = TNO_MEX_Dirty_War_Connection_Streak_3 index = connection_streak_idx_3 }
+			connection_streak_gridbox_4 = { array = MEX_DW_connection_streak_x_4 entry_container = TNO_MEX_Dirty_War_Connection_Streak_4 index = connection_streak_idx_4 }
+			connection_streak_gridbox_5 = { array = MEX_DW_connection_streak_x_5 entry_container = TNO_MEX_Dirty_War_Connection_Streak_5 index = connection_streak_idx_5 }
+			connection_streak_gridbox_6 = { array = MEX_DW_connection_streak_x_6 entry_container = TNO_MEX_Dirty_War_Connection_Streak_6 index = connection_streak_idx_6 }
+			connection_streak_gridbox_7 = { array = MEX_DW_connection_streak_x_7 entry_container = TNO_MEX_Dirty_War_Connection_Streak_7 index = connection_streak_idx_7 }
+		}
+
+		dynamic_lists = {
+			map_contents = {
+				array = MEX_DW_placeholder
+				entry_container = TNO_MEX_Dirty_War_Map_Contents
+			}
+			zoom_level = {
+				array = MEX_DW_zoom_array
+				entry_container = "[MEX_DW_zoom_level]"
+			}
+
+		}
+
+
+		dynamic_lists = {
+		}
+
+		properties = {
+		}
+
+
+	}
+
+}

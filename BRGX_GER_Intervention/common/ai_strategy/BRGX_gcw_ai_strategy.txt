@@ -1,0 +1,51 @@
+### BRGX - German Civil War Intervention ###
+### AI strategy for Heydrich once Burgundy commits decisively. ###
+###
+### Purely additive: TNO's own GCW strategies are left untouched, and this block
+### only enables for HGR after BRGX_hgr_decisive_support_applied is set.
+
+BRGX_hgr_decisive_ai = {
+	enable = {
+		tag = HGR
+		has_country_flag = BRGX_hgr_decisive_support_applied
+		has_global_flag = german_civil_war
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = conquer
+		id = BGR
+		value = 1000
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = GGR
+		value = 1000
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = SGR
+		value = 1000
+	}
+
+	ai_strategy = {
+		type = consider_weak
+		id = BGR
+		value = 500
+	}
+
+	ai_strategy = {
+		type = consider_weak
+		id = GGR
+		value = 500
+	}
+
+	ai_strategy = {
+		type = consider_weak
+		id = SGR
+		value = 500
+	}
+}

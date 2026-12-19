@@ -1,0 +1,1126 @@
+scripted_gui = {
+	TNO_MEX_PRI_OpenButtonContainer = {
+		window_name = "TNO_MEX_PRI_AccessButton"
+		context_type = player_context
+		parent_window_token = politics_tab
+
+		visible = {
+			tag = MEX
+		}
+
+		effects = {
+			TNO_MEX_PRI_OpenButton_click = {
+				if = {
+					limit = { NOT = { has_country_flag = TNO_MEX_PRI_GUI_Open } }
+					set_country_flag = TNO_MEX_PRI_GUI_Open
+					MEX_PRI_prepare_circle_animation = yes
+					MEX_PRI_show_history_graph = yes
+				}
+				else_if = {
+					limit = { has_country_flag = TNO_MEX_PRI_GUI_Open }
+					clr_country_flag = TNO_MEX_PRI_GUI_Open
+				}
+				clr_country_flag = gui_alert_visible
+			}
+			TNO_MEX_PRI_OpenButton_right_click = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+						is_debug = yes
+					}
+					set_country_flag = TNO_MEX_PRI_GUI_Debug
+				}
+				else_if = {
+					limit = {
+						has_country_flag = TNO_MEX_PRI_GUI_Debug
+						is_debug = yes
+					}
+					clr_country_flag = TNO_MEX_PRI_GUI_Debug
+				}
+			}
+		}
+
+		triggers = {
+			gui_alert_visible = {
+				has_country_flag = gui_alert_visible
+			}
+		}
+	}
+
+
+	TNO_MEX_PRI_DisplayContainer = {
+		context_type = player_context
+		parent_window_token = "TNO_MEX_PRI_OpenButtonContainer"
+		window_name = "TNO_MEX_PRI_Display"
+
+		visible = {
+			has_country_flag = TNO_MEX_PRI_GUI_Open
+		}
+
+		properties = {
+			happiness_bar = {
+				frame = MEX_PRI_group_loyalty^MEX_PRI_selected_group
+			}
+			power_bar = {
+				frame = MEX_PRI_group_power^MEX_PRI_selected_group
+			}
+			corruption_bar = {
+				frame = MEX_PRI_group_corruption^MEX_PRI_selected_group
+			}
+			support_bar = {
+				frame = MEX_PRI_group_support^MEX_PRI_selected_group
+			}
+			madrazo_bar = {
+				frame = MEX_PRI_group_madrazo_pop^MEX_PRI_selected_group
+			}
+			lozano_bar = {
+				frame = MEX_PRI_group_lozano_pop^MEX_PRI_selected_group
+			}
+			kabuki_tension_meter = {
+				frame = MEX_PRI_kabuki_effect_tension
+			}
+			kabuki_pact_strength = {
+				frame = MEX_PRI_kabuki_effect_pact_strength
+			}
+			doctors_strike_tension_meter = {
+				frame = MEX_PRI_doctors_strike_tension
+			}
+			doctors_strike_pact_strength_meter = {
+				frame = MEX_PRI_doctors_strike_pact_strength
+			}
+			intern_union_radicalism_frame = {
+				frame = MEX_PRI_doctors_strike_intern_target_radicalism_var
+			}
+			intern_union_radicalism = {
+				frame = intern_target_radicalism
+			}
+			doctor_union_radicalism_frame = {
+				frame = MEX_PRI_doctors_strike_doctor_target_radicalism_var
+			}
+			doctor_union_radicalism = {
+				frame = doctor_target_radicalism
+			}
+			workers_circle_support = {
+				frame = MEX_PRI_group_support^0
+			}
+			peasants_circle_support = {
+				frame = MEX_PRI_group_support^1
+			}
+			dfs_circle_support = {
+				frame = MEX_PRI_group_support^2
+			}
+			intellectuals_circle_support = {
+				frame = MEX_PRI_group_support^3
+			}
+			businessmen_circle_support = {
+				frame = MEX_PRI_group_support^4
+			}
+			officials_circle_support = {
+				frame = MEX_PRI_group_support^5
+			}
+
+			workers_circle_corruption = {
+				frame = MEX_PRI_circle_corruption_frame^0
+			}
+			peasants_circle_corruption = {
+				frame = MEX_PRI_circle_corruption_frame^1
+			}
+			dfs_circle_corruption = {
+				frame = MEX_PRI_circle_corruption_frame^2
+			}
+			intellectuals_circle_corruption = {
+				frame = MEX_PRI_circle_corruption_frame^3
+			}
+			businessmen_circle_corruption = {
+				frame = MEX_PRI_circle_corruption_frame^4
+			}
+			officials_circle_corruption = {
+				frame = MEX_PRI_circle_corruption_frame^5
+			}
+
+			workers_circle_power = {
+				frame = MEX_PRI_circle_power_frame^0
+			}
+			peasants_circle_power = {
+				frame = MEX_PRI_circle_power_frame^1
+			}
+			dfs_circle_power = {
+				frame = MEX_PRI_circle_power_frame^2
+			}
+			intellectuals_circle_power = {
+				frame = MEX_PRI_circle_power_frame^3
+			}
+			businessmen_circle_power = {
+				frame = MEX_PRI_circle_power_frame^4
+			}
+			officials_circle_power = {
+				frame = MEX_PRI_circle_power_frame^5
+			}
+			workers_circle_happiness = {
+				frame = MEX_PRI_circle_loyalty_frame^0
+			}
+			peasants_circle_happiness = {
+				frame = MEX_PRI_circle_loyalty_frame^1
+			}
+			dfs_circle_happiness = {
+				frame = MEX_PRI_circle_loyalty_frame^2
+			}
+			intellectuals_circle_happiness = {
+				frame = MEX_PRI_circle_loyalty_frame^3
+			}
+			businessmen_circle_happiness = {
+				frame = MEX_PRI_circle_loyalty_frame^4
+			}
+			officials_circle_happiness = {
+				frame = MEX_PRI_circle_loyalty_frame^5
+			}
+
+
+
+			workers_circle_madrazo = {
+				frame = MEX_PRI_group_madrazo_pop^0
+			}
+			peasants_circle_madrazo = {
+				frame = MEX_PRI_group_madrazo_pop^1
+			}
+			dfs_circle_madrazo = {
+				frame = MEX_PRI_group_madrazo_pop^2
+			}
+			intellectuals_circle_madrazo = {
+				frame = MEX_PRI_group_madrazo_pop^3
+			}
+			businessmen_circle_madrazo = {
+				frame = MEX_PRI_group_madrazo_pop^4
+			}
+			officials_circle_madrazo = {
+				frame = MEX_PRI_group_madrazo_pop^5
+			}
+
+			workers_circle_lozano = {
+				frame = MEX_PRI_group_lozano_pop^0
+			}
+			peasants_circle_lozano = {
+				frame = MEX_PRI_group_lozano_pop^1
+			}
+			dfs_circle_lozano = {
+				frame = MEX_PRI_group_lozano_pop^2
+			}
+			intellectuals_circle_lozano = {
+				frame = MEX_PRI_group_lozano_pop^3
+			}
+			businessmen_circle_lozano = {
+				frame = MEX_PRI_group_lozano_pop^4
+			}
+			officials_circle_lozano = {
+				frame = MEX_PRI_group_lozano_pop^5
+			}
+			#ammri_fail_counter = {
+			#	frame = intern_fail_counter
+			#}
+			#amm_fail_counter = {
+			#	frame = doctor_fail_counter
+			#}
+		}
+
+		dynamic_lists = {
+			history_graph_vertical_grid = {
+				array = MEX_PRI_graph_month_indices
+				index = graph_month_grid_idx
+				value = graph_month_date_index
+				change_scope = no
+				entry_container = MEX_PRI_history_graph_vertical_grid_entry
+			}
+			history_graph_horizontal_grid = {
+				array = MEX_PRI_graph_axis_labels
+				index = graph_axis_idx
+				value = graph_axis_value
+				change_scope = no
+				entry_container = MEX_PRI_history_graph_horizontal_grid_entry
+			}
+			loyalty_history_segments = {
+				array = MEX_PRI_loyalty_history_graph_frames
+				index = segment_idx
+				value = loyalty_segment_value
+				change_scope = no
+				entry_container = MEX_PRI_loyalty_history_segment
+			}
+			power_history_segments = {
+				array = MEX_PRI_power_history_graph_frames
+				index = segment_idx
+				value = power_segment_value
+				change_scope = no
+				entry_container = MEX_PRI_power_history_segment
+			}
+			corruption_history_segments = {
+				array = MEX_PRI_corruption_history_graph_frames
+				index = segment_idx
+				value = corruption_segment_value
+				change_scope = no
+				entry_container = MEX_PRI_corruption_history_segment
+			}
+			crisis_box_container = {
+				array = MEX_PRI_active_crisis_panel
+				change_scope = no
+				entry_container = "[TNO_MEX_PRI_Crisis_Panel_Type]"
+			}
+		}
+
+		properties = {
+			history_graph_horizontal_grid_line = {
+				y = MEX_PRI_graph_axis_offsets^graph_axis_idx
+			}
+			history_graph_axis_label = {
+				y = MEX_PRI_graph_axis_offsets^graph_axis_idx
+			}
+			loyalty_history_segment = {
+				frame = loyalty_segment_value
+			}
+			power_history_segment = {
+				frame = power_segment_value
+			}
+			corruption_history_segment = {
+				frame = MEX_PRI_corruption_history_graph_frames^segment_idx
+			}
+			crisis_image = {
+				image = "[MEX_PRI_crisis_image]"
+			}
+			big_action_1_img = {
+				image = "[MEX_PRI_big_1_image]"
+			}
+			big_action_2_img = {
+				image = "[MEX_PRI_big_2_image]"
+			}
+			big_action_3_img = {
+				image = "[MEX_PRI_big_3_image]"
+			}
+			big_action_4_img = {
+				image = "[MEX_PRI_big_4_image]"
+			}
+			MEX_PRI_mateos_ordaz_friendship = {
+				frame = mateos_ordaz_friendship_var
+			}
+			the_crisis_builds_up_image = {
+				image = "[MEX_kabuki_the_crisis_builds_up_image]"
+			}
+			the_crisis_continues_image = {
+				image = "[MEX_kabuki_the_crisis_continues_image]"
+			}
+			the_crisis_ends_image = {
+				image = "[MEX_kabuki_the_crisis_ends_image]"
+			}
+		}
+
+		effects = {
+			TNO_Mexico_PRI_GUI_close_button_click = {
+				clr_country_flag = TNO_MEX_PRI_GUI_Open
+			}
+			workers_circle_base_click = {
+				set_variable = { MEX_PRI_selected_group = 0 }
+				MEX_PRI_build_history_graph = yes
+			}
+			peasants_circle_base_click = {
+				set_variable = { MEX_PRI_selected_group = 1 }
+				MEX_PRI_build_history_graph = yes
+			}
+			dfs_circle_base_click = {
+				set_variable = { MEX_PRI_selected_group = 2 }
+				MEX_PRI_build_history_graph = yes
+			}
+			intellectuals_circle_base_click = {
+				set_variable = { MEX_PRI_selected_group = 3 }
+				MEX_PRI_build_history_graph = yes
+			}
+			businessmen_circle_base_click = {
+				set_variable = { MEX_PRI_selected_group = 4 }
+				MEX_PRI_build_history_graph = yes
+			}
+			officials_circle_base_click = {
+				set_variable = { MEX_PRI_selected_group = 5 }
+				MEX_PRI_build_history_graph = yes
+			}
+			crisis_down_button_click = {
+				clear_array = MEX_PRI_active_crisis_panel
+				if = {
+					limit = {
+						check_variable = { MEX_PRI_crisis_number = 0 }
+					}
+					add_to_array = { MEX_PRI_active_crisis_panel = 1 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { MEX_PRI_crisis_number = 1 }
+					}
+					add_to_array = { MEX_PRI_active_crisis_panel = 2 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { MEX_PRI_crisis_number = 2 }
+					}
+					add_to_array = { MEX_PRI_active_crisis_panel = 3 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { MEX_PRI_crisis_number = 3 }
+					}
+					add_to_array = { MEX_PRI_active_crisis_panel = 4 }
+				}
+			}
+			crisis_up_button_click = {
+				clear_array = MEX_PRI_active_crisis_panel
+			}
+		}
+
+		triggers = {
+			crisis_down_button_visible = { check_variable = { MEX_PRI_active_crisis_panel^num = 0 } has_country_flag = MEX_active_crisis }
+			loyalty_history_segment_click_enabled = { check_variable = { MEX_PRI_history_graph_animation_update = 1 } }
+			power_history_segment_click_enabled = { check_variable = { MEX_PRI_history_graph_animation_update = 1 } }
+			corruption_history_segment_click_enabled = { check_variable = { MEX_PRI_history_graph_animation_update = 1 } }
+
+			workers_circle_corruption_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			peasants_circle_corruption_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			dfs_circle_corruption_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			intellectuals_circle_corruption_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			businessmen_circle_corruption_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			officials_circle_corruption_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+
+			workers_circle_power_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			peasants_circle_power_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			dfs_circle_power_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			intellectuals_circle_power_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			businessmen_circle_power_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			officials_circle_power_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+
+			workers_circle_happiness_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			peasants_circle_happiness_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			dfs_circle_happiness_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			intellectuals_circle_happiness_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			businessmen_circle_happiness_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+			officials_circle_happiness_click_enabled = { check_variable = { MEX_PRI_circle_animation_update = 1 } }
+
+			workers_circle_support_visible = { NOT = { has_country_flag = MEX_PRI_show_successors } }
+			peasants_circle_support_visible = { NOT = { has_country_flag = MEX_PRI_show_successors } }
+			dfs_circle_support_visible = { NOT = { has_country_flag = MEX_PRI_show_successors } }
+			intellectuals_circle_support_visible = { NOT = { has_country_flag = MEX_PRI_show_successors } }
+			businessmen_circle_support_visible = { NOT = { has_country_flag = MEX_PRI_show_successors } }
+			officials_circle_support_visible = { NOT = { has_country_flag = MEX_PRI_show_successors } }
+
+			workers_circle_madrazo_visible = { has_country_flag = MEX_PRI_show_successors }
+			peasants_circle_madrazo_visible = { has_country_flag = MEX_PRI_show_successors }
+			dfs_circle_madrazo_visible = { has_country_flag = MEX_PRI_show_successors }
+			intellectuals_circle_madrazo_visible = { has_country_flag = MEX_PRI_show_successors }
+			businessmen_circle_madrazo_visible = { has_country_flag = MEX_PRI_show_successors }
+			officials_circle_madrazo_visible = { has_country_flag = MEX_PRI_show_successors }
+
+			workers_circle_lozano_visible = { has_country_flag = MEX_PRI_show_successors }
+			peasants_circle_lozano_visible = { has_country_flag = MEX_PRI_show_successors }
+			dfs_circle_lozano_visible = { has_country_flag = MEX_PRI_show_successors }
+			intellectuals_circle_lozano_visible = { has_country_flag = MEX_PRI_show_successors }
+			businessmen_circle_lozano_visible = { has_country_flag = MEX_PRI_show_successors }
+			officials_circle_lozano_visible = { has_country_flag = MEX_PRI_show_successors }
+
+			support_bar_visible = { NOT = { has_country_flag = MEX_PRI_show_successors } }
+			support_valu_visible = { NOT = { has_country_flag = MEX_PRI_show_successors } }
+
+			madrazo_bar_visible = { has_country_flag = MEX_PRI_show_successors }
+			lozano_bar_visible = { has_country_flag = MEX_PRI_show_successors }
+			madrazo_valu_visible = { has_country_flag = MEX_PRI_show_successors }
+			lozano_valu_visible = { has_country_flag = MEX_PRI_show_successors }
+			ordaz_valu_visible = { has_country_flag = MEX_PRI_show_successors }
+
+			amm_pre_fail_counter_visible = { NOT = { has_country_flag = amm_formed } }
+			amm_fail_counter_visible = { has_country_flag = amm_formed }
+		}
+
+		triggers = {
+			workers_add_support_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug NOT = { has_country_flag = MEX_PRI_show_successors }}
+			workers_sub_support_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug NOT = { has_country_flag = MEX_PRI_show_successors }}
+			workers_add_power_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			workers_sub_power_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			workers_add_happiness_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			workers_sub_happiness_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+
+			peasants_add_support_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug NOT = { has_country_flag = MEX_PRI_show_successors }}
+			peasants_sub_support_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug NOT = { has_country_flag = MEX_PRI_show_successors }}
+			peasants_add_power_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			peasants_sub_power_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			peasants_add_happiness_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			peasants_sub_happiness_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+
+			dfs_add_support_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug NOT = { has_country_flag = MEX_PRI_show_successors }}
+			dfs_sub_support_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug NOT = { has_country_flag = MEX_PRI_show_successors }}
+			dfs_add_power_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			dfs_sub_power_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			dfs_add_happiness_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			dfs_sub_happiness_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+
+			intellectuals_add_support_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug NOT = { has_country_flag = MEX_PRI_show_successors }}
+			intellectuals_sub_support_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug NOT = { has_country_flag = MEX_PRI_show_successors }}
+			intellectuals_add_power_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			intellectuals_sub_power_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			intellectuals_add_happiness_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			intellectuals_sub_happiness_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+
+			businessmen_add_support_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug NOT = { has_country_flag = MEX_PRI_show_successors }}
+			businessmen_sub_support_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug NOT = { has_country_flag = MEX_PRI_show_successors }}
+			businessmen_add_power_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			businessmen_sub_power_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			businessmen_add_happiness_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			businessmen_sub_happiness_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+
+			officials_add_support_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug NOT = { has_country_flag = MEX_PRI_show_successors }}
+			officials_sub_support_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug NOT = { has_country_flag = MEX_PRI_show_successors }}
+			officials_add_power_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			officials_sub_power_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			officials_add_happiness_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+			officials_sub_happiness_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+
+			debug_change_view_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug }
+
+			workers_add_madrazo_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			workers_sub_madrazo_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			workers_add_ordaz_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			workers_sub_ordaz_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			workers_add_lozano_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			workers_sub_lozano_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+
+			peasants_add_madrazo_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			peasants_sub_madrazo_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			peasants_add_ordaz_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			peasants_sub_ordaz_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			peasants_add_lozano_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			peasants_sub_lozano_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+
+			dfs_add_madrazo_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			dfs_sub_madrazo_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			dfs_add_ordaz_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			dfs_sub_ordaz_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			dfs_add_lozano_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			dfs_sub_lozano_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+
+			intellectuals_add_madrazo_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			intellectuals_sub_madrazo_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			intellectuals_add_ordaz_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			intellectuals_sub_ordaz_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			intellectuals_add_lozano_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			intellectuals_sub_lozano_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+
+			businessmen_add_madrazo_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			businessmen_sub_madrazo_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			businessmen_add_ordaz_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			businessmen_sub_ordaz_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			businessmen_add_lozano_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			businessmen_sub_lozano_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+
+			officials_add_madrazo_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			officials_sub_madrazo_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			officials_add_ordaz_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			officials_sub_ordaz_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			officials_add_lozano_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+			officials_sub_lozano_visible = { has_country_flag = TNO_MEX_PRI_GUI_Debug has_country_flag = MEX_PRI_show_successors }
+		}
+
+		# Debug Buttons
+		# This is long, I am sorry
+		effects = {
+			debug_change_view_click = {
+				if = {
+					limit = {
+						has_country_flag = MEX_PRI_show_successors
+					}
+					clr_country_flag = MEX_PRI_show_successors
+				}
+				else = {
+					set_country_flag = MEX_PRI_show_successors
+				}
+			}
+			workers_add_support_click = {
+				add_to_variable = { MEX_PRI_group_support^0 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_add_support_right_click = {
+				add_to_variable = { MEX_PRI_group_support^0 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_sub_support_click = {
+				subtract_from_variable = { MEX_PRI_group_support^0 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_sub_support_right_click = {
+				subtract_from_variable = { MEX_PRI_group_support^0 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_add_power_click = {
+				add_to_variable = { MEX_PRI_group_power^0 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_add_power_right_click = {
+				add_to_variable = { MEX_PRI_group_power^0 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_sub_power_click = {
+				subtract_from_variable = { MEX_PRI_group_power^0 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_sub_power_right_click = {
+				subtract_from_variable = { MEX_PRI_group_power^0 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_add_happiness_click = {
+				add_to_variable = { MEX_PRI_group_loyalty^0 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_add_happiness_right_click = {
+				add_to_variable = { MEX_PRI_group_loyalty^0 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_sub_happiness_click = {
+				subtract_from_variable = { MEX_PRI_group_loyalty^0 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_sub_happiness_right_click = {
+				subtract_from_variable = { MEX_PRI_group_loyalty^0 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+
+			peasants_add_support_click = {
+				add_to_variable = { MEX_PRI_group_support^1 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_add_support_right_click = {
+				add_to_variable = { MEX_PRI_group_support^1 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_sub_support_click = {
+				subtract_from_variable = { MEX_PRI_group_support^1 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_sub_support_right_click = {
+				subtract_from_variable = { MEX_PRI_group_support^1 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_add_power_click = {
+				add_to_variable = { MEX_PRI_group_power^1 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_add_power_right_click = {
+				add_to_variable = { MEX_PRI_group_power^1 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_sub_power_click = {
+				subtract_from_variable = { MEX_PRI_group_power^1 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_sub_power_right_click = {
+				subtract_from_variable = { MEX_PRI_group_power^1 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_add_happiness_click = {
+				add_to_variable = { MEX_PRI_group_loyalty^1 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_add_happiness_right_click = {
+				add_to_variable = { MEX_PRI_group_loyalty^1 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_sub_happiness_click = {
+				subtract_from_variable = { MEX_PRI_group_loyalty^1 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_sub_happiness_right_click = {
+				subtract_from_variable = { MEX_PRI_group_loyalty^1 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+
+			dfs_add_support_click = {
+				add_to_variable = { MEX_PRI_group_support^2 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_add_support_right_click = {
+				add_to_variable = { MEX_PRI_group_support^2 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_sub_support_click = {
+				subtract_from_variable = { MEX_PRI_group_support^2 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_sub_support_right_click = {
+				subtract_from_variable = { MEX_PRI_group_support^2 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_add_power_click = {
+				add_to_variable = { MEX_PRI_group_power^2 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_add_power_right_click = {
+				add_to_variable = { MEX_PRI_group_power^2 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_sub_power_click = {
+				subtract_from_variable = { MEX_PRI_group_power^2 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_sub_power_right_click = {
+				subtract_from_variable = { MEX_PRI_group_power^2 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_add_happiness_click = {
+				add_to_variable = { MEX_PRI_group_loyalty^2 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_add_happiness_right_click = {
+				add_to_variable = { MEX_PRI_group_loyalty^2 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_sub_happiness_click = {
+				subtract_from_variable = { MEX_PRI_group_loyalty^2 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_sub_happiness_right_click = {
+				subtract_from_variable = { MEX_PRI_group_loyalty^2 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+
+			businessmen_add_support_click = {
+				add_to_variable = { MEX_PRI_group_support^4 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_add_support_right_click = {
+				add_to_variable = { MEX_PRI_group_support^4 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_sub_support_click = {
+				subtract_from_variable = { MEX_PRI_group_support^4 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_sub_support_right_click = {
+				subtract_from_variable = { MEX_PRI_group_support^4 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_add_power_click = {
+				add_to_variable = { MEX_PRI_group_power^4 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_add_power_right_click = {
+				add_to_variable = { MEX_PRI_group_power^4 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_sub_power_click = {
+				subtract_from_variable = { MEX_PRI_group_power^4 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_sub_power_right_click = {
+				subtract_from_variable = { MEX_PRI_group_power^4 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_add_happiness_click = {
+				add_to_variable = { MEX_PRI_group_loyalty^4 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_add_happiness_right_click = {
+				add_to_variable = { MEX_PRI_group_loyalty^4 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_sub_happiness_click = {
+				subtract_from_variable = { MEX_PRI_group_loyalty^4 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_sub_happiness_right_click = {
+				subtract_from_variable = { MEX_PRI_group_loyalty^4 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+
+			officials_add_support_click = {
+				add_to_variable = { MEX_PRI_group_support^5 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_add_support_right_click = {
+				add_to_variable = { MEX_PRI_group_support^5 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_sub_support_click = {
+				subtract_from_variable = { MEX_PRI_group_support^5 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_sub_support_right_click = {
+				subtract_from_variable = { MEX_PRI_group_support^5 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_add_power_click = {
+				add_to_variable = { MEX_PRI_group_power^5 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_add_power_right_click = {
+				add_to_variable = { MEX_PRI_group_power^5 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_sub_power_click = {
+				subtract_from_variable = { MEX_PRI_group_power^5 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_sub_power_right_click = {
+				subtract_from_variable = { MEX_PRI_group_power^5 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_add_happiness_click = {
+				add_to_variable = { MEX_PRI_group_loyalty^5 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_add_happiness_right_click = {
+				add_to_variable = { MEX_PRI_group_loyalty^5 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_sub_happiness_click = {
+				subtract_from_variable = { MEX_PRI_group_loyalty^5 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_sub_happiness_right_click = {
+				subtract_from_variable = { MEX_PRI_group_loyalty^5 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+
+
+			intellectuals_add_support_click = {
+				add_to_variable = { MEX_PRI_group_support^3 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_add_support_right_click = {
+				add_to_variable = { MEX_PRI_group_support^3 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_sub_support_click = {
+				subtract_from_variable = { MEX_PRI_group_support^3 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_sub_support_right_click = {
+				subtract_from_variable = { MEX_PRI_group_support^3 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_add_power_click = {
+				add_to_variable = { MEX_PRI_group_power^3 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_add_power_right_click = {
+				add_to_variable = { MEX_PRI_group_power^3 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_sub_power_click = {
+				subtract_from_variable = { MEX_PRI_group_power^3 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_sub_power_right_click = {
+				subtract_from_variable = { MEX_PRI_group_power^3 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_add_happiness_click = {
+				add_to_variable = { MEX_PRI_group_loyalty^3 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_add_happiness_right_click = {
+				add_to_variable = { MEX_PRI_group_loyalty^3 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_sub_happiness_click = {
+				subtract_from_variable = { MEX_PRI_group_loyalty^3 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_sub_happiness_right_click = {
+				subtract_from_variable = { MEX_PRI_group_loyalty^3 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+
+			workers_add_madrazo_click = {
+				add_to_variable = { MEX_PRI_group_madrazo_pop^0 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_add_madrazo_right_click = {
+				add_to_variable = { MEX_PRI_group_madrazo_pop^0 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_sub_madrazo_click = {
+				subtract_from_variable = { MEX_PRI_group_madrazo_pop^0 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_sub_madrazo_right_click = {
+				subtract_from_variable = { MEX_PRI_group_madrazo_pop^0 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_add_ordaz_click = {
+				add_to_variable = { MEX_PRI_group_ordaz_pop^0 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_add_ordaz_right_click = {
+				add_to_variable = { MEX_PRI_group_ordaz_pop^0 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_sub_ordaz_click = {
+				subtract_from_variable = { MEX_PRI_group_ordaz_pop^0 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_sub_ordaz_right_click = {
+				subtract_from_variable = { MEX_PRI_group_ordaz_pop^0 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_add_lozano_click = {
+				add_to_variable = { MEX_PRI_group_lozano_pop^0 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_add_lozano_right_click = {
+				add_to_variable = { MEX_PRI_group_lozano_pop^0 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_sub_lozano_click = {
+				subtract_from_variable = { MEX_PRI_group_lozano_pop^0 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			workers_sub_lozano_right_click = {
+				subtract_from_variable = { MEX_PRI_group_lozano_pop^0 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+
+			peasants_add_madrazo_click = {
+				add_to_variable = { MEX_PRI_group_madrazo_pop^1 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_add_madrazo_right_click = {
+				add_to_variable = { MEX_PRI_group_madrazo_pop^1 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_sub_madrazo_click = {
+				subtract_from_variable = { MEX_PRI_group_madrazo_pop^1 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_sub_madrazo_right_click = {
+				subtract_from_variable = { MEX_PRI_group_madrazo_pop^1 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_add_ordaz_click = {
+				add_to_variable = { MEX_PRI_group_ordaz_pop^1 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_add_ordaz_right_click = {
+				add_to_variable = { MEX_PRI_group_ordaz_pop^1 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_sub_ordaz_click = {
+				subtract_from_variable = { MEX_PRI_group_ordaz_pop^1 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_sub_ordaz_right_click = {
+				subtract_from_variable = { MEX_PRI_group_ordaz_pop^1 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_add_lozano_click = {
+				add_to_variable = { MEX_PRI_group_lozano_pop^1 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_add_lozano_right_click = {
+				add_to_variable = { MEX_PRI_group_lozano_pop^1 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_sub_lozano_click = {
+				subtract_from_variable = { MEX_PRI_group_lozano_pop^1 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			peasants_sub_lozano_right_click = {
+				subtract_from_variable = { MEX_PRI_group_lozano_pop^1 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+
+			dfs_add_madrazo_click = {
+				add_to_variable = { MEX_PRI_group_madrazo_pop^2 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_add_madrazo_right_click = {
+				add_to_variable = { MEX_PRI_group_madrazo_pop^2 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_sub_madrazo_click = {
+				subtract_from_variable = { MEX_PRI_group_madrazo_pop^2 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_sub_madrazo_right_click = {
+				subtract_from_variable = { MEX_PRI_group_madrazo_pop^2 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_add_ordaz_click = {
+				add_to_variable = { MEX_PRI_group_ordaz_pop^2 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_add_ordaz_right_click = {
+				add_to_variable = { MEX_PRI_group_ordaz_pop^2 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_sub_ordaz_click = {
+				subtract_from_variable = { MEX_PRI_group_ordaz_pop^2 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_sub_ordaz_right_click = {
+				subtract_from_variable = { MEX_PRI_group_ordaz_pop^2 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_add_lozano_click = {
+				add_to_variable = { MEX_PRI_group_lozano_pop^2 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_add_lozano_right_click = {
+				add_to_variable = { MEX_PRI_group_lozano_pop^2 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_sub_lozano_click = {
+				subtract_from_variable = { MEX_PRI_group_lozano_pop^2 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			dfs_sub_lozano_right_click = {
+				subtract_from_variable = { MEX_PRI_group_lozano_pop^2 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+
+			intellectuals_add_madrazo_click = {
+				add_to_variable = { MEX_PRI_group_madrazo_pop^3 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_add_madrazo_right_click = {
+				add_to_variable = { MEX_PRI_group_madrazo_pop^3 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_sub_madrazo_click = {
+				subtract_from_variable = { MEX_PRI_group_madrazo_pop^3 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_sub_madrazo_right_click = {
+				subtract_from_variable = { MEX_PRI_group_madrazo_pop^3 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_add_ordaz_click = {
+				add_to_variable = { MEX_PRI_group_ordaz_pop^3 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_add_ordaz_right_click = {
+				add_to_variable = { MEX_PRI_group_ordaz_pop^3 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_sub_ordaz_click = {
+				subtract_from_variable = { MEX_PRI_group_ordaz_pop^3 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_sub_ordaz_right_click = {
+				subtract_from_variable = { MEX_PRI_group_ordaz_pop^3 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_add_lozano_click = {
+				add_to_variable = { MEX_PRI_group_lozano_pop^3 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_add_lozano_right_click = {
+				add_to_variable = { MEX_PRI_group_lozano_pop^3 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_sub_lozano_click = {
+				subtract_from_variable = { MEX_PRI_group_lozano_pop^3 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			intellectuals_sub_lozano_right_click = {
+				subtract_from_variable = { MEX_PRI_group_lozano_pop^3 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+
+			businessmen_add_madrazo_click = {
+				add_to_variable = { MEX_PRI_group_madrazo_pop^4 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_add_madrazo_right_click = {
+				add_to_variable = { MEX_PRI_group_madrazo_pop^4 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_sub_madrazo_click = {
+				subtract_from_variable = { MEX_PRI_group_madrazo_pop^4 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_sub_madrazo_right_click = {
+				subtract_from_variable = { MEX_PRI_group_madrazo_pop^4 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_add_ordaz_click = {
+				add_to_variable = { MEX_PRI_group_ordaz_pop^4 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_add_ordaz_right_click = {
+				add_to_variable = { MEX_PRI_group_ordaz_pop^4 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_sub_ordaz_click = {
+				subtract_from_variable = { MEX_PRI_group_ordaz_pop^4 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_sub_ordaz_right_click = {
+				subtract_from_variable = { MEX_PRI_group_ordaz_pop^4 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_add_lozano_click = {
+				add_to_variable = { MEX_PRI_group_lozano_pop^4 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_add_lozano_right_click = {
+				add_to_variable = { MEX_PRI_group_lozano_pop^4 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_sub_lozano_click = {
+				subtract_from_variable = { MEX_PRI_group_lozano_pop^4 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			businessmen_sub_lozano_right_click = {
+				subtract_from_variable = { MEX_PRI_group_lozano_pop^4 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+
+			officials_add_madrazo_click = {
+				add_to_variable = { MEX_PRI_group_madrazo_pop^5 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_add_madrazo_right_click = {
+				add_to_variable = { MEX_PRI_group_madrazo_pop^5 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_sub_madrazo_click = {
+				subtract_from_variable = { MEX_PRI_group_madrazo_pop^5 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_sub_madrazo_right_click = {
+				subtract_from_variable = { MEX_PRI_group_madrazo_pop^5 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_add_ordaz_click = {
+				add_to_variable = { MEX_PRI_group_ordaz_pop^5 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_add_ordaz_right_click = {
+				add_to_variable = { MEX_PRI_group_ordaz_pop^5 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_sub_ordaz_click = {
+				subtract_from_variable = { MEX_PRI_group_ordaz_pop^5 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_sub_ordaz_right_click = {
+				subtract_from_variable = { MEX_PRI_group_ordaz_pop^5 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_add_lozano_click = {
+				add_to_variable = { MEX_PRI_group_lozano_pop^5 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_add_lozano_right_click = {
+				add_to_variable = { MEX_PRI_group_lozano_pop^5 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_sub_lozano_click = {
+				subtract_from_variable = { MEX_PRI_group_lozano_pop^5 = 1 }
+				MEX_SBBFM_update_values = yes
+			}
+			officials_sub_lozano_right_click = {
+				subtract_from_variable = { MEX_PRI_group_lozano_pop^5 = 5 }
+				MEX_SBBFM_update_values = yes
+			}
+		}
+	}
+}

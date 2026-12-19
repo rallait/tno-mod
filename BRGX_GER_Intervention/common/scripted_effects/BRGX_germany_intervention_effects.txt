@@ -1,0 +1,561 @@
+### BRGX - German Civil War Intervention ###
+### Scripted effects ###
+
+##################################################
+### Stage 1 - funding and equipment ###
+##################################################
+
+BRGX_gcw_fund_hgr = {
+	if = {
+		limit = { country_exists = HGR }
+		send_equipment = {
+			equipment = infantry_equipment
+			amount = 2000
+			target = HGR
+		}
+		HGR = {
+			add_opinion_modifier = { target = BRG modifier = BRGX_germany_backed }
+			add_war_support = 0.02
+		}
+	}
+}
+
+BRGX_gcw_fund_bgr = {
+	if = {
+		limit = { country_exists = BGR }
+		send_equipment = {
+			equipment = infantry_equipment
+			amount = 2000
+			target = BGR
+		}
+		BGR = {
+			add_opinion_modifier = { target = BRG modifier = BRGX_germany_backed }
+			add_war_support = 0.02
+		}
+	}
+}
+
+BRGX_gcw_fund_ggr = {
+	if = {
+		limit = { country_exists = GGR }
+		send_equipment = {
+			equipment = infantry_equipment
+			amount = 2000
+			target = GGR
+		}
+		GGR = {
+			add_opinion_modifier = { target = BRG modifier = BRGX_germany_backed }
+			add_war_support = 0.02
+		}
+	}
+}
+
+BRGX_gcw_fund_sgr = {
+	if = {
+		limit = { country_exists = SGR }
+		send_equipment = {
+			equipment = infantry_equipment
+			amount = 2000
+			target = SGR
+		}
+		SGR = {
+			add_opinion_modifier = { target = BRG modifier = BRGX_germany_backed }
+			add_war_support = 0.02
+		}
+	}
+}
+
+##################################################
+### Stage 2 - volunteers and advisors ###
+##################################################
+
+BRGX_gcw_volunteers_hgr = {
+	if = {
+		limit = { country_exists = HGR }
+		HGR = {
+			add_timed_idea = { idea = BRGX_gcw_burgundian_volunteers days = 240 }
+			add_manpower = 15000
+			army_experience = 25
+			add_war_support = 0.02
+		}
+	}
+}
+
+BRGX_gcw_volunteers_bgr = {
+	if = {
+		limit = { country_exists = BGR }
+		BGR = {
+			add_timed_idea = { idea = BRGX_gcw_burgundian_volunteers days = 240 }
+			add_manpower = 15000
+			army_experience = 25
+			add_war_support = 0.02
+		}
+	}
+}
+
+BRGX_gcw_volunteers_ggr = {
+	if = {
+		limit = { country_exists = GGR }
+		GGR = {
+			add_timed_idea = { idea = BRGX_gcw_burgundian_volunteers days = 240 }
+			add_manpower = 15000
+			army_experience = 25
+			add_war_support = 0.02
+		}
+	}
+}
+
+BRGX_gcw_volunteers_sgr = {
+	if = {
+		limit = { country_exists = SGR }
+		SGR = {
+			add_timed_idea = { idea = BRGX_gcw_burgundian_volunteers days = 240 }
+			add_manpower = 15000
+			army_experience = 25
+			add_war_support = 0.02
+		}
+	}
+}
+
+##################################################
+### Stage 3 - covert and decisive action ###
+##################################################
+
+BRGX_gcw_decisive_hgr = {
+	if = {
+		limit = { country_exists = HGR }
+		send_equipment = {
+			equipment = infantry_equipment
+			amount = 3000
+			target = HGR
+		}
+		HGR = {
+			army_experience = 40
+			add_war_support = 0.04
+		}
+	}
+	if = {
+		limit = { country_exists = SGR }
+		SGR = {
+			add_stability = -0.03
+			add_war_support = -0.02
+		}
+	}
+	if = {
+		limit = { country_exists = BGR }
+		BGR = {
+			add_stability = -0.03
+			add_war_support = -0.02
+		}
+	}
+	if = {
+		limit = { country_exists = GGR }
+		GGR = {
+			add_stability = -0.03
+			add_war_support = -0.02
+		}
+	}
+}
+
+BRGX_gcw_decisive_bgr = {
+	if = {
+		limit = { country_exists = BGR }
+		send_equipment = {
+			equipment = infantry_equipment
+			amount = 3000
+			target = BGR
+		}
+		BGR = {
+			army_experience = 40
+			add_war_support = 0.04
+		}
+	}
+	if = {
+		limit = { country_exists = SGR }
+		SGR = {
+			add_stability = -0.03
+			add_war_support = -0.02
+		}
+	}
+	if = {
+		limit = { country_exists = GGR }
+		GGR = {
+			add_stability = -0.03
+			add_war_support = -0.02
+		}
+	}
+	if = {
+		limit = { country_exists = HGR }
+		HGR = {
+			add_stability = -0.03
+			add_war_support = -0.02
+		}
+	}
+}
+
+BRGX_gcw_decisive_ggr = {
+	if = {
+		limit = { country_exists = GGR }
+		send_equipment = {
+			equipment = infantry_equipment
+			amount = 3000
+			target = GGR
+		}
+		GGR = {
+			army_experience = 40
+			add_war_support = 0.04
+		}
+	}
+	if = {
+		limit = { country_exists = SGR }
+		SGR = {
+			add_stability = -0.03
+			add_war_support = -0.02
+		}
+	}
+	if = {
+		limit = { country_exists = BGR }
+		BGR = {
+			add_stability = -0.03
+			add_war_support = -0.02
+		}
+	}
+	if = {
+		limit = { country_exists = HGR }
+		HGR = {
+			add_stability = -0.03
+			add_war_support = -0.02
+		}
+	}
+}
+
+BRGX_gcw_decisive_sgr = {
+	if = {
+		limit = { country_exists = SGR }
+		send_equipment = {
+			equipment = infantry_equipment
+			amount = 3000
+			target = SGR
+		}
+		SGR = {
+			army_experience = 40
+			add_war_support = 0.04
+		}
+	}
+	if = {
+		limit = { country_exists = BGR }
+		BGR = {
+			add_stability = -0.03
+			add_war_support = -0.02
+		}
+	}
+	if = {
+		limit = { country_exists = GGR }
+		GGR = {
+			add_stability = -0.03
+			add_war_support = -0.02
+		}
+	}
+	if = {
+		limit = { country_exists = HGR }
+		HGR = {
+			add_stability = -0.03
+			add_war_support = -0.02
+		}
+	}
+}
+
+##################################################
+### Heydrich upkeep - undoing TNO's scripted failure ###
+##################################################
+
+# Called weekly from zz_BRGX_gcw_on_actions.txt (after TNO's weekly balancing) and
+# monthly from the BRGX_gcw.90 watcher. Executed in BRG scope.
+BRGX_gcw_hgr_keepalive = {
+	if = {
+		limit = { BRGX_gcw_hgr_support_active = yes }
+		if = {
+			limit = { country_exists = HGR }
+			# TNO hands these to AI HGR every week: hidden army debuffs and, after
+			# about five months, GCW_too_late_TOO_LATE. Clearing them keeps the
+			# original balancing for Bormann, Göring and Speer untouched.
+			HGR = {
+				remove_ideas = {
+					GCW_hidden_debuff_1
+					GCW_hidden_debuff_2
+					GCW_hidden_debuff_3
+					GCW_too_late_TOO_LATE
+				}
+			}
+			# TNO also destroys one to three HGR divisions and trims its equipment
+			# every week. Replace part of that loss so the line can actually fight.
+			if = {
+				limit = { has_country_flag = BRGX_hgr_decisive_support }
+				HGR = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 2000
+						producer = HGR
+					}
+					add_equipment_to_stockpile = {
+						type = artillery_equipment
+						amount = 250
+						producer = HGR
+					}
+					add_manpower = 3000
+				}
+			}
+		}
+	}
+}
+
+##################################################
+### Decisive support package ###
+##################################################
+
+# Executed in BRG scope.
+BRGX_gcw_hgr_decisive_support_apply = {
+	log = "[GetDateText]: [Root.GetName]: BRGX_gcw_hgr_decisive_support_apply"
+	if = {
+		limit = { country_exists = HGR }
+		HGR = {
+			set_country_flag = BRGX_hgr_decisive_support_applied
+
+			add_ideas = {
+				BRGX_hgr_ss_zeal
+				BRGX_hgr_burgundian_lifeline
+				BRGX_hgr_wartime_economy
+			}
+
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 25000
+				producer = HGR
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 1500
+				producer = HGR
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment
+				amount = 800
+				producer = HGR
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 1500
+				producer = HGR
+			}
+			add_equipment_to_stockpile = {
+				type = MBT_chassis
+				amount = 200
+				producer = HGR
+			}
+			add_equipment_to_stockpile = {
+				type = fighter_equipment
+				amount = 200
+				producer = HGR
+			}
+
+			add_manpower = 60000
+			add_fuel = 8000
+			add_political_power = 150
+			add_command_power = 100
+			army_experience = 50
+			add_war_support = 0.05
+
+			# Real SS divisions, using the templates already present in HGR's OOB
+			# (history/units/HGR.txt): Schutzstaffel-Infanterie and
+			# Burgundische Panzer-Division.
+			if = {
+				limit = { num_of_controlled_states > 0 }
+				random_owned_controlled_state = {
+					prioritize = { 28 }
+					create_unit = {
+						division = "name = \"Burgundische SS-Freiwillige\" division_template = \"Schutzstaffel-Infanterie\" start_experience_factor = 0.4 start_equipment_factor = 0.8"
+						owner = HGR
+						count = 3
+					}
+				}
+				random_owned_controlled_state = {
+					prioritize = { 28 }
+					create_unit = {
+						division = "name = \"Burgundische Panzer-Division\" division_template = \"Burgundische Panzer-Division\" start_experience_factor = 0.4 start_equipment_factor = 0.8"
+						owner = HGR
+					}
+				}
+			}
+		}
+
+		# Four more volunteer divisions can be shipped through TNO's own volunteer
+		# system, using the same helper the original Burgundian aid chain calls.
+		set_temp_variable = { target = HGR }
+		TNO_increase_volunteer_cap_4 = yes
+	}
+}
+
+##################################################
+### Outcome handlers ###
+##################################################
+
+BRGX_gcw_outcome_win = {
+	log = "[GetDateText]: [Root.GetName]: BRGX_gcw_outcome_win"
+	add_ideas = BRGX_germany_intervention_triumph
+	set_country_flag = BRGX_recognition_germany
+	set_country_flag = BRGX_gcw_resolved
+	add_political_power = 100
+	add_stability = 0.05
+	if = {
+		limit = { country_exists = GER }
+		GER = {
+			add_opinion_modifier = { target = BRG modifier = BRGX_germany_grateful }
+		}
+	}
+	# Read-only hooks from BRG_Success_Pack: we never set these flags ourselves.
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = BRGX_plan_converged
+				has_country_flag = BRGX_success_ready
+			}
+		}
+		add_political_power = 50
+	}
+}
+
+BRGX_gcw_outcome_partial = {
+	log = "[GetDateText]: [Root.GetName]: BRGX_gcw_outcome_partial"
+	set_country_flag = BRGX_gcw_resolved
+	add_political_power = 25
+	if = {
+		limit = { country_exists = GER }
+		GER = {
+			add_opinion_modifier = { target = BRG modifier = BRGX_germany_backed }
+		}
+	}
+}
+
+BRGX_gcw_outcome_salvage = {
+	log = "[GetDateText]: [Root.GetName]: BRGX_gcw_outcome_salvage"
+	add_timed_idea = { idea = BRGX_germany_intervention_salvage days = 365 }
+	set_country_flag = BRGX_gcw_resolved
+	add_equipment_to_stockpile = {
+		type = infantry_equipment
+		amount = 1500
+	}
+	add_manpower = 5000
+	add_stability = -0.03
+	if = {
+		limit = { country_exists = GER }
+		GER = {
+			add_opinion_modifier = { target = BRG modifier = BRGX_germany_resentful }
+		}
+	}
+}
+
+BRGX_gcw_outcome_humiliation = {
+	log = "[GetDateText]: [Root.GetName]: BRGX_gcw_outcome_humiliation"
+	add_timed_idea = { idea = BRGX_germany_intervention_humiliation days = 365 }
+	set_country_flag = BRGX_gcw_resolved
+	add_equipment_to_stockpile = {
+		type = infantry_equipment
+		amount = 500
+	}
+	add_stability = -0.06
+	add_war_support = -0.03
+	if = {
+		limit = { country_exists = GER }
+		GER = {
+			add_opinion_modifier = { target = BRG modifier = BRGX_germany_resentful }
+		}
+	}
+}
+
+BRGX_gcw_resolve_outcome = {
+	set_country_flag = BRGX_gcw_resolved
+	if = {
+		limit = { has_country_flag = BRGX_gcw_backed_hgr }
+		if = {
+			limit = {
+				has_global_flag = german_civil_war_heydrichvic
+				has_country_flag = BRGX_gcw_hgr_stage3
+			}
+			country_event = { id = BRGX_gcw.30 }
+		}
+		else_if = {
+			limit = { has_global_flag = german_civil_war_heydrichvic }
+			country_event = { id = BRGX_gcw.33 }
+		}
+		else_if = {
+			limit = { has_global_flag = german_civil_war_bormannvic }
+			country_event = { id = BRGX_gcw.33 }
+		}
+		else_if = {
+			limit = { has_global_flag = german_civil_war_goeringvic }
+			country_event = { id = BRGX_gcw.33 }
+		}
+		else_if = {
+			limit = { has_global_flag = german_civil_war_speervic }
+			country_event = { id = BRGX_gcw.33 }
+		}
+		else_if = {
+			limit = { has_country_flag = BRGX_gcw_side_holding }
+			country_event = { id = BRGX_gcw.31 }
+		}
+		else = {
+			country_event = { id = BRGX_gcw.32 }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = BRGX_gcw_backed_bgr }
+		if = {
+			limit = {
+				has_global_flag = german_civil_war_bormannvic
+				has_country_flag = BRGX_gcw_bgr_stage3
+			}
+			country_event = { id = BRGX_gcw.30 }
+		}
+		else_if = {
+			limit = { has_country_flag = BRGX_gcw_side_holding }
+			country_event = { id = BRGX_gcw.31 }
+		}
+		else = {
+			country_event = { id = BRGX_gcw.32 }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = BRGX_gcw_backed_ggr }
+		if = {
+			limit = {
+				has_global_flag = german_civil_war_goeringvic
+				has_country_flag = BRGX_gcw_ggr_stage3
+			}
+			country_event = { id = BRGX_gcw.30 }
+		}
+		else_if = {
+			limit = { has_country_flag = BRGX_gcw_side_holding }
+			country_event = { id = BRGX_gcw.31 }
+		}
+		else = {
+			country_event = { id = BRGX_gcw.32 }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = BRGX_gcw_backed_sgr }
+		if = {
+			limit = {
+				has_global_flag = german_civil_war_speervic
+				has_country_flag = BRGX_gcw_sgr_stage3
+			}
+			country_event = { id = BRGX_gcw.30 }
+		}
+		else_if = {
+			limit = { has_country_flag = BRGX_gcw_side_holding }
+			country_event = { id = BRGX_gcw.31 }
+		}
+		else = {
+			country_event = { id = BRGX_gcw.32 }
+		}
+	}
+}

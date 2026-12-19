@@ -1,0 +1,28 @@
+BRGX_germany_intervention_category = {
+	icon = GFX_decision_category_generic_military_operation
+	picture = GFX_decision_image_GER_political_situation
+
+	allowed = {
+		tag = BRG
+	}
+
+	visible = {
+		is_ai = no
+		has_global_flag = german_civil_war
+		NOT = {
+			has_global_flag = german_civil_war_end
+		}
+		NOT = {
+			has_country_flag = BRG_collapsed
+		}
+		NOT = {
+			has_country_flag = BRG_Revolted
+		}
+	}
+
+	visible_when_empty = yes
+
+	priority = {
+		base = 1004
+	}
+}
