@@ -264,9 +264,11 @@ ger_dec = TEXTS[GER + "/common/decisions/BRGX_germany_intervention_decisions.txt
 ger_eff = TEXTS[GER + "/common/scripted_effects/BRGX_germany_intervention_effects.txt"]
 ger_trg = TEXTS[GER + "/common/scripted_triggers/BRGX_germany_intervention_triggers.txt"]
 ger_cat = TEXTS[GER + "/common/decisions/categories/BRGX_germany_intervention_categories.txt"]
+ger_ideas = TEXTS[GER + "/common/ideas/BRGX_germany_intervention_ideas.txt"]
+ger_ev = TEXTS[GER + "/events/BRGX_germany_intervention.txt"]
 
 ger_dec_ids = re.findall(r"(?m)^\t(BRGX_gcw_[a-z0-9_]+)\s*=\s*\{", ger_dec)
-check("9 德国干涉", "12 条决议全部存在", len(ger_dec_ids) == 12, "实际 %d：%s" % (len(ger_dec_ids), ger_dec_ids[:3]))
+check("9 德国干涉", "13 条决议全部存在", len(ger_dec_ids) == 13, "实际 %d：%s" % (len(ger_dec_ids), ger_dec_ids[:3]))
 check("9 德国干涉", "分类 id 与决议文件块名一致",
       "BRGX_germany_intervention_category = {" in ger_cat
       and "BRGX_germany_intervention_category = {" in ger_dec, "")
@@ -275,9 +277,9 @@ check("9 德国干涉", "分类只在德国内战期间可见",
       and "has_global_flag = german_civil_war_end" in ger_cat, "")
 
 ger_events = re.findall(r"id\s*=\s*(BRGX_gcw\.[0-9]+)", TEXTS[GER + "/events/BRGX_germany_intervention.txt"])
-check("9 德国干涉", "17 个事件全部存在", len(set(ger_events)) == 17,
+check("9 德国干涉", "19 个事件全部存在", len(set(ger_events)) == 19,
       "实际 %d：%s" % (len(set(ger_events)), sorted(set(ger_events))[:6]))
-check("9 德国干涉", "事件全部 is_triggered_only", TEXTS[GER + "/events/BRGX_germany_intervention.txt"].count("is_triggered_only = yes") == 17, "")
+check("9 德国干涉", "事件全部 is_triggered_only", TEXTS[GER + "/events/BRGX_germany_intervention.txt"].count("is_triggered_only = yes") == 19, "")
 
 # german_civil_war* 只读
 writes = where(r"(set|clr)_global_flag\s*=\s*german_civil_war")
@@ -304,9 +306,60 @@ check("9 德国干涉", "未虚构 BRG_gcw_aid_heydrich_category 相关 flag（�
 
 # 只新增文件，不改 TNO
 ger_files = [k for k in TEXTS if k.startswith(GER)]
-check("9 德国干涉", "只新增自有文件（9 个 .txt/.yml），无 replace_path",
-      len(ger_files) == 9 and not any("replace_path" in TEXTS[k] for k in ger_files),
+check("9 德国干涉", "只新增自有文件（12 个 .txt/.yml），无 replace_path",
+      len(ger_files) == 12 and not any("replace_path" in TEXTS[k] for k in ger_files),
       "实际 %d 个文件" % len(ger_files))
+
+# ---------------------------------------------------------------- 10 v1.2.0 新增
+tree_txt = TEXTS[GER + "/common/national_focus/BRGX_HGR_civil_war_tree.txt"]
+sf = re.findall(r"shared_focus\s*=\s*([A-Za-z0-9_]+)", tree_txt)
+check("10 v1.2.0", "树 ID 为 BRGX_HGR_civil_war 且全包唯一",
+      "id = BRGX_HGR_civil_war" in tree_txt
+      and sum(k.endswith("BRGX_HGR_civil_war_tree.txt") for k in TEXTS) == 1, "")
+check("10 v1.2.0", "80 个 shared_focus（无内部重复）", len(sf) == 80 and len(set(sf)) == 80,
+      "实际 %d 条 / 去重 %d" % (len(sf), len(set(sf))))
+check("10 v1.2.0", "全部 shared_focus 以 HGR_ 开头（TNO 命名约定）",
+      all(x.startswith("HGR_") for x in sf), "不符合：%s" % [x for x in sf if not x.startswith("HGR_")][:5])
+check("10 v1.2.0", "根焦点 HGR_burgerkrieg 在列表中", sf and sf[0] == "HGR_burgerkrieg", sf[0] if sf else "")
+check("10 v1.2.0", "树只给 HGR（factor 0 + add 10 tag HGR）",
+      "factor = 0" in tree_txt and "tag = HGR" in tree_txt, "")
+check("10 v1.2.0", "换树效果成对出现且带 has_focus_tree 守卫",
+      ger_eff.count("load_focus_tree = BRGX_HGR_civil_war") == 2
+      and ger_eff.count("NOT = { has_focus_tree = BRGX_HGR_civil_war }") == 2, "")
+
+# 反海德里希同盟
+check("10 v1.2.0", "反同盟 effect 设置 anti_heydrich_pact_chain_begins",
+      "set_global_flag = anti_heydrich_pact_chain_begins" in ger_eff, "")
+check("10 v1.2.0", "反同盟 effect 设置 BRGX_hgr_pact_neutralized 幂等标记",
+      "set_country_flag = BRGX_hgr_pact_neutralized" in ger_eff, "")
+check("10 v1.2.0", "反同盟 effect 清除 anti_heydrich_pact_formed",
+      "clr_global_flag = anti_heydrich_pact_formed" in ger_eff, "")
+check("10 v1.2.0", "反同盟 effect 移除三方 Anti_Heydrich_Pact 精神",
+      ger_eff.count("remove_ideas = Anti_Heydrich_Pact") == 3, "")
+check("10 v1.2.0", "反同盟 effect 拆阵营 + 恢复三方互战",
+      ger_eff.count("dismantle_faction = yes") == 2
+      and ger_eff.count("declare_war_on = { target =") == 3, "")
+check("10 v1.2.0", "反同盟只挂在 HGR 两条路径上（keepalive + 决断支援）",
+      ger_eff.count("BRGX_gcw_break_anti_heydrich_pact = yes") == 2,
+      "调用点 %d 处" % ger_eff.count("BRGX_gcw_break_anti_heydrich_pact = yes"))
+
+# 投降阈值
+check("10 v1.2.0", "投降修正 -0.20 / -0.15 都在精神里",
+      ger_ideas.count("surrender_limit = -0.20") == 1
+      and ger_ideas.count("surrender_limit = -0.15") == 1, "")
+check("10 v1.2.0", "瞭望事件用 surrender_progress < 0.5 判定“还顶得住”",
+      ger_ev.count("surrender_progress < 0.5") == 4, "%d 处" % ger_ev.count("surrender_progress < 0.5"))
+
+# 版本与规模
+check("10 v1.2.0", "descriptor 版本 1.2.0",
+      'version="1.2.0"' in open(os.path.join(ROOT, GER, "descriptor.mod"), encoding="utf-8").read(), "")
+ger_k = [k for k in TEXTS if k.startswith(GER)]
+check("10 v1.2.0", "12 个脚本/loc 文件全部就位", len(ger_k) == 12, "实际 %d" % len(ger_k))
+loc_en = os.path.join(ROOT, GER, "localisation/english/BRGX_germany_intervention_l_english.yml")
+loc_sc = os.path.join(ROOT, GER, "localisation/simp_chinese/BRGX_germany_intervention_l_simp_chinese.yml")
+kn = len(re.findall(r'(?m)^ [A-Za-z0-9_.]+:', open(loc_en, encoding="utf-8-sig").read()))
+ks = len(re.findall(r'(?m)^ [A-Za-z0-9_.]+:', open(loc_sc, encoding="utf-8-sig").read()))
+check("10 v1.2.0", "中英各 123 键", kn == 123 and ks == 123, "en %d / sc %d" % (kn, ks))
 
 # ---------------------------------------------------------------- 输出
 print("| 组 | 检查项 | 结果 | 证据 |")

@@ -25,3 +25,13 @@ BRGX_gcw_war_over = {
 		}
 	}
 }
+
+### True if Burgundy has committed to Heydrich through either the module
+### (BRGX_hgr_decisive_support) or the original TNO SS channel
+### (BRGX_hgr_official_support). Evaluated in BRG scope.
+BRGX_gcw_hgr_support_active = {
+	OR = {
+		has_country_flag = BRGX_hgr_decisive_support
+		has_country_flag = BRGX_hgr_official_support
+	}
+}

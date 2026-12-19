@@ -131,3 +131,21 @@
  BRGX_germany_backed:0 "Burgundian Support"
  BRGX_germany_grateful:0 "Saved by Burgundy"
  BRGX_germany_resentful:0 "Burgundian Betrayal"
+
+ BRGX_gcw_hgr_decisive_support:0 "The Decisive Support"
+ BRGX_gcw_hgr_decisive_support_desc:0 "Gold, rifles and advisors have kept Heydrich in the field. Now we commit everything that is left: our last reserves of armour and aircraft, the pick of the Burgundian SS, and the industrial muscle of the Order. The SS state will either break the Reich open, or it will break itself against it.\n\n§YHeydrich§! receives three national spirits, a large shipment of equipment and fuel, manpower, political and command power, three SS volunteer divisions and a Burgundian armoured division. Four additional volunteer divisions may be sent through the volunteer panel.\n\nHis dormant civil-war focus branch is opened at the same time, and the pact that Bormann, Speer and Göring signed against him is dissolved.\n\n§RThis is a one-time commitment and cannot be repeated.§!"
+
+ BRGX_gcw.22.t:0 "The Order Commits"
+ BRGX_gcw.22.d:0 "The last trains have left Burgundy. Inside them are the guns, the fuel and the men that the Order kept for itself. Heydrich's officers sign for every crate in person, and for the first time since the war began the SS has enough of everything."
+ BRGX_gcw.22.a:0 "Now let him win."
+
+ BRGX_gcw.24.t:0 "The SS Channel"
+ BRGX_gcw.24.d:0 "Our aid to Heydrich now runs through the official channel opened by the Call to Arms. His officers no longer have to fight the war with one hand tied behind their backs: the quiet sabotage of his supply that Berlin's agents had arranged has been undone."
+ BRGX_gcw.24.a:0 "The war is his to win."
+
+ BRGX_hgr_ss_zeal:0 "SS Zeal"
+ BRGX_hgr_ss_zeal_desc:0 "Burgundian instruction has turned the SS from a party militia into an army with a doctrine. Its officers believe, and their belief is worth more than numbers."
+ BRGX_hgr_burgundian_lifeline:0 "The Burgundian Lifeline"
+ BRGX_hgr_burgundian_lifeline_desc:0 "Factories that should have stood idle are running again, fed by Burgundian ore, machine tools and technicians. The Order does not send charity; it sends capacity."
+ BRGX_hgr_wartime_economy:0 "Total War Economy"
+ BRGX_hgr_wartime_economy_desc:0 "Every workshop, every fuel depot and every man of military age in Heydrich's zone has been placed under the Order's own schedule. Nothing is spared, because nothing is expected to survive the war anyway."

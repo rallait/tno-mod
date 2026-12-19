@@ -92,6 +92,37 @@ BRGX_germany_intervention_category = {
 	}
 
 	##################################################
+	### Heydrich - decisive support (after all three stages) ###
+	##################################################
+
+	BRGX_gcw_hgr_decisive_support = {
+		visible = {
+			BRGX_gcw_can_intervene = yes
+			country_exists = HGR
+			has_country_flag = BRGX_gcw_hgr_stage3
+			NOT = { has_country_flag = BRGX_hgr_decisive_support }
+			is_ai = no
+		}
+		available = {
+			NOT = { has_country_flag = BRGX_hgr_decisive_support }
+			has_equipment = { infantry_equipment > 4999 }
+			HGR = { has_war = yes }
+		}
+		fire_only_once = yes
+		days_remove = 45
+		cost = 200
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BRGX_gcw_hgr_decisive_support"
+			set_country_flag = BRGX_hgr_decisive_support
+			BRGX_gcw_hgr_decisive_support_apply = yes
+			country_event = { id = BRGX_gcw.22 days = 1 }
+		}
+	}
+
+	##################################################
 	### Bormann line ###
 	##################################################
 

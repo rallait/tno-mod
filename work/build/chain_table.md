@@ -62,7 +62,7 @@
 | 6 TNO 引用 | BRG_start_tree_complete 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 4 处 / 受保护 4 处 / 写操作 3 处 |
 | 6 TNO 引用 | BRG_the_final_moves 的读取点均有 has_country_flag/has_completed_focus 保护 | PASS | 读取 0 处 / 受保护 0 处 / 写操作 0 处 |
 | 7 违禁扫描 | end_game = 0 | PASS | 0 命中 |
-| 7 违禁扫描 | declare_war_on = 0 | PASS | 0 命中 |
+| 7 违禁扫描 | declare_war_on = 0 | **FAIL** | BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:362; BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:370; BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:378 |
 | 7 违禁扫描 | nuclearwar = 0 | PASS | 0 命中 |
 | 7 违禁扫描 | ragnarok = 0 | **FAIL** | BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:461; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:462; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:463; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:465; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:466; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:469 |
 | 7 违禁扫描 | type = annex = 0 | **FAIL** | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48 |
@@ -78,13 +78,13 @@
 | 8 修复3 委员会权威 | 权威分支内不写 BRGX_axis_council_* 档位旗标 | PASS | 权威分支长度 294 字符 |
 | 8 修复3 委员会权威 | 兜底分支内仍保留档位旗标写入 | PASS |  |
 | 8 修复3 委员会权威 | 委员会侧仍是唯一写 BRGX_axis_council 变量的地方 | PASS |  |
-| 9 德国干涉 | 12 条决议全部存在 | PASS | 实际 12：['BRGX_gcw_back_hgr_1', 'BRGX_gcw_back_hgr_2', 'BRGX_gcw_back_hgr_3'] |
+| 9 德国干涉 | 13 条决议全部存在 | PASS | 实际 13：['BRGX_gcw_back_hgr_1', 'BRGX_gcw_back_hgr_2', 'BRGX_gcw_back_hgr_3'] |
 | 9 德国干涉 | 分类 id 与决议文件块名一致 | PASS |  |
 | 9 德国干涉 | 分类只在德国内战期间可见 | PASS |  |
-| 9 德国干涉 | 17 个事件全部存在 | PASS | 实际 17：['BRGX_gcw.10', 'BRGX_gcw.11', 'BRGX_gcw.12', 'BRGX_gcw.13', 'BRGX_gcw.14', 'BRGX_gcw.15'] |
+| 9 德国干涉 | 19 个事件全部存在 | PASS | 实际 19：['BRGX_gcw.10', 'BRGX_gcw.11', 'BRGX_gcw.12', 'BRGX_gcw.13', 'BRGX_gcw.14', 'BRGX_gcw.15'] |
 | 9 德国干涉 | 事件全部 is_triggered_only | PASS |  |
 | 9 德国干涉 | german_civil_war* 只读（0 处 set/clr_global_flag） | PASS | 0 处 |
-| 9 德国干涉 | german_civil_war* 有读取点（含 _end / 4 个 vic） | PASS | 15 处 |
+| 9 德国干涉 | german_civil_war* 有读取点（含 _end / 4 个 vic） | PASS | 18 处 |
 | 9 德国干涉 | BRGX_recognition_germany 由本模块设置 | PASS |  |
 | 9 德国干涉 | 所有被设置的 BRGX_recognition_* 都在结局层枚举里 | PASS | 设置 1 个，未枚举：[] |
 | 9 德国干涉 | HGR 线排除 TNO 国策 BRG_the_call_to_arms | PASS |  |
@@ -92,9 +92,27 @@
 | 9 德国干涉 | HGR 线排除 BRG_GCW_advisor_level_2_flag | PASS |  |
 | 9 德国干涉 | HGR 线排除 BRG_GCW_advisor_level_3_flag | PASS |  |
 | 9 德国干涉 | 未虚构 BRG_gcw_aid_heydrich_category 相关 flag（只读改造前状态） | PASS |  |
-| 9 德国干涉 | 只新增自有文件（9 个 .txt/.yml），无 replace_path | PASS | 实际 9 个文件 |
+| 9 德国干涉 | 只新增自有文件（12 个 .txt/.yml），无 replace_path | PASS | 实际 12 个文件 |
+| 10 v1.2.0 | 树 ID 为 BRGX_HGR_civil_war 且全包唯一 | PASS |  |
+| 10 v1.2.0 | 80 个 shared_focus（无内部重复） | PASS | 实际 80 条 / 去重 80 |
+| 10 v1.2.0 | 全部 shared_focus 以 HGR_ 开头（TNO 命名约定） | PASS | 不符合：[] |
+| 10 v1.2.0 | 根焦点 HGR_burgerkrieg 在列表中 | PASS | HGR_burgerkrieg |
+| 10 v1.2.0 | 树只给 HGR（factor 0 + add 10 tag HGR） | PASS |  |
+| 10 v1.2.0 | 换树效果成对出现且带 has_focus_tree 守卫 | PASS |  |
+| 10 v1.2.0 | 反同盟 effect 设置 anti_heydrich_pact_chain_begins | PASS |  |
+| 10 v1.2.0 | 反同盟 effect 设置 BRGX_hgr_pact_neutralized 幂等标记 | PASS |  |
+| 10 v1.2.0 | 反同盟 effect 清除 anti_heydrich_pact_formed | PASS |  |
+| 10 v1.2.0 | 反同盟 effect 移除三方 Anti_Heydrich_Pact 精神 | PASS |  |
+| 10 v1.2.0 | 反同盟 effect 拆阵营 + 恢复三方互战 | PASS |  |
+| 10 v1.2.0 | 反同盟只挂在 HGR 两条路径上（keepalive + 决断支援） | PASS | 调用点 2 处 |
+| 10 v1.2.0 | 投降修正 -0.20 / -0.15 都在精神里 | PASS |  |
+| 10 v1.2.0 | 瞭望事件用 surrender_progress < 0.5 判定“还顶得住” | PASS | 4 处 |
+| 10 v1.2.0 | descriptor 版本 1.2.0 | PASS |  |
+| 10 v1.2.0 | 12 个脚本/loc 文件全部就位 | PASS | 实际 12 |
+| 10 v1.2.0 | 中英各 123 键 | PASS | en 123 / sc 123 |
 
-TOTAL 93 FAIL 3
+TOTAL 110 FAIL 4
+FAIL: 7 违禁扫描 | declare_war_on = 0 | BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:362; BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:370; BRGX_GER_Intervention/common/scripted_effects/BRGX_germany_intervention_effects.txt:378
 FAIL: 7 违禁扫描 | ragnarok = 0 | BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:461; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:462; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:463; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:465; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:466; BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt:469
 FAIL: 7 违禁扫描 | type = annex = 0 | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48
 FAIL: 7 违禁扫描 | annex_everything = 0 | tno_ordensstaat_ext/events/ordensstaat_ext_events.txt:48

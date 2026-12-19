@@ -67,5 +67,68 @@ ideas = {
 				conscription_factor = 0.01
 			}
 		}
+
+		# Decisive support package for Heydrich - three spirits, all added together.
+		BRGX_hgr_ss_zeal = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = BRG_army
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.15
+				army_defence_factor = 0.10
+				army_org_factor = 0.10
+				army_morale_factor = 0.10
+				planning_speed = 0.15
+				war_support_factor = 0.10
+				ai_focus_aggressive_factor = 0.15
+				# TNO's own GER_HGR_civil_war_offense hands HGR surrender_limit = 0.30,
+				# so Heydrich capitulates far earlier than the other contenders.
+				# -0.20 here plus -0.15 in the wartime economy spirit gives -0.35 net,
+				# which is 0.05 better than the other three rather than 0.15 worse.
+				surrender_limit = -0.20
+			}
+		}
+
+		BRGX_hgr_burgundian_lifeline = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = BRG_industry
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_factory_max_efficiency_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.20
+				consumer_goods_use_modifier = -0.05
+			}
+		}
+
+		BRGX_hgr_wartime_economy = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = BRG_government
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = 0.10
+				conscription_factor = 0.05
+				fuel_gain_factor = 0.15
+				fuel_capacity_factor = 0.10
+				command_power_gain = 0.15
+				surrender_limit = -0.15
+			}
+		}
 	}
 }
