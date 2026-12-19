@@ -47,6 +47,7 @@ focus_tree = {
 			add_stability = 0.02
 			set_country_flag = ordensstaat_ext_will_completed
 			set_country_flag = ordensstaat_ext_legacy_ops_bypassed
+			country_event = { id = ordensstaat_ext_ev.1 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -72,6 +73,7 @@ focus_tree = {
 				remove_ideas = ordensstaat_ext_idea_rigid_administration
 			}
 			add_ideas = ordensstaat_ext_idea_knights_codex
+			country_event = { id = ordensstaat_ext_ev.2 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -91,6 +93,7 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_knights_codex }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_ss_oversight
+			country_event = { id = ordensstaat_ext_ev.3 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -111,6 +114,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_succession_secured
 			set_country_flag = ordensstaat_ext_succession_secured
+			country_event = { id = ordensstaat_ext_ev.4 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -131,6 +135,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_youth_education
 			add_popularity = { ideology = national_socialism popularity = 0.02 }
+			country_event = { id = ordensstaat_ext_ev.5 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -150,6 +155,7 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_youth_education }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_black_sun_propaganda
+			country_event = { id = ordensstaat_ext_ev.6 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -169,6 +175,7 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_black_sun_propaganda }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_expanded_cabinet
+			country_event = { id = ordensstaat_ext_ev.7 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -191,6 +198,7 @@ focus_tree = {
 		completion_reward = {
 			add_army_experience = 25
 			add_ideas = ordensstaat_ext_idea_ss_expansion
+			country_event = { id = ordensstaat_ext_ev.8 days = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -229,6 +237,7 @@ focus_tree = {
 				}
 			}
 			add_ideas = ordensstaat_ext_idea_fortification_program
+			country_event = { id = ordensstaat_ext_ev.9 days = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -255,6 +264,7 @@ focus_tree = {
 				category = armor
 			}
 			add_ideas = ordensstaat_ext_idea_panzer_lehr
+			country_event = { id = ordensstaat_ext_ev.10 days = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -276,6 +286,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_mobilization
 			add_war_support = 0.03
+			country_event = { id = ordensstaat_ext_ev.11 days = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -295,6 +306,7 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_general_mobilization }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_civil_defense
+			country_event = { id = ordensstaat_ext_ev.12 days = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -316,6 +328,7 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_will_of_the_grandmaster }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_autarky
+			country_event = { id = ordensstaat_ext_ev.13 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -342,6 +355,7 @@ focus_tree = {
 				}
 			}
 			add_ideas = ordensstaat_ext_idea_wallonian_industry
+			country_event = { id = ordensstaat_ext_ev.14 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -361,6 +375,7 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_wallonian_industry }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_forced_labor
+			country_event = { id = ordensstaat_ext_ev.15 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -384,6 +399,7 @@ focus_tree = {
 				idea = ordensstaat_ext_idea_rationing_unrest
 				days = 180
 			}
+			country_event = { id = ordensstaat_ext_ev.16 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -405,6 +421,7 @@ focus_tree = {
 			add_ideas = ordensstaat_ext_idea_war_econ_transition
 			add_stability = 0.03
 			set_country_flag = BRGX_oe_war_econ_transition
+			country_event = { id = ordensstaat_ext_ev.17 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -427,6 +444,7 @@ focus_tree = {
 		completion_reward = {
 			set_country_flag = ordensstaat_ext_black_international_unlocked
 			add_ideas = ordensstaat_ext_idea_black_international
+			country_event = { id = ordensstaat_ext_ev.18 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -479,6 +497,7 @@ focus_tree = {
 				}
 			}
 			add_ideas = ordensstaat_ext_idea_french_ties
+			country_event = { id = ordensstaat_ext_ev.19 days = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -500,6 +519,7 @@ focus_tree = {
 		completion_reward = {
 			set_country_flag = ordensstaat_ext_nordic_contacts_unlocked
 			add_ideas = ordensstaat_ext_idea_nordic_contacts
+			country_event = { id = ordensstaat_ext_ev.20 days = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -519,6 +539,7 @@ focus_tree = {
 		prerequisite = { focus = ordensstaat_ext_nordic_contacts }
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_black_international_conference
+			country_event = { id = ordensstaat_ext_ev.21 days = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -547,6 +568,7 @@ focus_tree = {
 			}
 			set_country_flag = ordensstaat_ext_nuclear_team
 			add_ideas = ordensstaat_ext_idea_nuclear_team
+			country_event = { id = ordensstaat_ext_ev.22 days = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -567,6 +589,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_deterrence
 			set_country_flag = BRGX_oe_atom_threshold
+			country_event = { id = ordensstaat_ext_ev.23 days = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -587,6 +610,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_second_strike
 			set_country_flag = BRGX_oe_second_strike
+			country_event = { id = ordensstaat_ext_ev.24 days = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -607,6 +631,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_nuclear_bargain
 			set_country_flag = BRGX_oe_bargain
+			country_event = { id = ordensstaat_ext_ev.25 days = 1 }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -650,6 +675,7 @@ focus_tree = {
 			add_political_power = 50
 			add_stability = 0.02
 			set_country_flag = BRGX_oe_converge_1
+			country_event = { id = ordensstaat_ext_ev.26 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -671,6 +697,7 @@ focus_tree = {
 			add_political_power = 50
 			add_stability = 0.02
 			set_country_flag = BRGX_oe_converge_2
+			country_event = { id = ordensstaat_ext_ev.27 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -692,6 +719,7 @@ focus_tree = {
 			add_political_power = 75
 			add_stability = 0.03
 			set_country_flag = BRGX_oe_converge_3
+			country_event = { id = ordensstaat_ext_ev.28 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -713,6 +741,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_charter
 			set_country_flag = BRGX_oe_charter
+			country_event = { id = ordensstaat_ext_ev.29 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -734,6 +763,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_recognition
 			set_country_flag = BRGX_oe_recognition
+			country_event = { id = ordensstaat_ext_ev.30 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -755,6 +785,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_amnesty
 			set_country_flag = BRGX_oe_amnesty
+			country_event = { id = ordensstaat_ext_ev.31 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -775,6 +806,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ordensstaat_ext_idea_archive
 			set_country_flag = BRGX_oe_archive
+			country_event = { id = ordensstaat_ext_ev.32 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -796,6 +828,7 @@ focus_tree = {
 			set_country_flag = BRGX_archive_sealed
 			add_political_power = 100
 			add_stability = 0.05
+			country_event = { id = ordensstaat_ext_ev.33 days = 1 }
 		}
 		ai_will_do = { factor = 3 }
 	}

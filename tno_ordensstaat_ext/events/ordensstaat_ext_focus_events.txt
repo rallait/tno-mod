@@ -1,0 +1,634 @@
+add_namespace = ordensstaat_ext_ev
+
+# 由 tno_ordensstaat_ext 子模组提供：34 个扩展国策的完成事件（33 条，低地行动复用 ordensstaat_ext.1-7）
+# 文本来源：brg_success/text/focus_events_zh.md / focus_events_en.md
+
+country_event = {
+	id = ordensstaat_ext_ev.1
+	title = ordensstaat_ext_ev.1.title
+	desc = ordensstaat_ext_ev.1.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.1.a
+		set_country_flag = ordensstaat_ext_ev_will_filed
+	}
+	option = {
+		name = ordensstaat_ext_ev.1.b
+		set_country_flag = ordensstaat_ext_ev_will_shelved
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.2
+	title = ordensstaat_ext_ev.2.title
+	desc = ordensstaat_ext_ev.2.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.2.a
+		add_political_power = 25
+		add_stability = 0.03
+	}
+	option = {
+		name = ordensstaat_ext_ev.2.b
+		add_political_power = 40
+		add_stability = -0.02
+		set_country_flag = ordensstaat_ext_ev_codex_loophole
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.3
+	title = ordensstaat_ext_ev.3.title
+	desc = ordensstaat_ext_ev.3.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.3.a
+		add_political_power = 30
+		add_stability = 0.02
+	}
+	option = {
+		name = ordensstaat_ext_ev.3.b
+		add_war_support = 0.03
+		add_stability = -0.01
+		set_country_flag = ordensstaat_ext_ev_army_watched
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.4
+	title = ordensstaat_ext_ev.4.title
+	desc = ordensstaat_ext_ev.4.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.4.a
+		add_political_power = 20
+		add_stability = 0.03
+	}
+	option = {
+		name = ordensstaat_ext_ev.4.b
+		add_war_support = 0.03
+		add_stability = -0.01
+		set_country_flag = ordensstaat_ext_ev_list_leaked
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.5
+	title = ordensstaat_ext_ev.5.title
+	desc = ordensstaat_ext_ev.5.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.5.a
+		add_political_power = 25
+		add_stability = 0.02
+	}
+	option = {
+		name = ordensstaat_ext_ev.5.b
+		add_political_power = 45
+		add_stability = -0.01
+		set_country_flag = ordensstaat_ext_ev_why_elective
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.6
+	title = ordensstaat_ext_ev.6.title
+	desc = ordensstaat_ext_ev.6.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.6.a
+		add_war_support = 0.03
+		add_stability = 0.02
+	}
+	option = {
+		name = ordensstaat_ext_ev.6.b
+		add_political_power = 20
+		add_stability = -0.02
+		set_country_flag = ordensstaat_ext_ev_slogan_split
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.7
+	title = ordensstaat_ext_ev.7.title
+	desc = ordensstaat_ext_ev.7.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.7.a
+		add_political_power = 50
+		add_stability = 0.03
+		set_country_flag = ordensstaat_ext_ev_a_closed
+	}
+	option = {
+		name = ordensstaat_ext_ev.7.b
+		add_political_power = 75
+		add_war_support = 0.02
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.8
+	title = ordensstaat_ext_ev.8.title
+	desc = ordensstaat_ext_ev.8.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.8.a
+		add_war_support = 0.03
+		add_stability = -0.02
+	}
+	option = {
+		name = ordensstaat_ext_ev.8.b
+		add_stability = 0.03
+		add_army_experience = -15
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.9
+	title = ordensstaat_ext_ev.9.title
+	desc = ordensstaat_ext_ev.9.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.9.a
+		add_political_power = 20
+		add_stability = 0.02
+		set_country_flag = ordensstaat_ext_ev_middle_line
+	}
+	option = {
+		name = ordensstaat_ext_ev.9.b
+		add_stability = 0.04
+		add_war_support = -0.02
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.10
+	title = ordensstaat_ext_ev.10.title
+	desc = ordensstaat_ext_ev.10.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.10.a
+		add_political_power = 20
+		add_army_experience = 25
+		add_stability = 0.01
+	}
+	option = {
+		name = ordensstaat_ext_ev.10.b
+		add_political_power = 40
+		add_war_support = -0.01
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.11
+	title = ordensstaat_ext_ev.11.title
+	desc = ordensstaat_ext_ev.11.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.11.a
+		add_stability = 0.02
+	}
+	option = {
+		name = ordensstaat_ext_ev.11.b
+		add_political_power = 30
+		add_stability = -0.02
+		set_country_flag = ordensstaat_ext_ev_plan_onepage
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.12
+	title = ordensstaat_ext_ev.12.title
+	desc = ordensstaat_ext_ev.12.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.12.a
+		add_political_power = 25
+		add_stability = 0.03
+		set_country_flag = ordensstaat_ext_ev_b_closed
+	}
+	option = {
+		name = ordensstaat_ext_ev.12.b
+		add_stability = 0.05
+		add_war_support = -0.03
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.13
+	title = ordensstaat_ext_ev.13.title
+	desc = ordensstaat_ext_ev.13.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.13.a
+		add_political_power = 30
+		add_stability = 0.02
+	}
+	option = {
+		name = ordensstaat_ext_ev.13.b
+		add_stability = 0.04
+		add_political_power = -25
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.14
+	title = ordensstaat_ext_ev.14.title
+	desc = ordensstaat_ext_ev.14.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.14.a
+		add_political_power = 35
+		add_stability = -0.02
+	}
+	option = {
+		name = ordensstaat_ext_ev.14.b
+		add_political_power = 20
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.15
+	title = ordensstaat_ext_ev.15.title
+	desc = ordensstaat_ext_ev.15.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.15.a
+		add_political_power = 30
+		add_war_support = 0.02
+		add_stability = -0.03
+	}
+	option = {
+		name = ordensstaat_ext_ev.15.b
+		add_political_power = 15
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.16
+	title = ordensstaat_ext_ev.16.title
+	desc = ordensstaat_ext_ev.16.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.16.a
+		add_political_power = 25
+		add_stability = -0.02
+	}
+	option = {
+		name = ordensstaat_ext_ev.16.b
+		add_stability = 0.03
+		add_political_power = -20
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.17
+	title = ordensstaat_ext_ev.17.title
+	desc = ordensstaat_ext_ev.17.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.17.a
+		add_political_power = 50
+		set_country_flag = ordensstaat_ext_ev_c_closed
+	}
+	option = {
+		name = ordensstaat_ext_ev.17.b
+		add_war_support = 0.03
+		add_political_power = -30
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.18
+	title = ordensstaat_ext_ev.18.title
+	desc = ordensstaat_ext_ev.18.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.18.a
+		add_political_power = 25
+		add_stability = 0.01
+	}
+	option = {
+		name = ordensstaat_ext_ev.18.b
+		add_stability = 0.02
+		add_political_power = -15
+		set_country_flag = ordensstaat_ext_ev_branch_thin
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.19
+	title = ordensstaat_ext_ev.19.title
+	desc = ordensstaat_ext_ev.19.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.19.a
+		add_political_power = 20
+		add_stability = 0.01
+	}
+	option = {
+		name = ordensstaat_ext_ev.19.b
+		add_political_power = 30
+		add_stability = -0.01
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.20
+	title = ordensstaat_ext_ev.20.title
+	desc = ordensstaat_ext_ev.20.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.20.a
+		add_political_power = 20
+		add_stability = 0.01
+	}
+	option = {
+		name = ordensstaat_ext_ev.20.b
+		add_stability = 0.02
+		add_political_power = -10
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.21
+	title = ordensstaat_ext_ev.21.title
+	desc = ordensstaat_ext_ev.21.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.21.a
+		add_political_power = 50
+		add_stability = 0.02
+		set_country_flag = ordensstaat_ext_ev_d_closed
+	}
+	option = {
+		name = ordensstaat_ext_ev.21.b
+		add_stability = 0.03
+		add_political_power = -25
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.22
+	title = ordensstaat_ext_ev.22.title
+	desc = ordensstaat_ext_ev.22.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.22.a
+		add_political_power = 25
+		add_stability = 0.01
+	}
+	option = {
+		name = ordensstaat_ext_ev.22.b
+		add_political_power = -20
+		add_stability = -0.01
+		set_country_flag = ordensstaat_ext_ev_nuclear_widened
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.23
+	title = ordensstaat_ext_ev.23.title
+	desc = ordensstaat_ext_ev.23.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.23.a
+		add_political_power = 20
+		add_stability = 0.02
+	}
+	option = {
+		name = ordensstaat_ext_ev.23.b
+		add_war_support = 0.03
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.24
+	title = ordensstaat_ext_ev.24.title
+	desc = ordensstaat_ext_ev.24.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.24.a
+		add_war_support = 0.04
+		add_stability = 0.02
+		add_political_power = -25
+		set_country_flag = ordensstaat_ext_ev_e_closed
+	}
+	option = {
+		name = ordensstaat_ext_ev.24.b
+		add_political_power = 40
+		add_war_support = -0.02
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.25
+	title = ordensstaat_ext_ev.25.title
+	desc = ordensstaat_ext_ev.25.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.25.a
+		add_political_power = 45
+		add_stability = 0.01
+	}
+	option = {
+		name = ordensstaat_ext_ev.25.b
+		add_political_power = 20
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.26
+	title = ordensstaat_ext_ev.26.title
+	desc = ordensstaat_ext_ev.26.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.26.a
+	}
+	option = {
+		name = ordensstaat_ext_ev.26.b
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.27
+	title = ordensstaat_ext_ev.27.title
+	desc = ordensstaat_ext_ev.27.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.27.a
+	}
+	option = {
+		name = ordensstaat_ext_ev.27.b
+		set_country_flag = ordensstaat_ext_ev_converge_loose
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.28
+	title = ordensstaat_ext_ev.28.title
+	desc = ordensstaat_ext_ev.28.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.28.a
+	}
+	option = {
+		name = ordensstaat_ext_ev.28.b
+		add_war_support = -0.02
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.29
+	title = ordensstaat_ext_ev.29.title
+	desc = ordensstaat_ext_ev.29.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.29.a
+		add_political_power = 30
+		add_stability = 0.04
+	}
+	option = {
+		name = ordensstaat_ext_ev.29.b
+		add_political_power = 45
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.30
+	title = ordensstaat_ext_ev.30.title
+	desc = ordensstaat_ext_ev.30.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.30.a
+		add_political_power = 40
+		add_stability = 0.02
+		set_country_flag = ordensstaat_ext_ev_recognised
+	}
+	option = {
+		name = ordensstaat_ext_ev.30.b
+		add_political_power = 20
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.31
+	title = ordensstaat_ext_ev.31.title
+	desc = ordensstaat_ext_ev.31.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.31.a
+		add_political_power = 20
+		add_stability = 0.05
+		add_war_support = -0.02
+	}
+	option = {
+		name = ordensstaat_ext_ev.31.b
+		add_political_power = 30
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.32
+	title = ordensstaat_ext_ev.32.title
+	desc = ordensstaat_ext_ev.32.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.32.a
+		add_political_power = 25
+		add_stability = 0.01
+	}
+	option = {
+		name = ordensstaat_ext_ev.32.b
+		add_political_power = 35
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = ordensstaat_ext_ev.33
+	title = ordensstaat_ext_ev.33.title
+	desc = ordensstaat_ext_ev.33.desc
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ordensstaat_ext_ev.33.a
+	}
+	option = {
+		name = ordensstaat_ext_ev.33.b
+		add_war_support = 0.02
+	}
+}
