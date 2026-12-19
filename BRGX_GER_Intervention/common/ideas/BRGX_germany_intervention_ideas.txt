@@ -69,6 +69,28 @@ ideas = {
 		}
 
 		# Decisive support package for Heydrich - three spirits, all added together.
+		# v1.4 baseline: applied automatically the first time the keepalive sees
+		# HGR in the civil war. Cancels TNO's surrender_limit = 0.30 on
+		# GER_HGR_civil_war_offense so Heydrich no longer capitulates earlier than
+		# the other three, and gives the AI enough political power to push the
+		# 80-focus branch that TNO never wired up.
+		BRGX_hgr_gcw_backbone = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = BRG_army
+			removal_cost = -1
+			modifier = {
+				surrender_limit = -0.35
+				ai_focus_aggressive_factor = 0.15
+				political_power_gain = 0.10
+				war_support_factor = 0.05
+			}
+		}
+
 		BRGX_hgr_ss_zeal = {
 			allowed = {
 				always = no
@@ -86,11 +108,6 @@ ideas = {
 				planning_speed = 0.15
 				war_support_factor = 0.10
 				ai_focus_aggressive_factor = 0.15
-				# TNO's own GER_HGR_civil_war_offense hands HGR surrender_limit = 0.30,
-				# so Heydrich capitulates far earlier than the other contenders.
-				# -0.20 here plus -0.15 in the wartime economy spirit gives -0.35 net,
-				# which is 0.05 better than the other three rather than 0.15 worse.
-				surrender_limit = -0.20
 			}
 		}
 
@@ -130,7 +147,6 @@ ideas = {
 				# v1.3: Heydrich has to push a 238-cost focus tree, so give him
 				# the political power to actually do it.
 				political_power_gain = 0.15
-				surrender_limit = -0.15
 			}
 		}
 

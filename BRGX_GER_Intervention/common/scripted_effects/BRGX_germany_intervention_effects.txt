@@ -274,23 +274,28 @@ BRGX_gcw_decisive_sgr = {
 # TNO_Germany_Heydrich_Shared.txt are dead content and AI Heydrich has no focus
 # growth at all. We load our own copy of that branch onto HGR.
 #
-# Idempotent on purpose: load_focus_tree resets focus progress, so it must run
-# exactly once. BRGX_hgr_tree_swapped is the guard; has_focus_tree is the cheap
-# pre-check. Called from the stage 1 decision, from the decisive package, from
-# the official TNO channel and from the weekly keepalive.
+# Idempotent with a bounded retry: load_focus_tree resets focus progress, so it
+# must not run every week. Two attempts are allowed in case the first one lands
+# before TNO's own load_focus_tree in GER_GCW_begin. Called from the stage 1
+# decision, the decisive package, the official TNO channel and the keepalive.
 #
 # Executed in BRG scope.
 BRGX_gcw_hgr_swap_tree = {
 	if = {
+		limit = { NOT = { has_variable = BRGX_hgr_tree_attempts } }
+		set_variable = { BRGX_hgr_tree_attempts = 0 }
+	}
+	if = {
 		limit = {
 			country_exists = HGR
-			NOT = { has_country_flag = BRGX_hgr_tree_swapped }
 			NOT = { HGR = { has_focus_tree = BRGX_HGR_civil_war } }
+			check_variable = { BRGX_hgr_tree_attempts < 2 }
 		}
 		log = "[GetDateText]: [Root.GetName]: BRGX_gcw_hgr_swap_tree - loading BRGX_HGR_civil_war onto HGR"
 		HGR = {
 			load_focus_tree = BRGX_HGR_civil_war
 		}
+		add_to_variable = { BRGX_hgr_tree_attempts = 1 }
 		set_country_flag = BRGX_hgr_tree_swapped
 		log = "[GetDateText]: [Root.GetName]: BRGX_gcw_hgr_swap_tree - done"
 	}
@@ -327,48 +332,148 @@ BRGX_gcw_hgr_official_backing_apply = {
 
 # Called weekly from zz_BRGX_gcw_on_actions.txt (after TNO's weekly balancing) and
 # monthly from the BRGX_gcw.90 watcher. Executed in BRG scope.
+#
+# v1.4: the upkeep no longer waits for the player to spend decisions. TNO's
+# GCW_war_balancing_script_main destroys one to three HGR divisions EVERY week
+# (1 at weeks 1-11, 2 at 12-19, 3 from week 20) and Heydrich starts with only 18
+# divisions. Without a floor he is gone in about two months regardless of any
+# support package, which is exactly what playtesting reported.
 BRGX_gcw_hgr_keepalive = {
 	if = {
-		limit = { BRGX_gcw_hgr_support_active = yes }
+		limit = { country_exists = HGR }
+		# One-time baseline, no player input needed.
 		if = {
-			limit = { country_exists = HGR }
-			# TNO hands these to AI HGR every week: hidden army debuffs and, after
-			# about five months, GCW_too_late_TOO_LATE. Clearing them keeps the
-			# original balancing for Bormann, Göring and Speer untouched.
+			limit = { NOT = { HGR = { has_country_flag = BRGX_hgr_baseline_applied } } }
+			log = "[GetDateText]: [Root.GetName]: BRGX_hgr_baseline - applying to HGR"
 			HGR = {
-				remove_ideas = {
-					GCW_hidden_debuff_1
-					GCW_hidden_debuff_2
-					GCW_hidden_debuff_3
-					GCW_too_late_TOO_LATE
+				set_country_flag = BRGX_hgr_baseline_applied
+				add_ideas = BRGX_hgr_gcw_backbone
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 20000
+					producer = HGR
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = 1200
+					producer = HGR
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = 800
+					producer = HGR
+				}
+				add_equipment_to_stockpile = {
+					type = MBT_chassis
+					amount = 120
+					producer = HGR
+				}
+				add_manpower = 30000
+				if = {
+					limit = { num_of_controlled_states > 0 }
+					random_owned_controlled_state = {
+						prioritize = { 28 }
+						create_unit = {
+							division = "name = \"Burgundische SS-Freiwillige\" division_template = \"Schutzstaffel-Infanterie\" start_experience_factor = 0.3 start_equipment_factor = 1"
+							owner = HGR
+							count = 4
+						}
+					}
+					random_owned_controlled_state = {
+						prioritize = { 28 }
+						create_unit = {
+							division = "name = \"Burgundische Panzer-Division\" division_template = \"Burgundische Panzer-Division\" start_experience_factor = 0.3 start_equipment_factor = 1"
+							owner = HGR
+							count = 2
+						}
+					}
 				}
 			}
-			# TNO's HGR_civil_war tree registers only the bypassed opener, so the
-			# whole Burgundian branch is unreachable. Swap in our copy.
-			BRGX_gcw_hgr_swap_tree = yes
-			# TNO also destroys one to three HGR divisions and trims its equipment
-			# every week. Replace part of that loss so the line can actually fight.
+		}
+		# TNO hands these to AI HGR every week: hidden army debuffs and, after
+		# about five months, GCW_too_late_TOO_LATE. Clearing them keeps the
+		# original balancing for Bormann, Göring and Speer untouched.
+		HGR = {
+			remove_ideas = {
+				GCW_hidden_debuff_1
+				GCW_hidden_debuff_2
+				GCW_hidden_debuff_3
+				GCW_too_late_TOO_LATE
+			}
+			# Division floor: refill whatever TNO's weekly destroy_unit took away.
 			if = {
-				limit = { has_country_flag = BRGX_hgr_decisive_support }
-				HGR = {
-					add_equipment_to_stockpile = {
-						type = infantry_equipment
-						amount = 2000
-						producer = HGR
+				limit = { num_of_divisions < 22 }
+				if = {
+					limit = { num_of_controlled_states > 0 }
+					random_owned_controlled_state = {
+						prioritize = { 28 }
+						create_unit = {
+							division = "name = \"Burgundische SS-Freiwillige\" division_template = \"Schutzstaffel-Infanterie\" start_experience_factor = 0.3 start_equipment_factor = 1"
+							owner = HGR
+							count = 2
+						}
 					}
-					add_equipment_to_stockpile = {
-						type = artillery_equipment
-						amount = 250
-						producer = HGR
-					}
-					add_manpower = 3000
 				}
 			}
 		}
-		if = {
-			limit = { NOT = { has_country_flag = BRGX_hgr_pact_neutralized } }
-			BRGX_gcw_break_anti_heydrich_pact = yes
+		# Baseline trickle so the weekly set_equipment_fraction cuts do not starve him.
+		HGR = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 600
+				producer = HGR
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 100
+				producer = HGR
+			}
+			add_manpower = 1500
 		}
+		# TNO's HGR_civil_war tree registers only the bypassed opener, so the
+		# whole Burgundian branch is unreachable. Swap in our copy.
+		BRGX_gcw_hgr_swap_tree = yes
+		# Decisive package trickle, only after the player commits.
+		if = {
+			limit = { has_country_flag = BRGX_hgr_decisive_support }
+			HGR = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 2000
+					producer = HGR
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = 250
+					producer = HGR
+				}
+				add_manpower = 3000
+			}
+		}
+		# Fallback for saves where the mod was added after the war started: undo
+		# the forced winner's 2x buff and Heydrich's death sentence.
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = BRGX_gcw_backed_hgr
+					BRGX_gcw_hgr_support_active = yes
+				}
+			}
+			if = { limit = { country_exists = SGR } SGR = { remove_ideas = GCW_hidden_holy_shit_win_already } }
+			if = { limit = { country_exists = BGR } BGR = { remove_ideas = GCW_hidden_holy_shit_win_already } }
+			if = { limit = { country_exists = GGR } GGR = { remove_ideas = GCW_hidden_holy_shit_win_already } }
+			if = { limit = { country_exists = HGR } HGR = { remove_ideas = GCW_hidden_holy_shit_win_already } }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = BRGX_hgr_pact_neutralized }
+			OR = {
+				has_country_flag = BRGX_gcw_backed_hgr
+				BRGX_gcw_hgr_support_active = yes
+			}
+		}
+		BRGX_gcw_break_anti_heydrich_pact = yes
 	}
 }
 

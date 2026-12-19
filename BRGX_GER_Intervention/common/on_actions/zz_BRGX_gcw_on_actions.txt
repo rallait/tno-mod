@@ -1,6 +1,6 @@
 ### BRGX - German Civil War Intervention ###
 ### Weekly upkeep for the Heydrich line, v1.3 ###
-###
+### Weekly and daily upkeep for the Heydrich line, v1.4 ###
 ### TNO's own on_weekly_GER (common/on_actions/TNO_Reich_on_actions.txt) runs
 ### GCW_war_balancing_script_main, which piles GCW_hidden_debuff_1/2/3 and finally
 ### GCW_too_late_TOO_LATE (-80% attack/defence) onto AI HGR, destroys one to three
@@ -14,10 +14,59 @@
 ### nerfs in the same weekly tick. The other three contenders are never touched.
 
 on_actions = {
-	on_weekly_BRG = {
+	# v1.4: daily debuff scrub. Order between different on_action names (BRG vs
+	# GER) is engine-defined, so a weekly BRG cleanup can run *before* TNO's
+	# on_weekly_GER re-applies GCW_hidden_debuff_* and leave Heydrich permanently
+	# crippled. Running daily guarantees he keeps the debuffs for at most one day.
+	on_daily_BRG = {
 		effect = {
 			if = {
 				limit = {
+					is_ai = no
+					has_global_flag = german_civil_war
+					NOT = { has_global_flag = german_civil_war_end }
+					country_exists = HGR
+				}
+				HGR = {
+					remove_ideas = {
+						GCW_hidden_debuff_1
+						GCW_hidden_debuff_2
+						GCW_hidden_debuff_3
+						GCW_too_late_TOO_LATE
+					}
+				}
+			}
+		}
+	}
+
+	on_weekly_BRG = {
+		effect = {
+			# v1.4: disarm TNO's 200-day forced victor while we are still at peace.
+			# GER_GCW_begin schedules gcw_dbg.20 200 days in; when all four are AI
+			# it runs GER_GCW_select_victor, which only ever scores Speer and
+			# Bormann and then hands GCW_too_late_TOO_LATE to Heydrich and Goering.
+			# The event is fire_only_once and the ideas it adds cancel at peace,
+			# so firing it once before the war burns the event harmlessly.
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { has_global_flag = german_civil_war }
+					NOT = { has_global_flag = german_civil_war_end }
+					NOT = { has_global_flag = BRGX_gcw_selector_disarmed }
+					country_exists = GER
+					GER = {
+						NOT = { has_war = yes }
+					}
+				}
+				log = "[GetDateText]: [Root.GetName]: BRGX - disarming gcw_dbg.20 forced victor"
+				GER = {
+					country_event = { id = gcw_dbg.20 days = 0 }
+				}
+				set_global_flag = BRGX_gcw_selector_disarmed
+			}
+			if = {
+				limit = {
+					is_ai = no
 					has_global_flag = german_civil_war
 					NOT = { has_global_flag = german_civil_war_end }
 					country_exists = HGR
@@ -27,7 +76,6 @@ on_actions = {
 				if = {
 					limit = {
 						NOT = { has_country_flag = BRGX_hgr_official_support }
-						is_ai = no
 						has_completed_focus = BRG_the_call_to_arms
 						OR = {
 							has_country_flag = BRG_GCW_advisor_level_1_flag
