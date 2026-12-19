@@ -193,6 +193,7 @@ else = {
 | 对 TNO 的改动 | 无 | 只新增自有文件（12 个 `.txt`/`.yml`），0 处 `replace_path` |
 | 对现有 pack 的写入 | 只读 | 仅读 `BRGX_plan_converged` / `BRGX_success_ready`（都包在 `has_country_flag` 里） |
 | 新国策树 | 通过 | `BRGX_HGR_civil_war` 全包唯一；**80 条 `shared_focus`，去重后仍 80，无内部重复**；全部 `HGR_` 前缀；根焦点 `HGR_burgerkrieg` 排在第一条 |
+| 树的分配条件（v1.2.1 修正） | 通过 | `country` 基础 `factor = 0`；两个 `modifier` 都带 `tag = HGR` + `BRG = { has_country_flag = BRGX_hgr_decisive_support / BRGX_hgr_official_support }`；校验断言「存在无条件 modifier」为假。即使作用域跳转失效，权重也停在 0，退化为纯 `load_focus_tree`，不会抢 TNO 原树 |
 | 换树效果 | 通过 | `load_focus_tree = BRGX_HGR_civil_war` 出现 2 次，每次都配 `NOT = { has_focus_tree = ... }` 守卫，可重复调用不出错 |
 | 反海德里希同盟 effect | 通过 | 设 `anti_heydrich_pact_chain_begins` + 幂等标记 `BRGX_hgr_pact_neutralized`；清 `anti_heydrich_pact_formed`；三方各 `remove_ideas = Anti_Heydrich_Pact` 并清 `anti_heydrich_pact`；2 处 `dismantle_faction`；3 处 `declare_war_on type = civil_war` 恢复互战。调用点恰好 2 处（每周 keepalive + 决断支援），只挂 HGR 路径 |
 | 投降阈值 | 通过 | `BRGX_hgr_ss_zeal` 给 `surrender_limit = -0.20`、`BRGX_hgr_wartime_economy` 给 `-0.15`，合计 -0.35，用来抵消 TNO 给 HGR 的 `+0.30`，净效果比另外三方低约 0.05；瞭望事件用 `surrender_progress < 0.5` 判「还顶得住」，4 条线各一处 |
@@ -212,22 +213,23 @@ HGR 第 1 级 `visible` 里有 5 条判据（`can_intervene`、`country_exists`�
 永远为假的空条件，反而制造「已互斥」的假象），全包检索确认该字符串出现 0 次，
 结论与排查方式写进 README 第四节第 7 条。
 
-### 4.6 v1.2.0 中无法静态确认、必须进游戏看的 3 项
+### 4.6 无法静态确认、必须进游戏看的 2 项（v1.2.1）
 
 | 项 | 为什么无法静态确认 | 进游戏怎么看 |
 | --- | --- | --- |
-| 80 个 `shared_focus` 是否都在 TNO 1.10.0c 存在 | 本环境与共享目录都没有 TNO 源码；只能确认 80 条不重复、都是 `HGR_` 前缀、根焦点 `HGR_burgerkrieg` 在首位 | `error.log` 搜 `unknown shared focus` / `HGR_`；国策面板左侧应出现 80 个勃艮第风格国策 |
-| 新树会不会抢走 TNO 原 HGR 树 | 树文件头注释写「只在勃艮第支持海德里希时装到 HGR」，但代码里 `country = { factor = 0 modifier = { add = 10 tag = HGR } }` 是**无条件匹配 HGR**，实际靠效果里的 `load_focus_tree` 主动装载 | 未支援海德里希时 HGR 的国策面板应仍是 TNO 原树；若变成本模块的 80 个国策，说明自动分配抢到了，需要作者给 `country` 块加 flag 条件 |
+| 80 个 `shared_focus` 是否都在 TNO 1.10.0c 存在 | 本环境与共享目录都没有 TNO 源码；只能确认 80 条不重复、都是 `HGR_` 前缀、根焦点 `HGR_burgerkrieg` 在首位。**存在性以 GCW 子模组开发任务的 TNO 源码核对为准**，整合环境只做结构校验并标注「无法确认」 | `error.log` 搜 `unknown shared focus` / `HGR_`；国策面板左侧应出现 80 个勃艮第风格国策 |
 | `TNO_increase_volunteer_cap_4` 与 `MBT_chassis` 等 TNO 专有引用 | 依赖 TNO 的 scripted effect 与装备原型表，包内无法验证 | `error.log` 搜 `unknown effect` / `invalid equipment` |
 
-以上三项均为 **v1.2.0 既有设计**，本包未做任何修改，只记录 + 写进 README。
+以上两项均为子模组对 TNO 的内部依赖，整合环境无法验证，只记录 + 写进 README。
+树分配那项已在本版修好，不再列为风险。
 
 ## 5. 相对原始子模组做过的全部改动
 
-包内共 75 个文件：原有 61 个里改了 **12 个**；德国内战干涉 13 个文件（v1.2.0），
-其中 `descriptor.mod` 补了 `path`，其余 12 个与 v1.2.0 原始 zip 字节完全一致（逐文件 SHA256 比对）。
+包内共 75 个文件：原有 61 个里改了 **12 个**；德国内战干涉 13 个文件里改了 **2 个**
+（`descriptor.mod` 补 `path` + 版本号升到 1.2.1；`BRGX_HGR_civil_war_tree.txt` 的 `country` 块加条件），
+其余 11 个与上游 v1.2.0 原始 zip 字节完全一致（逐文件 SHA256 比对）。
 
-### 5.1 游戏逻辑改动（6 个文件，对应 §4 的三处修复）
+### 5.1 游戏逻辑改动（7 个文件）
 
 | 文件 | 修复 |
 | --- | --- |
@@ -237,6 +239,7 @@ HGR 第 1 级 `visible` 里有 5 条判据（`can_intervene`、`country_exists`�
 | `BRGX_Epilogue/common/scripted_effects/BRGX_ep_effects.txt` | 4.1 同时读两个前缀；4.3 增加权威判定、兜底计算移入 `else` |
 | `BRGX_Epilogue/common/decisions/BRGX_ep_decisions.txt` | 4.2 会议决议改为 `ready OR open` |
 | `BRGX_Global_Plan/events/zz_brgx_gp_events.txt` | 4.2 `BRGX_gp.900` 增加永久 `BRGX_gp_conference_ready` |
+| `BRGX_GER_Intervention/common/national_focus/BRGX_HGR_civil_war_tree.txt` | v1.2.1：`country` 块加「勃艮第支持海德里希」条件，避免无条件匹配 HGR 抢走 TNO 原树 |
 
 ### 5.2 格式改动（7 个文件，不含任何逻辑）
 
@@ -248,15 +251,15 @@ HGR 第 1 级 `visible` 里有 5 条判据（`can_intervene`、`country_exists`�
 | `BRGX_Global_Plan/descriptor.mod` | 补 `path="mod/BRGX_Global_Plan"` | 无 → 有 |
 | `BRGX_Epilogue/descriptor.mod` | 补 `path="mod/BRGX_Epilogue"` | 无 → 有 |
 | `BRGX_Cheat/descriptor.mod` | 补 `path="mod/BRGX_Cheat"` | 无 → 有 |
-| `BRGX_GER_Intervention/descriptor.mod` | 补 `path="mod/BRGX_GER_Intervention"`（v1.0.0 → v1.2.0 升级时重做） | 无 → 有 |
+| `BRGX_GER_Intervention/descriptor.mod` | 补 `path="mod/BRGX_GER_Intervention"` + `version` 由 1.2.0 改 1.2.1 | 无 path → 有 |
 
-### 5.3 德国内战干涉（v1.2.0，13 个文件，原样并入）
+### 5.3 德国内战干涉（v1.2.1，13 个文件）
 
 `BRGX_GER_Intervention.mod` + `BRGX_GER_Intervention/` 下的 8 个 `common/` 脚本
 （decisions / categories / ideas / opinion_modifiers / scripted_effects /
 scripted_triggers / **national_focus** / **on_actions** / **ai_strategy** 中的 8 个 .txt）、
-1 个 `events/`、2 个 `localisation/`、1 个 `descriptor.mod`（仅补 `path`）。
-v1.0.0 的旧目录已整份删除，无残留。
+1 个 `events/`、2 个 `localisation/`、1 个 `descriptor.mod`。v1.0.0 的旧目录已整份删除，无残留。
+其中 2 个文件被改动（见上方 §5.1 的 v1.2.1 说明），其余 11 个原样保留。
 
 未改动：所有 `supported_version`、TNO 上游文件、`gfx/`、`sound/`、任何 loc 文本、
 任何 focus 的图标与坐标、任何决议的费用与冷却。
@@ -289,8 +292,8 @@ v1.0.0 的旧目录已整份删除，无残留。
     全胜时 `BRGX_recognition_germany` 是否被写入并被会议界面计为 1 个承认来源。
 11. **海德里希互斥**：如果走完 TNO 官方党卫队援助渠道，勃艮第 HGR 第 1 级是否确实
     不再出现；若仍能点，按 §4.5 的说明反馈实际旗标名。
-12. **v1.2.0 换树**：支持海德里希后 HGR 国策面板是否出现 80 个勃艮第风格国策，
-    `error.log` 有无 `unknown shared focus`；未支援时 HGR 是否仍是 TNO 原树（§4.6）。
+12. **v1.2.x 换树**：未支援时 HGR 是否仍是 TNO 原树（v1.2.1 已把分配条件收口，见 §4.5）；
+    支持后国策面板是否换成 80 个勃艮第风格国策，`error.log` 有无 `unknown shared focus`。
 13. **v1.2.0 反同盟**：反海德里希同盟成立后再点支持，同盟是否解散、三方是否重新
     互相开战、内战是否继续推进而不卡死。
 14. **v1.2.0 投降阈值**：支持海德里希后他的投降进度条是否明显比另外三方耐打。
@@ -316,6 +319,6 @@ zip 大小与 SHA256 见交付消息（无法写进 zip 自身）。
 | 脚本 | 作用 | 本次结果 |
 | --- | --- | --- |
 | `validate.py` | 括号/引号平衡、ID 抽取与跨模组重复检测、loc 覆盖、BOM/CRLF、`if` 带 `limit` | 68 文件 0 错误，0 重复，0 loc 缺失 |
-| `chaincheck.py` | 按需求逐项判定 flag/ID 链路（含 §4 三处修复的回归断言、§4.5 新模块兼容性断言） | 110 项，106 通过，4 项字面命中 |
+| `chaincheck.py` | 按需求逐项判定 flag/ID 链路（含 §4 三处修复的回归断言、§4.5 新模块兼容性断言） | 111 项，107 通过，4 项字面命中 |
 
 运行方式：`timeout 180 python3 chaincheck.py <包目录>`。

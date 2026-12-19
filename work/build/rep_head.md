@@ -1,6 +1,6 @@
 # 勃艮第成功线 全链整合包 —— 校验报告
 
-日期：2026-12-19（第 4 版，德国内战干涉升级到 v1.2.0）
+日期：2026-12-19（第 5 版，德国内战干涉 v1.2.1：修正国策树分配条件）
 基准：TNO 1.10.0c / HOI4 1.20.*（`supported_version = "1.20.*"`）
 性质：**纯静态校验**。本环境没有 HOI4 客户端，**没有做任何游戏内测试**，
 所有结论均来自脚本解析与字符串链路追踪。
@@ -17,9 +17,9 @@
 | 跨子模组重复 ID（focus / event / decision / idea / scripted effect / trigger / opinion / loc key） | 0 |
 | 中英 loc 键覆盖（每个新 ID 都有 `.t`/`.d`/选项文本） | 754 / 754，0 缺失 |
 | UTF-8 BOM / CRLF | 通过（统一 LF） |
-| 全链 flag 校验 110 项 | 106 通过，4 项不通过 |
+| 全链 flag 校验 111 项 | 107 通过，4 项不通过 |
 | 3 处跨子模组不一致（第 2 版） | 已修复（见 §4.1–4.3） |
-| 德国内战干涉 v1.2.0 并网 | 通过，但含 1 项新增违禁词命中与 2 项无法静态确认（见 §4.5、§4.6） |
+| 德国内战干涉 v1.2.1 并网 | 通过；新树分配条件已收口（见 §4.5），仍有 1 项违禁词命中与 2 项无法静态确认（见 §4.6） |
 | 可交付 | 是 |
 
 剩余 4 项不通过全部是关键词的字面命中：
@@ -41,16 +41,17 @@
 | brg_ordnung | 1.0.0 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/brg_ordnung"` | ✔ | 1.20.* | TNO | 无 |
 | brg_ordnung_legacy_hide | 1.0.0 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/brg_ordnung_legacy_hide"` | ✔ | 1.20.* | TNO + BRG Ordnung (Core) | 无 |
 | BRGX_Epilogue | 1.0.0 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/BRGX_Epilogue"` | ✔（已补 `path`） | 1.20.* | TNO | 无 |
-| **BRGX_GER_Intervention** | **1.2.0** | 根 `.mod` + 目录 ✔ | ✔ `path="mod/BRGX_GER_Intervention"` | ✔（已补 `path`） | 1.20.* | TNO | 无 |
+| **BRGX_GER_Intervention** | **1.2.1** | 根 `.mod` + 目录 ✔ | ✔ `path="mod/BRGX_GER_Intervention"` | ✔（已补 `path`） | 1.20.* | TNO | 无 |
 | BRGX_Cheat | 1.0.0 | 根 `.mod` + 目录 ✔ | ✔ `path="mod/BRGX_Cheat"` | ✔（已补 `path`） | 1.20.* | TNO | 无 |
 
 - 七个 zip **都没有多套一层**，解压即得标准结构，未做目录搬迁。
 - 全包 `replace_path` 出现次数：**0**。`brg_ordnung_legacy_hide` 是以同名文件覆盖
   TNO 的两个 `scripted_guis` 文件（覆盖式加载），不需要也不应该写 `replace_path`。
-- `BRGX_GER_Intervention` 由 v1.0.0 升级到 **v1.2.0**：旧目录整份删除、新目录整份替换，
-  根 `.mod` 保留（其中 `path` 原本就有，未改动），只给 `descriptor.mod` 补了 `path` 行。
-  文件数由 10 增至 13（新增 `common/national_focus/`、`common/on_actions/`、
-  `common/ai_strategy/` 三个目录共 3 个文件）。
+- `BRGX_GER_Intervention` 由 v1.0.0 升级到 **v1.2.0**，再微调到 **v1.2.1**：旧目录整份删除、
+  新目录整份替换，根 `.mod` 保留（其中 `path` 原本就有，未改动）。文件数由 10 增至 13
+  （新增 `common/national_focus/`、`common/on_actions/`、`common/ai_strategy/`）。
+- v1.2.1 只动两处：`descriptor.mod` 的 `version` 由 `1.2.0` 改为 `1.2.1`（并补 `path`），
+  以及 `BRGX_HGR_civil_war_tree.txt` 的 `country` 块加了支持条件（见 §4.5）。
 
 ---
 
@@ -58,5 +59,5 @@
 
 判定方法：对包内全部 `.txt` 做 token 化解析，按「定义点 / 写入点 / 读取点」分别正则
 追踪；脚本全部包在 `timeout 180` 下运行。第 8 组是第 2 版 3 处修复的回归断言，
-第 9 组是德国干涉模块的基础断言，第 10 组是 v1.2.0 新增内容的专项断言（21 条）。
+第 9 组是德国干涉模块的基础断言，第 10 组是 v1.2.x 新增内容的专项断言（22 条）。
 

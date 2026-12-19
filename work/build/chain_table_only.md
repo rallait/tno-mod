@@ -93,20 +93,21 @@
 | 9 德国干涉 | HGR 线排除 BRG_GCW_advisor_level_3_flag | PASS |  |
 | 9 德国干涉 | 未虚构 BRG_gcw_aid_heydrich_category 相关 flag（只读改造前状态） | PASS |  |
 | 9 德国干涉 | 只新增自有文件（12 个 .txt/.yml），无 replace_path | PASS | 实际 12 个文件 |
-| 10 v1.2.0 | 树 ID 为 BRGX_HGR_civil_war 且全包唯一 | PASS |  |
-| 10 v1.2.0 | 80 个 shared_focus（无内部重复） | PASS | 实际 80 条 / 去重 80 |
-| 10 v1.2.0 | 全部 shared_focus 以 HGR_ 开头（TNO 命名约定） | PASS | 不符合：[] |
-| 10 v1.2.0 | 根焦点 HGR_burgerkrieg 在列表中 | PASS | HGR_burgerkrieg |
-| 10 v1.2.0 | 树只给 HGR（factor 0 + add 10 tag HGR） | PASS |  |
-| 10 v1.2.0 | 换树效果成对出现且带 has_focus_tree 守卫 | PASS |  |
-| 10 v1.2.0 | 反同盟 effect 设置 anti_heydrich_pact_chain_begins | PASS |  |
-| 10 v1.2.0 | 反同盟 effect 设置 BRGX_hgr_pact_neutralized 幂等标记 | PASS |  |
-| 10 v1.2.0 | 反同盟 effect 清除 anti_heydrich_pact_formed | PASS |  |
-| 10 v1.2.0 | 反同盟 effect 移除三方 Anti_Heydrich_Pact 精神 | PASS |  |
-| 10 v1.2.0 | 反同盟 effect 拆阵营 + 恢复三方互战 | PASS |  |
-| 10 v1.2.0 | 反同盟只挂在 HGR 两条路径上（keepalive + 决断支援） | PASS | 调用点 2 处 |
-| 10 v1.2.0 | 投降修正 -0.20 / -0.15 都在精神里 | PASS |  |
-| 10 v1.2.0 | 瞭望事件用 surrender_progress < 0.5 判定“还顶得住” | PASS | 4 处 |
-| 10 v1.2.0 | descriptor 版本 1.2.0 | PASS |  |
-| 10 v1.2.0 | 12 个脚本/loc 文件全部就位 | PASS | 实际 12 |
-| 10 v1.2.0 | 中英各 123 键 | PASS | en 123 / sc 123 |
+| 10 GCW v1.2.1 | 树 ID 为 BRGX_HGR_civil_war 且全包唯一 | PASS |  |
+| 10 GCW v1.2.1 | 80 个 shared_focus（无内部重复） | PASS | 实际 80 条 / 去重 80 |
+| 10 GCW v1.2.1 | 全部 shared_focus 以 HGR_ 开头（TNO 命名约定） | PASS | 不符合：[] |
+| 10 GCW v1.2.1 | 根焦点 HGR_burgerkrieg 在列表中 | PASS | HGR_burgerkrieg |
+| 10 GCW v1.2.1 | 树只在勃艮第支持下分配给 HGR（factor 0 + 带条件 modifier） | PASS |  |
+| 10 GCW v1.2.1 | 没有无条件匹配 HGR 的 modifier（不会抢 TNO 原树） | PASS | 无条件块 0 个 |
+| 10 GCW v1.2.1 | 换树效果成对出现且带 has_focus_tree 守卫 | PASS |  |
+| 10 GCW v1.2.1 | 反同盟 effect 设置 anti_heydrich_pact_chain_begins | PASS |  |
+| 10 GCW v1.2.1 | 反同盟 effect 设置 BRGX_hgr_pact_neutralized 幂等标记 | PASS |  |
+| 10 GCW v1.2.1 | 反同盟 effect 清除 anti_heydrich_pact_formed | PASS |  |
+| 10 GCW v1.2.1 | 反同盟 effect 移除三方 Anti_Heydrich_Pact 精神 | PASS |  |
+| 10 GCW v1.2.1 | 反同盟 effect 拆阵营 + 恢复三方互战 | PASS |  |
+| 10 GCW v1.2.1 | 反同盟只挂在 HGR 两条路径上（keepalive + 决断支援） | PASS | 调用点 2 处 |
+| 10 GCW v1.2.1 | 投降修正 -0.20 / -0.15 都在精神里 | PASS |  |
+| 10 GCW v1.2.1 | 瞭望事件用 surrender_progress < 0.5 判定“还顶得住” | PASS | 4 处 |
+| 10 GCW v1.2.1 | descriptor 版本 1.2.1 | PASS |  |
+| 10 GCW v1.2.1 | 12 个脚本/loc 文件全部就位 | PASS | 实际 12 |
+| 10 GCW v1.2.1 | 中英各 123 键 | PASS | en 123 / sc 123 |

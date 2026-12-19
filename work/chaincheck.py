@@ -313,53 +313,72 @@ check("9 德国干涉", "只新增自有文件（12 个 .txt/.yml），无 repla
 # ---------------------------------------------------------------- 10 v1.2.0 新增
 tree_txt = TEXTS[GER + "/common/national_focus/BRGX_HGR_civil_war_tree.txt"]
 sf = re.findall(r"shared_focus\s*=\s*([A-Za-z0-9_]+)", tree_txt)
-check("10 v1.2.0", "树 ID 为 BRGX_HGR_civil_war 且全包唯一",
+check("10 GCW v1.2.1", "树 ID 为 BRGX_HGR_civil_war 且全包唯一",
       "id = BRGX_HGR_civil_war" in tree_txt
       and sum(k.endswith("BRGX_HGR_civil_war_tree.txt") for k in TEXTS) == 1, "")
-check("10 v1.2.0", "80 个 shared_focus（无内部重复）", len(sf) == 80 and len(set(sf)) == 80,
+check("10 GCW v1.2.1", "80 个 shared_focus（无内部重复）", len(sf) == 80 and len(set(sf)) == 80,
       "实际 %d 条 / 去重 %d" % (len(sf), len(set(sf))))
-check("10 v1.2.0", "全部 shared_focus 以 HGR_ 开头（TNO 命名约定）",
+check("10 GCW v1.2.1", "全部 shared_focus 以 HGR_ 开头（TNO 命名约定）",
       all(x.startswith("HGR_") for x in sf), "不符合：%s" % [x for x in sf if not x.startswith("HGR_")][:5])
-check("10 v1.2.0", "根焦点 HGR_burgerkrieg 在列表中", sf and sf[0] == "HGR_burgerkrieg", sf[0] if sf else "")
-check("10 v1.2.0", "树只给 HGR（factor 0 + add 10 tag HGR）",
-      "factor = 0" in tree_txt and "tag = HGR" in tree_txt, "")
-check("10 v1.2.0", "换树效果成对出现且带 has_focus_tree 守卫",
+check("10 GCW v1.2.1", "根焦点 HGR_burgerkrieg 在列表中", sf and sf[0] == "HGR_burgerkrieg", sf[0] if sf else "")
+def block_at(text, idx):
+    depth = 0
+    for j in range(idx, len(text)):
+        if text[j] == "{":
+            depth += 1
+        elif text[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[idx:j + 1]
+    return text[idx:]
+
+_cty = block_at(tree_txt, tree_txt.index("country", tree_txt.index("focus_tree")))
+_cty = _cty[_cty.index("{"):]
+_mods = re.findall(r"modifier\s*=\s*\{", _cty)
+check("10 GCW v1.2.1", "树只在勃艮第支持下分配给 HGR（factor 0 + 带条件 modifier）",
+      "factor = 0" in _cty and len(_mods) == 2
+      and _cty.count("has_country_flag = BRGX_hgr_decisive_support") == 1
+      and _cty.count("has_country_flag = BRGX_hgr_official_support") == 1, "")
+_uncond = [m for m in re.findall(r"modifier\s*=\s*\{[^{}]*\}", _cty) if "has_country_flag" not in m]
+check("10 GCW v1.2.1", "没有无条件匹配 HGR 的 modifier（不会抢 TNO 原树）", not _uncond,
+      "无条件块 %d 个" % len(_uncond))
+check("10 GCW v1.2.1", "换树效果成对出现且带 has_focus_tree 守卫",
       ger_eff.count("load_focus_tree = BRGX_HGR_civil_war") == 2
       and ger_eff.count("NOT = { has_focus_tree = BRGX_HGR_civil_war }") == 2, "")
 
 # 反海德里希同盟
-check("10 v1.2.0", "反同盟 effect 设置 anti_heydrich_pact_chain_begins",
+check("10 GCW v1.2.1", "反同盟 effect 设置 anti_heydrich_pact_chain_begins",
       "set_global_flag = anti_heydrich_pact_chain_begins" in ger_eff, "")
-check("10 v1.2.0", "反同盟 effect 设置 BRGX_hgr_pact_neutralized 幂等标记",
+check("10 GCW v1.2.1", "反同盟 effect 设置 BRGX_hgr_pact_neutralized 幂等标记",
       "set_country_flag = BRGX_hgr_pact_neutralized" in ger_eff, "")
-check("10 v1.2.0", "反同盟 effect 清除 anti_heydrich_pact_formed",
+check("10 GCW v1.2.1", "反同盟 effect 清除 anti_heydrich_pact_formed",
       "clr_global_flag = anti_heydrich_pact_formed" in ger_eff, "")
-check("10 v1.2.0", "反同盟 effect 移除三方 Anti_Heydrich_Pact 精神",
+check("10 GCW v1.2.1", "反同盟 effect 移除三方 Anti_Heydrich_Pact 精神",
       ger_eff.count("remove_ideas = Anti_Heydrich_Pact") == 3, "")
-check("10 v1.2.0", "反同盟 effect 拆阵营 + 恢复三方互战",
+check("10 GCW v1.2.1", "反同盟 effect 拆阵营 + 恢复三方互战",
       ger_eff.count("dismantle_faction = yes") == 2
       and ger_eff.count("declare_war_on = { target =") == 3, "")
-check("10 v1.2.0", "反同盟只挂在 HGR 两条路径上（keepalive + 决断支援）",
+check("10 GCW v1.2.1", "反同盟只挂在 HGR 两条路径上（keepalive + 决断支援）",
       ger_eff.count("BRGX_gcw_break_anti_heydrich_pact = yes") == 2,
       "调用点 %d 处" % ger_eff.count("BRGX_gcw_break_anti_heydrich_pact = yes"))
 
 # 投降阈值
-check("10 v1.2.0", "投降修正 -0.20 / -0.15 都在精神里",
+check("10 GCW v1.2.1", "投降修正 -0.20 / -0.15 都在精神里",
       ger_ideas.count("surrender_limit = -0.20") == 1
       and ger_ideas.count("surrender_limit = -0.15") == 1, "")
-check("10 v1.2.0", "瞭望事件用 surrender_progress < 0.5 判定“还顶得住”",
+check("10 GCW v1.2.1", "瞭望事件用 surrender_progress < 0.5 判定“还顶得住”",
       ger_ev.count("surrender_progress < 0.5") == 4, "%d 处" % ger_ev.count("surrender_progress < 0.5"))
 
 # 版本与规模
-check("10 v1.2.0", "descriptor 版本 1.2.0",
-      'version="1.2.0"' in open(os.path.join(ROOT, GER, "descriptor.mod"), encoding="utf-8").read(), "")
+check("10 GCW v1.2.1", "descriptor 版本 1.2.1",
+      'version="1.2.1"' in open(os.path.join(ROOT, GER, "descriptor.mod"), encoding="utf-8").read(), "")
 ger_k = [k for k in TEXTS if k.startswith(GER)]
-check("10 v1.2.0", "12 个脚本/loc 文件全部就位", len(ger_k) == 12, "实际 %d" % len(ger_k))
+check("10 GCW v1.2.1", "12 个脚本/loc 文件全部就位", len(ger_k) == 12, "实际 %d" % len(ger_k))
 loc_en = os.path.join(ROOT, GER, "localisation/english/BRGX_germany_intervention_l_english.yml")
 loc_sc = os.path.join(ROOT, GER, "localisation/simp_chinese/BRGX_germany_intervention_l_simp_chinese.yml")
 kn = len(re.findall(r'(?m)^ [A-Za-z0-9_.]+:', open(loc_en, encoding="utf-8-sig").read()))
 ks = len(re.findall(r'(?m)^ [A-Za-z0-9_.]+:', open(loc_sc, encoding="utf-8-sig").read()))
-check("10 v1.2.0", "中英各 123 键", kn == 123 and ks == 123, "en %d / sc %d" % (kn, ks))
+check("10 GCW v1.2.1", "中英各 123 键", kn == 123 and ks == 123, "en %d / sc %d" % (kn, ks))
 
 # ---------------------------------------------------------------- 输出
 print("| 组 | 检查项 | 结果 | 证据 |")

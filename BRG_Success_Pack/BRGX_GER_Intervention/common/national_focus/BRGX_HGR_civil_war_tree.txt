@@ -1,5 +1,5 @@
 ### BRGX - German Civil War Intervention ###
-### Heydrich civil-war focus tree, v1.2 ###
+### Heydrich civil-war focus tree, v1.2.1
 ###
 ### TNO 1.10.0c ships the Burgundian branch as shared_focus entries in
 ### common/national_focus/TNO_Germany_Heydrich_Shared.txt, but HGR_civil_war
@@ -8,17 +8,30 @@
 ### no focus growth at all during the civil war.
 ###
 ### This tree re-registers the original 80 shared focuses, rooted at
-### HGR_burgerkrieg, and is loaded onto HGR only while Burgundy backs him
-### (BRGX_hgr_decisive_support or BRGX_hgr_official_support). No TNO file is
-### overwritten and the other three contenders keep the vanilla tree.
+### HGR_burgerkrieg, and is assigned to HGR only while Burgundy actually backs
+### him (BRGX_hgr_decisive_support or BRGX_hgr_official_support, both carried
+### by BRG). Until then the base factor stays 0, so HGR keeps TNO's own tree
+### and this one can never steal it at country creation. The swap is also
+### applied explicitly by load_focus_tree from BRGX_gcw_hgr_keepalive.
+### No TNO file is overwritten and the other three contenders keep vanilla.
 
 focus_tree = {
 	id = BRGX_HGR_civil_war
 	country = {
+		# 基础权重 0：没有任何条件命中时，本树不会被自动分配给任何国家。
 		factor = 0
+		# 只有勃艮第确实把海德里希当作代理人才自动分配。
+		# 若这里的作用域跳转不被支持，权重会保持 0，退化为「完全依赖
+		# load_focus_tree」，不会误抢 TNO 原树。
 		modifier = {
 			add = 10
 			tag = HGR
+			BRG = { has_country_flag = BRGX_hgr_decisive_support }
+		}
+		modifier = {
+			add = 10
+			tag = HGR
+			BRG = { has_country_flag = BRGX_hgr_official_support }
 		}
 	}
 	default = no
